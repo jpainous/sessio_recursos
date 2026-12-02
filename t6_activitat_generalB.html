@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Hormonal i Dansa - Exercicis</title>
+<style>
+  :root{
+    --primary:#0f4c5c; --secondary:#1b7f8c; --accent:#e36414;
+    --bg:#f4f7f8; --card:#ffffff; --text:#1f2933; --muted:#5c6b73;
+    --ok:#2a9d8f; --err:#c1121f; --review:#8a5a00; --essay:#6a4c93;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px;line-height:1.55;}
+  header{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:28px 22px;border-radius:14px;margin-bottom:18px;box-shadow:0 6px 18px rgba(15,76,92,.25);}
+  header h1{margin:0 0 8px;font-size:1.7rem;}
+  header p{margin:0;opacity:.92;font-size:.98rem;}
+  .howto{background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:18px;box-shadow:0 3px 10px rgba(0,0,0,.07);border-left:5px solid var(--accent);}
+  .howto summary{cursor:pointer;font-weight:700;color:var(--primary);font-size:1.05rem;list-style:none;display:flex;align-items:center;gap:8px;}
+  .howto summary::-webkit-details-marker{display:none;}
+  .howto summary::before{content:"▶";font-size:.8rem;transition:.2s;color:var(--accent);}
+  .howto[open] summary::before{transform:rotate(90deg);}
+  .howto .howto-body{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+  .howto .step{background:#f4f9fa;border-radius:10px;padding:12px 14px;border:1px solid #e0ecee;}
+  .howto .step h4{margin:0 0 6px;font-size:.9rem;color:var(--secondary);text-transform:uppercase;letter-spacing:.5px;}
+  .howto .step p{margin:0;font-size:.88rem;color:var(--muted);}
+  .howto .legend{margin-top:14px;font-size:.85rem;color:var(--muted);background:#fbfdfd;padding:10px 14px;border-radius:8px;border:1px dashed #cbd5d9;}
+  .howto .legend b{color:var(--primary);}
+  .howto .legend code{background:#eef4f5;padding:1px 6px;border-radius:4px;font-size:.82rem;}
+  .lang-switch{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+  .lang-switch button{background:#fff;border:2px solid var(--secondary);color:var(--secondary);padding:8px 18px;border-radius:30px;font-weight:600;cursor:pointer;transition:.2s;font-size:.9rem;}
+  .lang-switch button.active,.lang-switch button:hover{background:var(--secondary);color:#fff;}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;background:#fff;padding:14px 16px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.07);align-items:center;}
+  .toolbar button{background:var(--primary);color:#fff;border:none;padding:9px 16px;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;}
+  .toolbar button:hover{background:var(--secondary);}
+  .toolbar button.alt{background:var(--accent);}
+  .toolbar button.alt:hover{background:#c0520e;}
+  .toolbar button.ghost{background:#eef4f5;color:var(--primary);border:2px solid var(--secondary);}
+  .toolbar button.ghost:hover{background:var(--secondary);color:#fff;}
+  .toolbar button.review{background:var(--review);}
+  .toolbar button.review:hover{background:#6b4600;}
+  .status{margin-left:auto;font-size:.85rem;color:var(--muted);font-weight:600;}
+  .exercise{background:var(--card);border-radius:12px;padding:20px 22px;margin-bottom:18px;box-shadow:0 3px 10px rgba(0,0,0,.07);border-left:5px solid var(--secondary);transition:.3s;}
+  .exercise.failed{border-left-color:var(--err);}
+  .exercise.corrected{border-left-color:var(--ok);}
+  .exercise h3{margin:0 0 12px;font-size:1.05rem;color:var(--primary);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .badge{font-size:.72rem;background:var(--accent);color:#fff;padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;}
+  .q{font-weight:600;margin-bottom:10px;}
+  .options label{display:block;background:#eef4f5;padding:9px 13px;border-radius:8px;margin-bottom:7px;cursor:pointer;transition:.15s;border:1px solid transparent;}
+  .options label:hover{background:#d9e8ea;}
+  .options input{margin-right:8px;}
+  input[type="text"], textarea, select{width:100%;padding:10px 12px;border:2px solid #cbd5d9;border-radius:8px;font-size:.95rem;font-family:inherit;background:#fbfdfd;}
+  input[type="text"]:focus, textarea:focus, select:focus{outline:none;border-color:var(--secondary);background:#fff;}
+  textarea{min-height:80px;resize:vertical;}
+  .match-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;align-items:center;}
+  .match-row span{background:#eef4f5;padding:8px 12px;border-radius:8px;font-size:.9rem;}
+  .match-row select{padding:8px;}
+  .order-list{list-style:none;padding:0;margin:0 0 10px;}
+  .order-list li{background:#eef4f5;padding:9px 13px;border-radius:8px;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+  .order-list input{width:60px;text-align:center;}
+  .btn-check{background:var(--primary);color:#fff;border:none;padding:11px 26px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:8px;transition:.2s;}
+  .btn-check:hover{background:var(--secondary);}
+  .feedback{margin-top:10px;font-weight:600;font-size:.9rem;display:none;padding:9px 13px;border-radius:8px;}
+  .feedback.ok{background:#d8f3ef;color:#1b6b5e;display:block;}
+  .feedback.err{background:#fde2e4;color:#a4131d;display:block;}
+  .banner{background:#fff3cd;border:1px solid #ffe08a;color:#7a5b00;padding:12px 16px;border-radius:10px;margin-bottom:18px;font-size:.9rem;display:none;}
+  .banner.show{display:block;}
+  .banner button{margin-left:10px;background:var(--primary);color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:.85rem;font-weight:600;}
+  .banner button.ghost{background:#fff;color:var(--primary);border:1px solid var(--primary);}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px;padding:18px;}
+  .review-mode .exercise:not(.failed){display:none;}
+  .review-mode .exercise.failed{display:block;}
+  @media(max-width:600px){.match-row{grid-template-columns:1fr;}header h1{font-size:1.35rem;}.status{margin-left:0;width:100%;}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧠 Sistema Hormonal i Dansa — Exercicis</h1>
+  <p>Fisiologia · Curs 2026-2027 · Dra. Cèlia Painous</p>
+</header>
+
+<details class="howto" open>
+  <summary id="howto-titol">ℹ️ Funcionament resumit — com utilitzar aquesta activitat</summary>
+  <div class="howto-body" id="howto-body"></div>
+  <div class="legend" id="howto-legend"></div>
+</details>
+
+<div class="lang-switch">
+  <button class="active" onclick="setLang('ca')">Català</button>
+  <button onclick="setLang('es')">Castellano</button>
+  <button onclick="setLang('en')">English</button>
+</div>
+
+<div class="toolbar">
+  <button class="ghost" id="btn-save" onclick="saveSession()">💾 Guardar sessió</button>
+  <button class="ghost" id="btn-load" onclick="loadSession()">📂 Recuperar sessió</button>
+  <button class="ghost" id="btn-reset" onclick="resetSession()">🗑️ Esborrar sessió</button>
+  <button class="review" id="reviewBtn" onclick="toggleReview()">🔁 Repàs d'errors</button>
+  <button class="ghost" id="btn-print" onclick="imprimir()">🖨 Imprimir</button>
+  <button class="ghost" id="btn-export" onclick="exportar()">📤 Exportar JSON</button>
+  <button class="ghost" id="btn-import" onclick="document.getElementById('fileInput').click()">📥 Importar JSON</button>
+  <input type="file" id="fileInput" accept=".json,application/json" style="display:none" onchange="importar(event)">
+  <span class="status" id="status">Sessió no guardada</span>
+</div>
+
+<div class="banner" id="banner"></div>
+<main id="quiz"></main>
+<footer>Fet per a pràctica de fisiologia · Sistema Hormonal i Dansa</footer>
+
+<script>
+/* ===== TRADUCCIONS ===== */
+const T = {
+  ca: {
+    check:"Comprova", correct:"✅ Correcte!", incorrect:"❌ Incorrecte. Resposta correcta: ",
+    select:"— Selecciona —", ex:"Exercici",
+    saved:"Sessió guardada correctament.", loaded:"Sessió recuperada.", noSession:"No hi ha cap sessió guardada.",
+    reset:"Sessió esborrada.", reviewOn:"Mode repàs activat: només es mostren els exercicis fallats.",
+    reviewOff:"Mode repàs desactivat: es mostren tots els exercicis.", reviewEmpty:"Encara no hi ha exercicis fallats per repassar.",
+    restorePrompt:"S'ha trobat una sessió guardada. Vols recuperar-la?", yes:"Sí, recupera", no:"No, comença de nou",
+    variantsOk:(c)=>`✔ Correcte. L'escriptura correcta és «${c}».`,
+    types:{fill:"Omple el buit",mc:"Elecció múltiple",match:"Relaciona",order:"Ordena",short:"Resposta curta",essay:"Raonament"},
+    demanarNom:"Escriu el teu nom i cognoms:",
+    missatgeLliurament:"L'arxiu en PDF del Sistema Hormonal i Dansa s'ha de fer arribar a la professora per email. També cal penjar una còpia a la intranet. També cal fer una còpia de l'arxiu JSON que guarda la feina feta.",
+    imprimirTitol:"Full de resultats · Sistema Hormonal i Dansa", imprimirAlumne:"Alumne/a:", imprimirData:"Data:",
+    imprimirResum:"Resum", imprimirTotal:"Total preguntes", imprimirFetes:"Respostes fetes", imprimirEncerts:"Encerts", imprimirPct:"Percentatge",
+    imprimirDetall:"Detall de preguntes", imprimirNum:"Núm.", imprimirPregunta:"Pregunta", imprimirResposta:"Resposta", imprimirCorrecta:"Correcta",
+    imprimirEncert:"Encert", imprimirSi:"Sí", imprimirNo:"No", imprimirPendent:"Pendent",
+    popupBlocked:"El navegador ha bloquejat la finestra d'impressió. Activa les finestres emergents.",
+    toolbar:{
+      save:"💾 Guardar sessió", load:"📂 Recuperar sessió", reset:"🗑️ Esborrar sessió",
+      review:"🔁 Repàs d'errors", print:"🖨 Imprimir", export:"📤 Exportar JSON", import:"📥 Importar JSON",
+      reviewExit:"🔁 Sortir del repàs"
+    },
+    "howto-titol":"ℹ️ Funcionament resumit — com utilitzar aquesta activitat",
+    "howto-pas1-titol":"1. Idioma","howto-pas1-text":"Canvia entre <b>català</b>, <b>castellà</b> i <b>anglès</b>.",
+    "howto-pas2-titol":"2. Tipus d'exercici","howto-pas2-text":"5 tipus: <b>omplir buits</b>, <b>elecció múltiple</b>, <b>relacionar</b>, <b>ordenar</b> i de <b>raonament</b>.",
+    "howto-pas3-titol":"3. Comprovar","howto-pas3-text":"El botó <b>Comprova</b> corregeix. En raonament es validen <b>paraules clau</b>.",
+    "howto-pas4-titol":"4. Feedback","howto-pas4-text":"Verd = correcte, vermell = incorrecte amb la resposta correcta o model.",
+    "howto-pas5-titol":"5. Repàs d'errors","howto-pas5-text":"El botó <b>🔁 Repàs d'errors</b> amaga els encertats i mostra només els fallats.",
+    "howto-pas6-titol":"6. Guardar / Recuperar","howto-pas6-text":"<b>💾 Guardar</b> desa al navegador. <b>📂 Recuperar</b> restaura. <b>🗑️ Esborrar</b> elimina.",
+    "howto-pas7-titol":"7. Imprimir / Exportar / Importar","howto-pas7-text":"<b>🖨 Imprimir</b> genera full de resultats. <b>📤 Exportar</b> descarrega JSON. <b>📥 Importar</b> carrega un JSON exportat.",
+    "howto-enviar-titol":"📤 Com enviar la feina a la professora",
+    "howto-enviar-intro":"Un cop hagis acabat l'activitat, fes aquests <b>3 passos</b>:",
+    "howto-enviar-pas1":"<b>Guarda la sessió.</b> Prem <b>💾 Guardar sessió</b> i escriu el teu <b>nom i cognoms</b>. Així el PDF i el JSON sortiran amb el teu nom.",
+    "howto-enviar-pas2":"<b>Penja el PDF a la carpeta compartida.</b> Prem <b>🖨 Imprimir</b>, tria <b>\"Desa com a PDF\"</b>, desa'l com a <code>cognom_nom_t6.pdf</code> i puja'l a la carpeta de la intranet.",
+    "howto-enviar-pas3":"<b>Envia el JSON per correu.</b> Prem <b>📤 Exportar JSON</b>, desa'l com a <code>cognom_nom_t6.json</code> i envia'l adjunt a la professora.",
+    "howto-enviar-avis":"<b>⚠️ Important:</b> treballa sempre des del <b>mateix navegador i el mateix ordinador</b>. Si canvies d'equip, exporta el JSON abans de marxar i importa'l a l'altre amb <b>📥 Importar JSON</b>.",
+    "howto-legend":"<b>Consell:</b> fes servir el <b>Repàs d'errors</b>. Les dades es guarden a <code>localStorage</code>."
+  },
+  es: {
+    check:"Comprobar", correct:"✅ ¡Correcto!", incorrect:"❌ Incorrecto. Respuesta correcta: ",
+    select:"— Selecciona —", ex:"Ejercicio",
+    saved:"Sesión guardada correctamente.", loaded:"Sesión recuperada.", noSession:"No hay ninguna sesión guardada.",
+    reset:"Sesión borrada.", reviewOn:"Modo repaso activado: solo se muestran los ejercicios fallados.",
+    reviewOff:"Modo repaso desactivado: se muestran todos los ejercicios.", reviewEmpty:"Todavía no hay ejercicios fallados para repasar.",
+    restorePrompt:"Se ha encontrado una sesión guardada. ¿Quieres recuperarla?", yes:"Sí, recuperar", no:"No, empezar de nuevo",
+    variantsOk:(c)=>`✔ Correcto. La escritura correcta es «${c}».`,
+    types:{fill:"Rellenar hueco",mc:"Elección múltiple",match:"Relacionar",order:"Ordenar",short:"Respuesta corta",essay:"Razonamiento"},
+    demanarNom:"Escribe tu nombre y apellidos:",
+    missatgeLliurament:"El archivo en PDF del Sistema Hormonal y Danza debe hacerse llegar a la profesora por email. También hay que colgar una copia en la intranet. También hay que hacer una copia del archivo JSON.",
+    imprimirTitol:"Hoja de resultados · Sistema Hormonal y Danza", imprimirAlumne:"Alumno/a:", imprimirData:"Fecha:",
+    imprimirResum:"Resumen", imprimirTotal:"Total preguntas", imprimirFetes:"Respuestas hechas", imprimirEncerts:"Aciertos", imprimirPct:"Porcentaje",
+    imprimirDetall:"Detalle de preguntas", imprimirNum:"N.º", imprimirPregunta:"Pregunta", imprimirResposta:"Respuesta", imprimirCorrecta:"Correcta",
+    imprimirEncert:"Acierto", imprimirSi:"Sí", imprimirNo:"No", imprimirPendent:"Pendiente",
+    popupBlocked:"El navegador ha bloqueado la ventana de impresión.",
+    toolbar:{
+      save:"💾 Guardar sesión", load:"📂 Recuperar sesión", reset:"🗑️ Borrar sesión",
+      review:"🔁 Repaso de errores", print:"🖨 Imprimir", export:"📤 Exportar JSON", import:"📥 Importar JSON",
+      reviewExit:"🔁 Salir del repaso"
+    },
+    "howto-titol":"ℹ️ Funcionamiento resumido — cómo utilizar esta actividad",
+    "howto-pas1-titol":"1. Idioma","howto-pas1-text":"Cambia entre <b>catalán</b>, <b>castellano</b> e <b>inglés</b>.",
+    "howto-pas2-titol":"2. Tipo de ejercicio","howto-pas2-text":"5 tipos: <b>rellenar huecos</b>, <b>elección múltiple</b>, <b>relacionar</b>, <b>ordenar</b> y de <b>razonamiento</b>.",
+    "howto-pas3-titol":"3. Comprobar","howto-pas3-text":"El botón <b>Comprueba</b> corrige. En razonamiento se validan <b>palabras clave</b>.",
+    "howto-pas4-titol":"4. Feedback","howto-pas4-text":"Verde = correcto, rojo = incorrecto con la respuesta correcta o modelo.",
+    "howto-pas5-titol":"5. Repaso de errores","howto-pas5-text":"El botón <b>🔁 Repaso</b> esconde los ejercicios correctos.",
+    "howto-pas6-titol":"6. Guardar / Recuperar","howto-pas6-text":"<b>💾 Guardar</b> guarda en el navegador. <b>📂 Recuperar</b> restaura. <b>🗑️ Borrar</b> elimina.",
+    "howto-pas7-titol":"7. Imprimir / Exportar / Importar","howto-pas7-text":"<b>🖨 Imprimir</b> genera hoja. <b>📤 Exportar</b> descarga JSON. <b>📥 Importar</b> carga un JSON exportado.",
+    "howto-enviar-titol":"📤 Cómo enviar el trabajo a la profesora",
+    "howto-enviar-intro":"Cuando hayas terminado la actividad, haz estos <b>3 pasos</b>:",
+    "howto-enviar-pas1":"<b>Guarda la sesión.</b> Pulsa <b>💾 Guardar sesión</b> y escribe tu <b>nombre y apellidos</b>. Así el PDF y el JSON saldrán con tu nombre.",
+    "howto-enviar-pas2":"<b>Cuelga el PDF en la carpeta compartida.</b> Pulsa <b>🖨 Imprimir</b>, elige <b>\"Guardar como PDF\"</b>, guárdalo como <code>apellido_nombre_t6.pdf</code> y súbelo a la carpeta de la intranet.",
+    "howto-enviar-pas3":"<b>Envía el JSON por correo.</b> Pulsa <b>📤 Exportar JSON</b>, guárdalo como <code>apellido_nombre_t6.json</code> y envíalo adjunto a la profesora.",
+    "howto-enviar-avis":"<b>⚠️ Importante:</b> trabaja siempre desde el <b>mismo navegador y el mismo ordenador</b>. Si cambias de equipo, exporta el JSON antes de irte e impórtalo en el otro con <b>📥 Importar JSON</b>.",
+    "howto-legend":"<b>Consejo:</b> usa <b>Repaso de errores</b>. Los datos se guardan en <code>localStorage</code>."
+  },
+  en: {
+    check:"Check", correct:"✅ Correct!", incorrect:"❌ Incorrect. Correct answer: ",
+    select:"— Select —", ex:"Exercise",
+    saved:"Session saved successfully.", loaded:"Session restored.", noSession:"No saved session found.",
+    reset:"Session deleted.", reviewOn:"Review mode on: only failed exercises are shown.",
+    reviewOff:"Review mode off: all exercises are shown.", reviewEmpty:"No failed exercises to review yet.",
+    restorePrompt:"A saved session was found. Do you want to restore it?", yes:"Yes, restore", no:"No, start fresh",
+    variantsOk:(c)=>`✔ Correct. The correct spelling is «${c}».`,
+    types:{fill:"Fill in the blank",mc:"Multiple choice",match:"Match",order:"Order",short:"Short answer",essay:"Reasoning"},
+    demanarNom:"Write your name and surname:",
+    missatgeLliurament:"The PDF file of Hormonal System and Dance must be sent to the teacher by email. A copy must also be uploaded to the intranet. You must also copy the JSON file.",
+    imprimirTitol:"Results sheet · Hormonal System and Dance", imprimirAlumne:"Student:", imprimirData:"Date:",
+    imprimirResum:"Summary", imprimirTotal:"Total questions", imprimirFetes:"Questions answered", imprimirEncerts:"Correct", imprimirPct:"Percentage",
+    imprimirDetall:"Question detail", imprimirNum:"No.", imprimirPregunta:"Question", imprimirResposta:"Answer", imprimirCorrecta:"Correct",
+    imprimirEncert:"Correct?", imprimirSi:"Yes", imprimirNo:"No", imprimirPendent:"Pending",
+    popupBlocked:"The browser has blocked the print window.",
+    toolbar:{
+      save:"💾 Save session", load:"📂 Restore session", reset:"🗑️ Delete session",
+      review:"🔁 Review errors", print:"🖨 Print", export:"📤 Export JSON", import:"📥 Import JSON",
+      reviewExit:"🔁 Exit review"
+    },
+    "howto-titol":"ℹ️ Summary of how it works",
+    "howto-pas1-titol":"1. Language","howto-pas1-text":"Switch between <b>Catalan</b>, <b>Spanish</b> and <b>English</b>.",
+    "howto-pas2-titol":"2. Exercise type","howto-pas2-text":"5 types: <b>fill in the blanks</b>, <b>multiple choice</b>, <b>match</b>, <b>order</b> and <b>reasoning</b>.",
+    "howto-pas3-titol":"3. Check","howto-pas3-text":"The <b>Check</b> button corrects. In reasoning, <b>keywords</b> are validated.",
+    "howto-pas4-titol":"4. Feedback","howto-pas4-text":"Green = correct, red = incorrect with correct or model answer.",
+    "howto-pas5-titol":"5. Review errors","howto-pas5-text":"The <b>🔁 Review</b> button hides correct exercises.",
+    "howto-pas6-titol":"6. Save / Restore","howto-pas6-text":"<b>💾 Save</b> stores in the browser. <b>📂 Restore</b> brings it back. <b>🗑️ Delete</b> removes it.",
+    "howto-pas7-titol":"7. Print / Export / Import","howto-pas7-text":"<b>🖨 Print</b> generates a results sheet. <b>📤 Export</b> downloads JSON. <b>📥 Import</b> loads an exported JSON.",
+    "howto-enviar-titol":"📤 How to send your work to the teacher",
+    "howto-enviar-intro":"Once you have finished the activity, follow these <b>3 steps</b>:",
+    "howto-enviar-pas1":"<b>Save the session.</b> Click <b>💾 Save session</b> and write your <b>name and surname</b>. This way the PDF and the JSON will show your name.",
+    "howto-enviar-pas2":"<b>Upload the PDF to the shared folder.</b> Click <b>🖨 Print</b>, choose <b>\"Save as PDF\"</b>, save it as <code>surname_name_t6.pdf</code> and upload it to the intranet folder.",
+    "howto-enviar-pas3":"<b>Send the JSON by email.</b> Click <b>📤 Export JSON</b>, save it as <code>surname_name_t6.json</code> and send it attached to the teacher.",
+    "howto-enviar-avis":"<b>⚠️ Important:</b> always work from the <b>same browser and the same computer</b>. If you change device, export the JSON before leaving and import it on the other device with <b>📥 Import JSON</b>.",
+    "howto-legend":"<b>Tip:</b> use <b>Review errors</b>. Data is stored in <code>localStorage</code>."
+  }
+};
+
+/* ===== EXERCICIS (20) — NOMÉS CONTINGUT DE LA PRESENTACIÓ ===== */
+const EX = [
+  {type:"mc",ca:{q:"Què és el sistema hormonal o endocrí?",o:["Un sistema de comunicació i regulació format per glàndules i teixits que produeixen hormones","Un conjunt de músculs que regulen el moviment","Una part del sistema nerviós perifèric","Un tipus de neurona especialitzada"],a:0},es:{q:"¿Qué es el sistema hormonal o endocrino?",o:["Un sistema de comunicación y regulación formado por glándulas y tejidos que producen hormonas","Un conjunto de músculos que regulan el movimiento","Una parte del sistema nervioso periférico","Un tipo de neurona especializada"],a:0},en:{q:"What is the hormonal or endocrine system?",o:["A communication and regulation system made up of glands and tissues that produce hormones","A set of muscles that regulate movement","A part of the peripheral nervous system","A type of specialized neuron"],a:0}},
+
+  {type:"fill",ca:{q:"Una hormona és un ________ químic que viatja per la sang fins a cèl·lules amb receptor específic.",a:"missatger",variants:["missatger","mensajero","messenger"]},es:{q:"Una hormona es un ________ químico que viaja por la sangre hasta células con receptor específico.",a:"mensajero",variants:["mensajero","missatger","messenger"]},en:{q:"A hormone is a chemical ________ that travels through the blood to cells with a specific receptor.",a:"messenger",variants:["messenger","mensajero","missatger"]}},
+
+  {type:"mc",ca:{q:"Què caracteritza una glàndula endocrina?",o:["Utilitza conductes per transportar les secrecions","Vessa hormones al torrent sanguini","No produeix hormones","Només actua sobre el sistema nerviós"],a:1},es:{q:"¿Qué caracteriza a una glándula endocrina?",o:["Utiliza conductos para transportar las secreciones","Vierte hormonas al torrente sanguíneo","No produce hormonas","Solo actúa sobre el sistema nervioso"],a:1},en:{q:"What characterizes an endocrine gland?",o:["It uses ducts to transport secretions","It releases hormones into the bloodstream","It does not produce hormones","It only acts on the nervous system"],a:1}},
+
+  {type:"mc",ca:{q:"Què significa el mecanisme de “clau i tancadura” en l'acció hormonal?",o:["Que qualsevol cèl·lula respon a qualsevol hormona","Que només respon la cèl·lula diana amb el receptor exacte","Que les hormones entren a totes les cèl·lules","Que les hormones actuen sense receptor"],a:1},es:{q:"¿Qué significa el mecanismo de “llave y cerradura” en la acción hormonal?",o:["Que cualquier célula responde a cualquier hormona","Que solo responde la célula diana con el receptor exacto","Que las hormonas entran en todas las células","Que las hormonas actúan sin receptor"],a:1},en:{q:"What does the “lock and key” mechanism mean in hormonal action?",o:["That any cell responds to any hormone","That only the target cell with the exact receptor responds","That hormones enter all cells","That hormones act without a receptor"],a:1}},
+
+  {type:"mc",ca:{q:"Quina és la principal glàndula endocrina que rep ordres de l'hipotàlem?",o:["Tiroides","Hipòfisi","Pàncrees","Glàndula pineal"],a:1},es:{q:"¿Cuál es la principal glándula endocrina que recibe órdenes del hipotálamo?",o:["Tiroides","Hipófisis","Páncreas","Glándula pineal"],a:1},en:{q:"Which is the main endocrine gland that receives orders from the hypothalamus?",o:["Thyroid","Pituitary","Pancreas","Pineal gland"],a:1}},
+
+  {type:"match",shuffle:true,ca:{q:"Relaciona cada glàndula amb la seva ubicació o funció general:",pairs:[["Hipotàlem","Regula la hipòfisi i manté l'homeostasi"],["Hipòfisi","Glàndula mestra; controla altres glàndules"],["Tiroides","Regula el metabolisme"],["Glàndules suprarrenales","Resposta a l'estrès"]]},es:{q:"Relaciona cada glándula con su ubicación o función general:",pairs:[["Hipotálamo","Regula la hipófisis y mantiene la homeostasis"],["Hipófisis","Glándula maestra; controla otras glándulas"],["Tiroides","Regula el metabolismo"],["Glándulas suprarrenales","Respuesta al estrés"]]},en:{q:"Match each gland with its location or general function:",pairs:[["Hypothalamus","Regulates the pituitary and maintains homeostasis"],["Pituitary","Master gland; controls other glands"],["Thyroid","Regulates metabolism"],["Adrenal glands","Stress response"]]}},
+
+  {type:"mc",ca:{q:"Quina diferència de velocitat hi ha entre el sistema nerviós i l'endocrí?",o:["El nerviós és lent i l'endocrí és immediat","El nerviós és immediat (mil·lisegons) i l'endocrí és progressiu (minuts o hores)","Tots dos són igual de ràpids","L'endocrí és més ràpid que el nerviós"],a:1},es:{q:"¿Qué diferencia de velocidad hay entre el sistema nervioso y el endocrino?",o:["El nervioso es lento y el endocrino es inmediato","El nervioso es inmediato (milisegundos) y el endocrino es progresivo (minutos u horas)","Ambos son igual de rápidos","El endocrino es más rápido que el nervioso"],a:1},en:{q:"What speed difference is there between the nervous and endocrine systems?",o:["The nervous is slow and the endocrine is immediate","The nervous is immediate (milliseconds) and the endocrine is progressive (minutes or hours)","Both are equally fast","The endocrine is faster than the nervous"],a:1}},
+
+  {type:"fill",ca:{q:"El sistema nerviós utilitza impulsos elèctrics i ________, mentre que el sistema endocrí utilitza hormones transportades per la sang.",a:"neurotransmissors",variants:["neurotransmissors","neurotransmisores","neurotransmitters"]},es:{q:"El sistema nervioso utiliza impulsos eléctricos y ________, mientras que el sistema endocrino utiliza hormonas transportadas por la sangre.",a:"neurotransmisores",variants:["neurotransmisores","neurotransmissors","neurotransmitters"]},en:{q:"The nervous system uses electrical impulses and ________, while the endocrine system uses hormones transported by blood.",a:"neurotransmitters",variants:["neurotransmitters","neurotransmisores","neurotransmissors"]}},
+
+  {type:"mc",ca:{q:"En dansa, quin sistema explica millor l'energia estable durant tota la classe i el “subidón” post-assaig?",o:["El sistema nerviós somàtic","El sistema endocrí","El sistema nerviós parasimpàtic exclusivament","El sistema muscular"],a:1},es:{q:"En danza, ¿qué sistema explica mejor la energía estable durante toda la clase y el “subidón” post-ensayo?",o:["El sistema nervioso somático","El sistema endocrino","El sistema nervioso parasimpático exclusivamente","El sistema muscular"],a:1},en:{q:"In dance, which system best explains stable energy throughout the class and the post-rehearsal “rush”?",o:["The somatic nervous system","The endocrine system","The parasympathetic nervous system exclusively","The muscular system"],a:1}},
+
+  {type:"mc",ca:{q:"On es formen els ovòcits?",o:["Durant la vida fetal","Només després de la menopausa","A l'endometri","A la hipòfisi"],a:0},es:{q:"¿Dónde se forman los ovocitos?",o:["Durante la vida fetal","Solo después de la menopausia","En el endometrio","En la hipófisis"],a:0},en:{q:"Where are oocytes formed?",o:["During fetal life","Only after menopause","In the endometrium","In the pituitary"],a:0}},
+
+  {type:"fill",ca:{q:"La ________ ovàrica és la quantitat d'ovòcits que queden als ovaris i disminueix sobretot per atrèsia.",a:"reserva",variants:["reserva","reserve"]},es:{q:"La ________ ovárica es la cantidad de ovocitos que quedan en los ovarios y disminuye sobre todo por atresia.",a:"reserva",variants:["reserva","reserve"]},en:{q:"The ovarian ________ is the number of oocytes remaining in the ovaries and decreases mainly through atresia.",a:"reserve",variants:["reserve","reserva"]}},
+
+  {type:"match",shuffle:true,ca:{q:"Relaciona cada hormona amb la seva funció principal:",pairs:[["GnRH","Estimula la hipòfisi per alliberar FSH i LH"],["FSH","Favoreix el creixement dels folículs ovàrics"],["LH","El seu pic desencadena l'ovulació"],["Progesterona","Principal hormona del cos luti"]]},es:{q:"Relaciona cada hormona con su función principal:",pairs:[["GnRH","Estimula la hipófisis para liberar FSH y LH"],["FSH","Favorece el crecimiento de los folículos ováricos"],["LH","Su pico desencadena la ovulación"],["Progesterona","Principal hormona del cuerpo lúteo"]]},en:{q:"Match each hormone with its main function:",pairs:[["GnRH","Stimulates the pituitary to release FSH and LH"],["FSH","Promotes growth of ovarian follicles"],["LH","Its peak triggers ovulation"],["Progesterone","Main hormone of the corpus luteum"]]}},
+
+  {type:"order",shuffle:true,ca:{q:"Ordena l'eix hipotàlem–hipòfisi–ovari (1-4):",items:["L'hipotàlem allibera GnRH en pulsos","La hipòfisi respon amb FSH i LH","L'ovari produeix estradiol i progesterona","Aquestes hormones actuen sobre l'endometri i regulen l'eix"],a:[1,2,3,4]},es:{q:"Ordena el eje hipotálamo–hipófisis–ovario (1-4):",items:["El hipotálamo libera GnRH en pulsos","La hipófisis responde con FSH y LH","El ovario produce estradiol y progesterona","Estas hormonas actúan sobre el endometrio y regulan el eje"],a:[1,2,3,4]},en:{q:"Order the hypothalamus–pituitary–ovary axis (1-4):",items:["The hypothalamus releases GnRH in pulses","The pituitary responds with FSH and LH","The ovary produces estradiol and progesterone","These hormones act on the endometrium and regulate the axis"],a:[1,2,3,4]}},
+
+  {type:"mc",ca:{q:"Quin esdeveniment desencadena el pic de LH?",o:["La caiguda de l'estradiol","L'augment sostingut i alt d'estradiol mitjançant feedback positiu","La disminució de la FSH","La menstruació"],a:1},es:{q:"¿Qué acontecimiento desencadena el pico de LH?",o:["La caída del estradiol","El aumento sostenido y alto de estradiol mediante feedback positivo","La disminución de la FSH","La menstruación"],a:1},en:{q:"What event triggers the LH peak?",o:["The fall in estradiol","The sustained high increase in estradiol through positive feedback","The decrease in FSH","Menstruation"],a:1}},
+
+  {type:"mc",ca:{q:"Què passa en el fol·licle després de l'ovulació?",o:["Es transforma en cos luti i produeix progesterona","Es converteix en endometri","Desapareix immediatament sense deixar rastre","Es transforma en hipòfisi"],a:0},es:{q:"¿Qué ocurre en el folículo después de la ovulación?",o:["Se transforma en cuerpo lúteo y produce progesterona","Se convierte en endometrio","Desaparece inmediatamente sin dejar rastro","Se transforma en hipófisis"],a:0},en:{q:"What happens to the follicle after ovulation?",o:["It becomes the corpus luteum and produces progesterone","It becomes the endometrium","It disappears immediately without a trace","It becomes the pituitary"],a:0}},
+
+  {type:"fill",ca:{q:"El primer dia de sagnat es considera el dia ________ del cicle menstrual.",a:"1",variants:["1","u","one"]},es:{q:"El primer día de sangrado se considera el día ________ del ciclo menstrual.",a:"1",variants:["1","uno","one"]},en:{q:"The first day of bleeding is considered day ________ of the menstrual cycle.",a:"1",variants:["1","one","uno"]}},
+
+  {type:"mc",ca:{q:"Quina fase del cicle ovàric correspon al creixement dels folículs i a la regeneració de l'endometri?",o:["Fase lútia","Fase fol·licular","Ovulació","Menopausa"],a:1},es:{q:"¿Qué fase del ciclo ovárico corresponde al crecimiento de los folículos y a la regeneración del endometrio?",o:["Fase lútea","Fase folicular","Ovulación","Menopausia"],a:1},en:{q:"Which ovarian cycle phase corresponds to follicle growth and endometrial regeneration?",o:["Luteal phase","Follicular phase","Ovulation","Menopause"],a:1}},
+
+  {type:"mc",ca:{q:"Què produeix principalment el cos luti durant la fase lútia?",o:["FSH","LH","Progesterona","GnRH"],a:2},es:{q:"¿Qué produce principalmente el cuerpo lúteo durante la fase lútea?",o:["FSH","LH","Progesterona","GnRH"],a:2},en:{q:"What does the corpus luteum mainly produce during the luteal phase?",o:["FSH","LH","Progesterone","GnRH"],a:2}},
+
+  {type:"essay",ca:{q:"Explica com el sistema endocrí regula el cicle ovàric i quines hormones hi intervenen. Relaciona-ho amb la dansa.",keywords:[["hormones","hormonas","hormones"],["cicle","ciclo","cycle"],["ovari","ovario","ovary"],["dansa","danza","dance"]],model:"El sistema endocrí regula el cicle ovàric mitjançant l'eix hipotàlem–hipòfisi–ovari. L'hipotàlem allibera GnRH en pulsos; la hipòfisi respon amb FSH i LH. La FSH afavoreix el creixement dels fol·licles i l'estradiol; el pic de LH desencadena l'ovulació. Després, el fol·licle es transforma en cos luti i produeix progesterona. Aquestes hormones actuen sobre l'endometri i fan retroalimentació sobre l'eix. En dansa, conèixer aquestes fluctuacions pot ajudar a entendre canvis d'energia o de sensacions corporals, tot i que l'experiència és individual."},es:{q:"Explica cómo el sistema endocrino regula el ciclo ovárico y qué hormonas intervienen. Relaciónalo con la danza.",keywords:[["hormonas","hormones","hormones"],["ciclo","cicle","cycle"],["ovario","ovari","ovary"],["danza","dansa","dance"]],model:"El sistema endocrino regula el ciclo ovárico mediante el eje hipotálamo–hipófisis–ovario. El hipotálamo libera GnRH en pulsos; la hipófisis responde con FSH y LH. La FSH favorece el crecimiento de los folículos y el estradiol; el pico de LH desencadena la ovulación. Después, el folículo se transforma en cuerpo lúteo y produce progesterona. Estas hormonas actúan sobre el endometrio y hacen retroalimentación sobre el eje. En danza, conocer estas fluctuaciones puede ayudar a entender cambios de energía o de sensaciones corporales, aunque la experiencia es individual."},en:{q:"Explain how the endocrine system regulates the ovarian cycle and which hormones are involved. Relate it to dance.",keywords:[["hormones","hormonas","hormones"],["cycle","cicle","ciclo"],["ovary","ovari","ovario"],["dance","dansa","danza"]],model:"The endocrine system regulates the ovarian cycle through the hypothalamus–pituitary–ovary axis. The hypothalamus releases GnRH in pulses; the pituitary responds with FSH and LH. FSH promotes follicle growth and estradiol; the LH peak triggers ovulation. Afterwards, the follicle becomes the corpus luteum and produces progesterone. These hormones act on the endometrium and feed back on the axis. In dance, knowing these fluctuations can help understand changes in energy or bodily sensations, although the experience is individual."}}
+];
+
+/* ===== ESTAT ===== */
+let currentLang = "ca";
+let results = {};
+let reviewMode = false;
+let estat = { nomAlumne:"" };
+const STORAGE_KEY = "sistemahormonal_dansa_t6_v2";
+
+/* ===== RENDER ===== */
+function setLang(lang){
+  currentLang = lang;
+  document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.remove("active"));
+  const btn = document.querySelector(`.lang-switch button[onclick="setLang('${lang}')"]`);
+  if(btn) btn.classList.add("active");
+  renderToolbar();
+  render(); applyReviewFilter(); renderHowto();
+}
+
+function renderToolbar(){
+  const t = T[currentLang].toolbar;
+  document.getElementById("btn-save").textContent = t.save;
+  document.getElementById("btn-load").textContent = t.load;
+  document.getElementById("btn-reset").textContent = t.reset;
+  document.getElementById("btn-print").textContent = t.print;
+  document.getElementById("btn-export").textContent = t.export;
+  document.getElementById("btn-import").textContent = t.import;
+  document.getElementById("reviewBtn").textContent = reviewMode ? t.reviewExit : t.review;
+}
+
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function barrejarOpcions(ex){
+  if(!ex.shuffle) return {opcions:ex[currentLang].o, correcteIndex:ex[currentLang].a};
+  const opcions = ex[currentLang].o;
+  const parells = opcions.map((t,i)=>({t,orig:i}));
+  const barrejats = shuffleArray(parells);
+  return {opcions:barrejats.map(x=>x.t), correcteIndex:barrejats.findIndex(x=>x.orig===ex[currentLang].a)};
+}
+
+function renderHowto(){
+  const t = T[currentLang];
+  const titol = document.getElementById("howto-titol");
+  const body = document.getElementById("howto-body");
+  const legend = document.getElementById("howto-legend");
+  if(!titol||!body||!legend) return;
+  titol.textContent = t["howto-titol"];
+
+  let html = "";
+  for(let i=1;i<=7;i++){
+    html += `<div class="step"><h4>${t["howto-pas"+i+"-titol"]}</h4><p>${t["howto-pas"+i+"-text"]}</p></div>`;
+  }
+  html += `
+    <div class="step" style="grid-column:1/-1;background:#e8f5e9;border-color:#a5d6a7;">
+      <h4 style="color:#2e7d32;">${t["howto-enviar-titol"]}</h4>
+      <p>${t["howto-enviar-intro"]}</p>
+      <ol style="margin:8px 0 0 18px;padding:0;font-size:.88rem;color:#1f2933;">
+        <li>${t["howto-enviar-pas1"]}</li>
+        <li>${t["howto-enviar-pas2"]}</li>
+        <li>${t["howto-enviar-pas3"]}</li>
+      </ol>
+      <p style="margin-top:10px;">${t["howto-enviar-avis"]}</p>
+    </div>`;
+  body.innerHTML = html;
+  legend.innerHTML = t["howto-legend"];
+}
+
+function render(){
+  const quiz = document.getElementById("quiz");
+  quiz.innerHTML = "";
+  EX.forEach((ex,i)=>{
+    const d = ex[currentLang];
+    const div = document.createElement("div");
+    div.className = "exercise";
+    div.id = "ex"+i;
+    let html = `<h3>${T[currentLang].ex} ${i+1} <span class="badge">${T[currentLang].types[ex.type]}</span></h3>`;
+    html += `<p class="q">${d.q}</p>`;
+    if(ex.type==="mc"){
+      const {opcions, correcteIndex} = barrejarOpcions(ex);
+      ex._correcteIndexActual = correcteIndex;
+      html += `<div class="options">`;
+      opcions.forEach((opt,j)=>{ html += `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>`; });
+      html += `</div>`;
+    } else if(ex.type==="fill"||ex.type==="short"){
+      html += `<input type="text" id="in${i}" placeholder="${T[currentLang].select.replace('— ','').replace(' —','')}...">`;
+    } else if(ex.type==="essay"){
+      html += `<textarea id="in${i}" placeholder="${T[currentLang].select.replace('— ','').replace(' —','')}..."></textarea>`;
+    } else if(ex.type==="match"){
+      const parells = d.pairs;
+      let ordreOpcions = parells.map((_,k)=>k);
+      if(ex.shuffle) ordreOpcions = shuffleArray(ordreOpcions);
+      ex._ordreOpcions = ordreOpcions;
+      parells.forEach((p,j)=>{
+        html += `<div class="match-row"><span>${p[0]}</span><select id="m${i}_${j}"><option value="">${T[currentLang].select}</option>${ordreOpcions.map((origIdx)=>`<option value="${origIdx}">${parells[origIdx][1]}</option>`).join("")}</select></div>`;
+      });
+    } else if(ex.type==="order"){
+      let items = d.items.slice();
+      let ordreItems;
+      if(ex.shuffle){
+        const idxs = items.map((_,k)=>k);
+        const barrejats = shuffleArray(idxs);
+        items = barrejats.map(k=>d.items[k]);
+        ordreItems = barrejats.map(orig=>orig+1);
+      } else { ordreItems = items.map((_,k)=>k+1); }
+      ex._ordreCorrecte = ordreItems;
+      html += `<ul class="order-list">`;
+      items.forEach((it,j)=>{ html += `<li><input type="number" min="1" max="${items.length}" id="o${i}_${j}"> ${it}</li>`; });
+      html += `</ul>`;
+    }
+    html += `<button class="btn-check" onclick="check(${i})">${T[currentLang].check}</button>`;
+    html += `<div class="feedback" id="fb${i}"></div>`;
+    div.innerHTML = html;
+    quiz.appendChild(div);
+  });
+  updateStatus();
+}
+
+/* ===== CORRECCIÓ ===== */
+function normalize(s){
+  return s.toString().toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,;:!?·\-_.]/g,"").replace(/\s+/g,"");
+}
+
+function check(i, silent){
+  const ex = EX[i], d = ex[currentLang];
+  const fb = document.getElementById("fb"+i);
+  const card = document.getElementById("ex"+i);
+  let ok = false, correctText = "";
+
+  if(ex.type==="mc"){
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    const correcteIndex = ex._correcteIndexActual !== undefined ? ex._correcteIndexActual : d.a;
+    if(sel && parseInt(sel.value)===correcteIndex) ok = true;
+    correctText = d.o[correcteIndex];
+  } else if(ex.type==="fill"||ex.type==="short"){
+    const val = document.getElementById("in"+i).value;
+    const variants = d.variants && d.variants.length ? d.variants : [d.a];
+    if(variants.some(v=>normalize(v)===normalize(val))) ok = true;
+    correctText = d.a;
+    if(ok && normalize(val)!==normalize(d.a) && d.variants && d.variants.length){
+      fb.className = "feedback ok";
+      fb.innerHTML = T[currentLang].variantsOk(d.a);
+      results[i] = true;
+      card.classList.remove("corrected","failed"); card.classList.add("corrected");
+      if(!silent){ updateStatus(); if(reviewMode) applyReviewFilter(); }
+      return;
+    }
+  } else if(ex.type==="essay"){
+    const val = document.getElementById("in"+i).value.toLowerCase();
+    const keywords = d.keywords.flat();
+    const trobades = keywords.filter(k=>val.includes(k.toLowerCase()));
+    const minParaules = 15;
+    const paraules = val.split(/\s+/).filter(w=>w.length>0).length;
+    if(trobades.length >= 2 && paraules >= minParaules) ok = true;
+    correctText = d.model;
+  } else if(ex.type==="match"){
+    ok = true;
+    d.pairs.forEach((p,j)=>{ const sel = document.getElementById("m"+i+"_"+j).value; if(parseInt(sel)!==j) ok=false; });
+    correctText = d.pairs.map((p,j)=>`${p[0]} → ${p[1]}`).join("; ");
+  } else if(ex.type==="order"){
+    ok = true;
+    const ordreCorrecte = ex._ordreCorrecte || d.a;
+    ordreCorrecte.forEach((val,j)=>{ const inp = document.getElementById("o"+i+"_"+j).value; if(parseInt(inp)!==val) ok=false; });
+    correctText = d.items.map((it,j)=>`${d.a[j]}. ${it}`).join(" | ");
+  }
+
+  fb.className = "feedback " + (ok?"ok":"err");
+  fb.textContent = ok ? T[currentLang].correct : T[currentLang].incorrect + correctText;
+  results[i] = ok;
+  card.classList.remove("corrected","failed"); card.classList.add(ok?"corrected":"failed");
+  if(!silent){ updateStatus(); if(reviewMode) applyReviewFilter(); }
+}
+
+/* ===== REPÀS ===== */
+function toggleReview(){
+  if(!reviewMode){
+    const failed = Object.keys(results).filter(k=>results[k]===false);
+    if(failed.length===0){
+      showBanner(T[currentLang].reviewEmpty);
+      return;
+    }
+    reviewMode = true;
+    document.body.classList.add("review-mode");
+    document.getElementById("reviewBtn").textContent = T[currentLang].toolbar.reviewExit;
+    showBanner(T[currentLang].reviewOn);
+  } else {
+    reviewMode = false;
+    document.body.classList.remove("review-mode");
+    document.getElementById("reviewBtn").textContent = T[currentLang].toolbar.review;
+    showBanner(T[currentLang].reviewOff);
+  }
+  applyReviewFilter();
+  updateStatus();
+}
+
+function applyReviewFilter(){
+  document.querySelectorAll(".exercise").forEach(card=>{
+    card.classList.remove("failed","corrected");
+    const idx = parseInt(card.id.replace("ex",""));
+    if(results[idx]===true) card.classList.add("corrected");
+    if(results[idx]===false) card.classList.add("failed");
+  });
+}
+
+/* ===== SESSIÓ ===== */
+function collectState(){
+  const state = { lang:currentLang, results:results, reviewMode:reviewMode, nomAlumne:estat.nomAlumne||"", answers:{}, timestamp:Date.now() };
+  EX.forEach((ex,i)=>{
+    const d = ex[currentLang];
+    if(ex.type==="mc"){ const sel = document.querySelector(`input[name="q${i}"]:checked`); state.answers[i] = sel ? parseInt(sel.value) : null; }
+    else if(ex.type==="fill"||ex.type==="short"||ex.type==="essay"){ state.answers[i] = document.getElementById("in"+i).value; }
+    else if(ex.type==="match"){ state.answers[i] = d.pairs.map((_,j)=>document.getElementById("m"+i+"_"+j).value); }
+    else if(ex.type==="order"){ state.answers[i] = d.items.map((_,j)=>document.getElementById("o"+i+"_"+j).value); }
+  });
+  return state;
+}
+
+function saveSession(){
+  if(!estat.nomAlumne){
+    const nom = prompt(T[currentLang].demanarNom);
+    if(!nom) return;
+    estat.nomAlumne = nom.trim();
+  }
+  const state = collectState();
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); showBanner(T[currentLang].saved); }
+  catch(e){ showBanner("⚠️ No s'ha pogut guardar: "+e.message); }
+}
+
+function loadSession(silent){
+  let raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw){
+    if(!silent) showBanner(T[currentLang].noSession);
+    return false;
+  }
+  try{
+    const state = JSON.parse(raw);
+    applyState(state);
+    if(!silent) showBanner(T[currentLang].loaded);
+    return true;
+  }catch(e){
+    if(!silent) showBanner("⚠️ Error en recuperar: "+e.message);
+    return false;
+  }
+}
+
+function applyState(state){
+  currentLang = state.lang || "ca";
+  document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.remove("active"));
+  const btn = document.querySelector(`.lang-switch button[onclick="setLang('${currentLang}')"]`);
+  if(btn) btn.classList.add("active");
+  results = state.results || {};
+  estat.nomAlumne = state.nomAlumne || "";
+  reviewMode = false;
+  document.body.classList.remove("review-mode");
+  renderToolbar();
+  render(); renderHowto();
+  EX.forEach((ex,i)=>{
+    const val = state.answers ? state.answers[i] : null;
+    if(val===undefined||val===null) return;
+    if(ex.type==="mc"){ const radio = document.querySelector(`input[name="q${i}"][value="${val}"]`); if(radio) radio.checked = true; }
+    else if(ex.type==="fill"||ex.type==="short"||ex.type==="essay"){ const inp = document.getElementById("in"+i); if(inp) inp.value = val; }
+    else if(ex.type==="match"){ val.forEach((v,j)=>{ const sel = document.getElementById("m"+i+"_"+j); if(sel) sel.value = v; }); }
+    else if(ex.type==="order"){ val.forEach((v,j)=>{ const inp = document.getElementById("o"+i+"_"+j); if(inp) inp.value = v; }); }
+  });
+  Object.keys(results).forEach(k=>{ const i = parseInt(k); if(!isNaN(i)) check(i, true); });
+  applyReviewFilter(); updateStatus();
+}
+
+function resetSession(){
+  localStorage.removeItem(STORAGE_KEY);
+  results = {}; estat.nomAlumne = ""; reviewMode = false;
+  document.body.classList.remove("review-mode");
+  renderToolbar();
+  render(); showBanner(T[currentLang].reset); updateStatus();
+}
+
+/* ===== UTILITATS ===== */
+function showBanner(msg, withPrompt){
+  const b = document.getElementById("banner");
+  b.innerHTML = msg;
+  if(withPrompt){
+    const yes = document.createElement("button"); yes.textContent = T[currentLang].yes;
+    yes.onclick = ()=>{ loadSession(); b.classList.remove("show"); };
+    const no = document.createElement("button"); no.className = "ghost"; no.textContent = T[currentLang].no;
+    no.onclick = ()=>{ resetSession(); b.classList.remove("show"); };
+    b.appendChild(yes); b.appendChild(no);
+  }
+  b.classList.add("show");
+  if(!withPrompt){ clearTimeout(b._t); b._t = setTimeout(()=>b.classList.remove("show"),3500); }
+}
+
+function mostrarMissatgeLliurament(){
+  const b = document.getElementById("banner");
+  b.innerHTML = T[currentLang].missatgeLliurament;
+  b.classList.add("show");
+  clearTimeout(b._t); b._t = setTimeout(()=>b.classList.remove("show"),20000);
+}
+
+function updateStatus(){
+  const total = EX.length;
+  const done = Object.keys(results).length;
+  const ok = Object.values(results).filter(v=>v===true).length;
+  const ko = Object.values(results).filter(v=>v===false).length;
+  const labels = { ca:`Respostes: ${done}/${total} · ✅ ${ok} · ❌ ${ko}`, es:`Respuestas: ${done}/${total} · ✅ ${ok} · ❌ ${ko}`, en:`Answers: ${done}/${total} · ✅ ${ok} · ❌ ${ko}` };
+  document.getElementById("status").textContent = labels[currentLang];
+}
+
+/* ===== IMPRIMIR ===== */
+function imprimir(){
+  const lang = currentLang, t = T[lang];
+  let encerts = 0, fetes = 0;
+  EX.forEach((p,i)=>{ const resp = results[i]; if(resp!==undefined){ fetes++; if(resp===true) encerts++; } });
+  const total = EX.length;
+  const pct = total ? Math.round((encerts/total)*100) : 0;
+  const filesDetall = EX.map((p,i)=>{
+    const d = p[lang], resp = results[i], ok = resp===true;
+    const est = (resp===undefined)?t.imprimirPendent:(ok?t.imprimirSi:t.imprimirNo);
+    const color = (resp===undefined)?"#999":(ok?"#2e7d32":"#c62828");
+    let respostaAlumne = "—";
+    if(p.type==="mc"){ const sel = document.querySelector(`input[name="q${i}"]:checked`); if(sel) respostaAlumne = d.o[parseInt(sel.value)] || "—"; }
+    else if(p.type==="fill"||p.type==="short"||p.type==="essay"){ const inp = document.getElementById("in"+i); respostaAlumne = inp ? inp.value : "—"; }
+    else if(p.type==="match"||p.type==="order"){ respostaAlumne = (resp===true)?"Correcte":(resp===false?"Incorrecte":"—"); }
+    let respostaCorrecta = "—";
+    if(p.type==="mc") respostaCorrecta = d.o[d.a];
+    else if(p.type==="fill"||p.type==="short") respostaCorrecta = d.a;
+    else if(p.type==="essay") respostaCorrecta = d.model;
+    else if(p.type==="match") respostaCorrecta = d.pairs.map(pp=>`${pp[0]} → ${pp[1]}`).join("; ");
+    else if(p.type==="order") respostaCorrecta = d.items.map((it,j)=>`${d.a[j]}. ${it}`).join(" | ");
+    return `<tr><td>${i+1}</td><td>${d.q.replace(/<[^>]+>/g,"").slice(0,120)}</td><td>${respostaAlumne}</td><td>${respostaCorrecta}</td><td style="color:${color};font-weight:700">${est}</td></tr>`;
+  }).join("");
+  const nomAlumne = estat.nomAlumne || "(sense nom)";
+  const html = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><title>${t.imprimirTitol}</title>
+    <style>body{font-family:Georgia,serif;color:#1f2933;padding:1.5rem;font-size:11pt}
+    h1{color:#0f4c5c;font-size:16pt;margin:0 0 .2rem}
+    h2{color:#0f4c5c;font-size:13pt;margin:1rem 0 .3rem;border-bottom:2px solid #e36414;padding-bottom:.2rem}
+    .meta{display:flex;gap:2rem;margin:.6rem 0 1rem;font-size:10.5pt}
+    .meta span{display:inline-block;border-bottom:1px solid #999;min-width:180px}
+    table{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:9.5pt}
+    th,td{border:1px solid #ccc;padding:.3rem .45rem;text-align:left;vertical-align:top}
+    th{background:#eef4f5;color:#0f4c5c}
+    .resum-grid{display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1.5rem;font-size:10.5pt}
+    @media print{body{padding:0}}</style></head><body>
+    <h1>${t.imprimirTitol}</h1>
+    <div class="meta"><div>${t.imprimirAlumne} <span>${nomAlumne}</span></div><div>${t.imprimirData} <span>${new Date().toLocaleDateString()}</span></div></div>
+    <h2>${t.imprimirResum}</h2>
+    <div class="resum-grid"><div><strong>${t.imprimirTotal}:</strong> ${total}</div><div><strong>${t.imprimirFetes}:</strong> ${fetes}</div><div><strong>${t.imprimirEncerts}:</strong> ${encerts}</div><div><strong>${t.imprimirPct}:</strong> ${pct} %</div></div>
+    <h2>${t.imprimirDetall}</h2>
+    <table><thead><tr><th>${t.imprimirNum}</th><th>${t.imprimirPregunta}</th><th>${t.imprimirResposta}</th><th>${t.imprimirCorrecta}</th><th>${t.imprimirEncert}</th></tr></thead><tbody>${filesDetall}</tbody></table>
+    </body></html>`;
+  const win = window.open("", "_blank");
+  if(!win){ alert(t.popupBlocked); return; }
+  win.document.open(); win.document.write(html); win.document.close(); win.focus();
+  setTimeout(()=>{ try{ win.print(); }catch(e){} mostrarMissatgeLliurament(); }, 400);
+}
+
+/* ===== EXPORTAR ===== */
+function exportar(){
+  const state = collectState();
+  let encerts = 0, fetes = 0;
+  const detall = EX.map((p,i)=>{
+    const resp = state.results[i], ok = resp===true;
+    if(resp!==undefined){ fetes++; if(ok) encerts++; }
+    const d = p[currentLang];
+    let respostaText = "";
+    if(p.type==="mc"){ const sel = state.answers[i]; respostaText = (sel!==null&&sel!==undefined)?(d.o[sel]||""):""; }
+    else if(p.type==="fill"||p.type==="short"||p.type==="essay"){ respostaText = state.answers[i] || ""; }
+    else if(p.type==="match"||p.type==="order"){ respostaText = JSON.stringify(state.answers[i]||[]); }
+    let correctaText = "";
+    if(p.type==="mc") correctaText = d.o[d.a];
+    else if(p.type==="fill"||p.type==="short") correctaText = d.a;
+    else if(p.type==="essay") correctaText = d.model;
+    else if(p.type==="match") correctaText = d.pairs.map(pp=>`${pp[0]} → ${pp[1]}`).join("; ");
+    else if(p.type==="order") correctaText = d.items.map((it,j)=>`${d.a[j]}. ${it}`).join(" | ");
+    return { num:i+1, tipus:p.type, encert:resp===undefined?null:ok, resposta_alumne:respostaText, resposta_correcta:correctaText };
+  });
+  const data = {
+    activitat:"Sistema Hormonal i Dansa",
+    alumne: state.nomAlumne || "(sense nom)",
+    data_exportacio: new Date().toISOString(),
+    idioma_actual: currentLang,
+    total_preguntes: EX.length,
+    respostes_fetes: fetes,
+    encerts: encerts,
+    answers: state.answers,
+    detall
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  const avui = new Date().toISOString().slice(0,10);
+  const nomFitxer = (state.nomAlumne || "sense_nom").replace(/\s+/g,"_");
+  a.download = `${nomFitxer}_${avui}_t6.json`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  mostrarMissatgeLliurament();
+}
+
+/* ===== IMPORTAR ===== */
+function importar(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (e)=>{
+    try{
+      const data = JSON.parse(e.target.result);
+      const results = {};
+      if(Array.isArray(data.detall)){
+        data.detall.forEach(d=>{ if(d.encert!==null&&d.encert!==undefined) results[d.num-1] = d.encert; });
+      } else if(data.results){
+        Object.assign(results, data.results);
+      }
+      const state = {
+        lang: data.idioma_actual || data.lang || "ca",
+        results: results,
+        reviewMode: false,
+        nomAlumne: data.alumne || data.nomAlumne || "",
+        answers: data.answers || {},
+        timestamp: data.data_exportacio ? new Date(data.data_exportacio).getTime() : Date.now()
+      };
+      applyState(state);
+      showBanner(`✅ Sessió importada: ${state.nomAlumne||"sense nom"} · ${Object.keys(results).length} respostes.`);
+    } catch(err){ alert("❌ No s'ha pogut importar el JSON: "+err.message); }
+    finally { ev.target.value = ""; }
+  };
+  reader.readAsText(file);
+}
+
+/* ===== INICIALITZACIÓ ===== */
+function init(){
+  let raw = localStorage.getItem(STORAGE_KEY);
+  renderToolbar(); render(); renderHowto();
+  if(raw){
+    setTimeout(()=>{ showBanner(T[currentLang].restorePrompt, true); }, 400);
+  }
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Hormonal i Dansa - Diapositives</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',Roboto,sans-serif;background:#1a1a2e;display:flex;flex-direction:column;align-items:center;padding:20px;}
+  .lang-switch{display:flex;gap:10px;margin-bottom:20px;width:100%;max-width:1050px;}
+  .lang-switch button{background:#fff;border:2px solid #e94560;color:#e94560;padding:8px 18px;border-radius:30px;font-weight:600;cursor:pointer;transition:.2s;font-size:.9rem;font-family:inherit;}
+  .lang-switch button.active,.lang-switch button:hover{background:#e94560;color:#fff;}
+  .slide{width:100%;max-width:1050px;background:#fff;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.4);margin-bottom:40px;overflow:hidden;page-break-inside:avoid;}
+  .slide-header{background:linear-gradient(135deg,#16213e,#0f3460);color:#fff;padding:18px 28px;}
+  .slide-header h2{font-size:1.4rem;font-weight:600;}
+  .slide-header .subtitle{font-size:.85rem;opacity:.8;margin-top:3px;}
+  .slide-body{padding:22px 28px;}
+  .section-title{font-size:1.05rem;font-weight:700;color:#0f3460;border-left:5px solid #e94560;padding-left:12px;margin-bottom:10px;margin-top:18px;}
+  .section-title:first-of-type{margin-top:0;}
+  ul{list-style:none;padding-left:0;}
+  ul li{padding:5px 0 5px 20px;position:relative;font-size:.92rem;line-height:1.55;color:#2d3436;}
+  ul li::before{content:"▸";color:#e94560;font-weight:bold;position:absolute;left:0;}
+  .practical-box{background:#f0f7ff;border-left:4px solid #0f3460;padding:12px 16px;margin-top:18px;border-radius:0 8px 8px 0;}
+  .practical-box strong{color:#0f3460;display:block;margin-bottom:6px;font-size:.9rem;text-transform:uppercase;letter-spacing:.5px;}
+  .practical-box p{font-size:.9rem;color:#444;line-height:1.5;}
+  .image-placeholder{background:#e8eef5;border:2px dashed #b0c4de;border-radius:12px;padding:18px 15px;text-align:center;color:#4a6a8a;font-size:.85rem;min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:15px 0;}
+  .image-placeholder .icon{font-size:1.8rem;margin-bottom:6px;}
+  .source{font-size:.75rem;color:#888;margin-top:15px;border-top:1px solid #eee;padding-top:8px;font-style:italic;}
+  .two-col{display:flex;gap:25px;flex-wrap:wrap;}
+  .two-col>div{flex:1;min-width:280px;}
+  @media(max-width:700px){.two-col{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<div class="lang-switch">
+  <button id="btn-ca" class="active" onclick="setLang('ca')">Català</button>
+  <button id="btn-es" onclick="setLang('es')">Castellano</button>
+  <button id="btn-en" onclick="setLang('en')">English</button>
+</div>
+
+<div id="slides"></div>
+
+<script>
+const DATA = {
+  ca: {
+    s1:{title:"1. El sistema hormonal o endocrí",sub:"Comunicació i regulació de l'organisme",
+      s1:"Què és?",
+      l1:["És un sistema de <strong>comunicació i regulació</strong> de l'organisme.",
+          "Està format per un conjunt de <strong>glàndules i teixits</strong> que produeixen i alliberen <strong>hormones</strong>.",
+          "La seva funció és <strong>regular i coordinar</strong> diferents activitats de l'organisme."],
+      s2:"Què és una hormona?",
+      l2:["<strong>Missatger químic</strong> que viatja per la sang fins a cèl·lules amb un <strong>receptor específic</strong>.",
+          "Només respon la <strong>cèl·lula diana</strong> que té el receptor exacte: mecanisme de <strong>clau i tancadura</strong>.",
+          "Contribueix a mantenir l'<strong>homeostasi</strong>: temperatura, aigua i glucosa."],
+      img:"Esquema: hormona → torrent sanguini → receptor específic → resposta cel·lular",
+      source:"Presentació: Sistema hormonal aplicado a la danza."},
+    s2:{title:"2. Glàndules endocrines",sub:"Productores i alliberadores d'hormones",
+      s1:"Què són?",
+      l1:["Estructures especialitzades a <strong>produir i alliberar hormones</strong>.",
+          "A diferència de les glàndules exocrines, <strong>no utilitzen conductes</strong>.",
+          "Alliberen les hormones al líquid que envolta les cèl·lules i, després, a la <strong>sang</strong>."],
+      s2:"Principals glàndules",
+      l2:["<strong>Hipotàlem</strong> i <strong>hipòfisi</strong> (principal glàndula endocrina).",
+          "<strong>Pineal</strong>, <strong>tiroides</strong>, <strong>paratiroides</strong>, <strong>timo</strong>.",
+          "<strong>Glàndules suprarrenals</strong>, <strong>pàncrees endocrí</strong>.",
+          "<strong>Ovaris</strong> i <strong>testicles</strong>."],
+      img:"Mapa corporal de les glàndules endocrines",
+      source:"Presentació: Sistema hormonal aplicado a la danza."},
+    s3:{title:"3. Sistema nerviós vs. sistema endocrí",sub:"Diferències de velocitat i durada",
+      s1:"Sistema nerviós",
+      l1:["<strong>Impuls elèctric</strong> + <strong>neurotransmissors</strong>.",
+          "Velocitat: resposta <strong>immediata</strong> en mil·lisegons.",
+          "Durada: efecte <strong>breu i localitzat</strong>.",
+          "En dansa: equilibri instantani en un gir."],
+      s2:"Sistema endocrí",
+      l2:["<strong>Hormones</strong> transportades pel <strong>torrent sanguini</strong>.",
+          "Velocitat: acció <strong>progressiva</strong> en minuts o hores.",
+          "Durada: efecte <strong>sostingut</strong> durant tota la classe.",
+          "En dansa: energia estable i “subidón” post-assaig."],
+      img:"Comparació visual: sistema nerviós vs. sistema endocrí",
+      source:"Presentació: Sistema hormonal aplicado a la danza."},
+    s4:{title:"4. Eixos hormonals",sub:"Hipotàlem–hipòfisi–glàndula diana",
+      s1:"Organització de l'eix",
+      l1:["L'<strong>hipotàlem</strong> allibera hormones que arriben a la <strong>hipòfisi</strong>.",
+          "La <strong>hipòfisi</strong> respon alliberant hormones que actuen sobre <strong>glàndules diana</strong>.",
+          "Les hormones de la glàndula diana fan <strong>retroalimentació negativa</strong> sobre l'hipotàlem i la hipòfisi."],
+      s2:"Exemples d'eixos",
+      l2:["<strong>Eix tiroïdal</strong>.",
+          "<strong>Eix adrenal</strong>.",
+          "<strong>Eix gonadal</strong>."],
+      img:"Esquema: hipotàlem → hipòfisi → glàndula diana → retroalimentació negativa",
+      source:"Presentació: Sistema hormonal aplicado a la danza."},
+    s5:{title:"5. Origen dels ovòcits",sub:"Reserva ovàrica i pubertat",
+      s1:"Abans de néixer",
+      l1:["Els <strong>ovòcits es formen durant la vida fetal</strong>.",
+          "En néixer, cada ovòcit està dins d'un <strong>fol·licle primordial</strong>."],
+      s2:"Reserva ovàrica i pubertat",
+      l2:["La <strong>reserva ovàrica</strong> és la quantitat d'ovòcits que queden als ovaris.",
+          "Disminueix sobretot per <strong>atrèsia</strong> (pèrdua natural de fol·licles).",
+          "A partir de la <strong>pubertat</strong>, en un cicle ovulatori normalment <strong>un fol·licle madura</strong> i allibera un ovòcit."],
+      img:"Esquema: ovari, fol·licle primordial i ovòcit immadur",
+      source:"Presentació: Sistema hormonal aplicado a la danza."},
+    s6:{title:"6. Hormones de l'eix reproductiu",sub:"GnRH, FSH, LH, estradiol i progesterona",
+      s1:"Hipotàlem i hipòfisi",
+      l1:["<strong>GnRH</strong>: hormona alliberadora de gonadotropines (FSH i LH).",
+          "<strong>FSH</strong>: hormona fol·liculoestimulant; afavoreix el creixement dels fol·licles ovàrics.",
+          "<strong>LH</strong>: hormona luteinitzant; el seu <strong>pic</strong> desencadena l'<strong>ovulació</strong>."],
+      s2:"Ovari",
+      l2:["El fol·licle dominant produeix cada vegada més <strong>estradiol</strong>.",
+          "Després de l'ovulació, el fol·licle es transforma en <strong>cos luti</strong>.",
+          "El cos luti produeix principalment <strong>progesterona</strong>."],
+      img:"Esquema: GnRH → FSH/LH → estradiol/progesterona",
+      source:"Presentació: Sistema hormonal aplicado a la danza."},
+    s7:{title:"7. Eix hipotàlem–hipòfisi–ovari",sub:"Com es regula el cicle",
+      s1:"Funcionament",
+      l1:["L'<strong>hipotàlem</strong> libera GnRH en pulsos.",
+          "La <strong>hipòfisi</strong> respon alliberant FSH i LH a la sang.",
+          "L'<strong>ovari</strong> produeix estradiol i progesterona."],
+      s2:"Retroalimentació",
+      l2:["L'estradiol i la progesterona actuen sobre l'<strong>endometri</strong>.",
+          "També regulen el propi eix mitjançant <strong>retroalimentació</strong>.",
+          "La retroalimentació pot ser <strong>negativa</strong> (fren) o <strong>positiva</strong> (pic de LH)."],
+      img:"Diagrama: hipotàlem → hipòfisi → ovari → endometri",
+      source:"Presentació: Sistema hormonal aplicado a la danza."},
+    s8:{title:"8. Cicle ovàric i uterí",sub:"Fases i punts clau",
+      s1:"On es llegeix el cicle?",
+      l1:["<strong>Ovari</strong>: un fol·licle madura, s'allibera un ovòcit i el fol·licle es transforma en cos luti.",
+          "<strong>Úter</strong>: l'endometri es desprèn, torna a créixer i es prepara per a una possible implantació."],
+      s2:"Punts clau",
+      l2:["El <strong>primer dia de sagnat</strong> és el dia 1.",
+          "La menstruació coincideix amb l'inici de la <strong>fase fol·licular</strong>.",
+          "El dia de l'<strong>ovulació</strong> pot variar."],
+      img:"Cicle ovàric: fase fol·licular, ovulació i fase lútia",
+      source:"Presentació: Sistema hormonal aplicado a la danza."},
+    s9:{title:"9. Fase fol·licular",sub:"El fol·licle madura",
+      s1:"Inici",
+      l1:["Cauen l'estradiol i la progesterona del cicle anterior.",
+          "Disminueix el fren sobre l'eix i <strong>augmenta la FSH</strong>."],
+      s2:"Ovari i úter",
+      l2:["La FSH afavoreix el creixement de <strong>varios fol·licles</strong>.",
+          "Un fol·licle es fa <strong>dominant</strong> i produeix cada vegada més estradiol.",
+          "L'estradiol estimula la <strong>regeneració i creixement de l'endometri</strong>."],
+      img:"Fase fol·licular: FSH, fol·licle dominant i estradiol",
+      source:"Presentació: Sistema hormonal aplicado a la danza."},
+    s10:{title:"10. Ovulació i fase lútia",sub:"Pic de LH i cos luti",
+      s1:"Ovulació",
+      l1:["Durant gran part del cicle, les hormones ovàriques fan <strong>feedback negatiu</strong>.",
+          "Just abans de l'ovulació, l'<strong>estradiol alt i sostingut</strong> fa <strong>feedback positiu</strong>.",
+          "Això provoca el <strong>pic de LH</strong>, que desencadena l'alliberament de l'ovòcit."],
+      s2:"Fase lútia",
+      l2:["El fol·licle es transforma en <strong>cos luti</strong>.",
+          "El cos luti produeix principalment <strong>progesterona</strong>.",
+          "La progesterona prepara l'endometri per a una possible implantació."],
+      img:"Corbes hormonals: FSH, LH, estradiol i progesterona",
+      source:"Presentació: Sistema hormonal aplicado a la danza."}
+  },
+  es: {
+    s1:{title:"1. El sistema hormonal o endocrino",sub:"Comunicación y regulación del organismo",
+      s1:"¿Qué es?",
+      l1:["Es un sistema de <strong>comunicación y regulación</strong> del organismo.",
+          "Está formado por un conjunto de <strong>glándulas y tejidos</strong> que producen y liberan <strong>hormonas</strong>.",
+          "Su función es <strong>regular y coordinar</strong> diferentes actividades del organismo."],
+      s2:"¿Qué es una hormona?",
+      l2:["<strong>Mensajero químico</strong> que viaja por la sangre hacia células con un <strong>receptor específico</strong>.",
+          "Solo responde la <strong>célula diana</strong> con el receptor exacto: mecanismo de <strong>llave y cerradura</strong>.",
+          "Contribuye a mantener la <strong>homeostasis</strong>: temperatura, agua y glucosa."],
+      img:"Esquema: hormona → torrente sanguíneo → receptor específico → respuesta celular",
+      source:"Presentación: Sistema hormonal aplicado a la danza."},
+    s2:{title:"2. Glándulas endocrinas",sub:"Productoras y liberadoras de hormonas",
+      s1:"¿Qué son?",
+      l1:["Estructuras especializadas en <strong>producir y liberar hormonas</strong>.",
+          "A diferencia de las glándulas exocrinas, <strong>no utilizan conductos</strong>.",
+          "Liberan las hormonas al líquido que rodea las células y, después, a la <strong>sangre</strong>."],
+      s2:"Principales glándulas",
+      l2:["<strong>Hipotálamo</strong> e <strong>hipófisis</strong> (principal glándula endocrina).",
+          "<strong>Pineal</strong>, <strong>tiroides</strong>, <strong>paratiroides</strong>, <strong>timo</strong>.",
+          "<strong>Glándulas suprarrenales</strong>, <strong>páncreas endocrino</strong>.",
+          "<strong>Ovarios</strong> y <strong>testículos</strong>."],
+      img:"Mapa corporal de las glándulas endocrinas",
+      source:"Presentación: Sistema hormonal aplicado a la danza."},
+    s3:{title:"3. Sistema nervioso vs. sistema endocrino",sub:"Diferencias de velocidad y duración",
+      s1:"Sistema nervioso",
+      l1:["<strong>Impulso eléctrico</strong> + <strong>neurotransmisores</strong>.",
+          "Velocidad: respuesta <strong>inmediata</strong> en milisegundos.",
+          "Duración: efecto <strong>breve y localizado</strong>.",
+          "En danza: equilibrio instantáneo en un giro."],
+      s2:"Sistema endocrino",
+      l2:["<strong>Hormonas</strong> transportadas por el <strong>torrente sanguíneo</strong>.",
+          "Velocidad: acción <strong>progresiva</strong> en minutos u horas.",
+          "Duración: efecto <strong>sostenido</strong> durante toda la clase.",
+          "En danza: energía estable y “subidón” post-ensayo."],
+      img:"Comparación visual: sistema nervioso vs. sistema endocrino",
+      source:"Presentación: Sistema hormonal aplicado a la danza."},
+    s4:{title:"4. Ejes hormonales",sub:"Hipotálamo–hipófisis–glándula diana",
+      s1:"Organización del eje",
+      l1:["El <strong>hipotálamo</strong> libera hormonas que llegan a la <strong>hipófisis</strong>.",
+          "La <strong>hipófisis</strong> responde liberando hormonas que actúan sobre <strong>glándulas diana</strong>.",
+          "Las hormonas de la glándula diana hacen <strong>retroalimentación negativa</strong> sobre el hipotálamo y la hipófisis."],
+      s2:"Ejemplos de ejes",
+      l2:["<strong>Eje tiroideo</strong>.",
+          "<strong>Eje adrenal</strong>.",
+          "<strong>Eje gonadal</strong>."],
+      img:"Esquema: hipotálamo → hipófisis → glándula diana → retroalimentación negativa",
+      source:"Presentación: Sistema hormonal aplicado a la danza."},
+    s5:{title:"5. Origen de los ovocitos",sub:"Reserva ovárica y pubertad",
+      s1:"Antes de nacer",
+      l1:["Los <strong>ovocitos se forman durante la vida fetal</strong>.",
+          "Al nacer, cada ovocito está dentro de un <strong>folículo primordial</strong>."],
+      s2:"Reserva ovárica y pubertad",
+      l2:["La <strong>reserva ovárica</strong> es la cantidad de ovocitos que quedan en los ovarios.",
+          "Disminuye sobre todo por <strong>atresia</strong> (pérdida natural de folículos).",
+          "A partir de la <strong>pubertad</strong>, en un ciclo ovulatorio normalmente <strong>un folículo madura</strong> y libera un ovocito."],
+      img:"Esquema: ovario, folículo primordial y ovocito inmaduro",
+      source:"Presentación: Sistema hormonal aplicado a la danza."},
+    s6:{title:"6. Hormonas del eje reproductivo",sub:"GnRH, FSH, LH, estradiol y progesterona",
+      s1:"Hipotálamo e hipófisis",
+      l1:["<strong>GnRH</strong>: hormona liberadora de gonadotropinas (FSH y LH).",
+          "<strong>FSH</strong>: hormona folículoestimulante; favorece el crecimiento de los folículos ováricos.",
+          "<strong>LH</strong>: hormona luteinizante; su <strong>pico</strong> desencadena la <strong>ovulación</strong>."],
+      s2:"Ovario",
+      l2:["El folículo dominante produce cada vez más <strong>estradiol</strong>.",
+          "Tras la ovulación, el folículo se transforma en <strong>cuerpo lúteo</strong>.",
+          "El cuerpo lúteo produce principalmente <strong>progesterona</strong>."],
+      img:"Esquema: GnRH → FSH/LH → estradiol/progesterona",
+      source:"Presentación: Sistema hormonal aplicado a la danza."},
+    s7:{title:"7. Eje hipotálamo–hipófisis–ovario",sub:"Cómo se regula el ciclo",
+      s1:"Funcionamiento",
+      l1:["El <strong>hipotálamo</strong> libera GnRH en pulsos.",
+          "La <strong>hipófisis</strong> responde liberando FSH y LH a la sangre.",
+          "El <strong>ovario</strong> produce estradiol y progesterona."],
+      s2:"Retroalimentación",
+      l2:["El estradiol y la progesterona actúan sobre el <strong>endometrio</strong>.",
+          "También regulan el propio eje mediante <strong>retroalimentación</strong>.",
+          "La retroalimentación puede ser <strong>negativa</strong> (freno) o <strong>positiva</strong> (pico de LH)."],
+      img:"Diagrama: hipotálamo → hipófisis → ovario → endometrio",
+      source:"Presentación: Sistema hormonal aplicado a la danza."},
+    s8:{title:"8. Ciclo ovárico y uterino",sub:"Fases y puntos clave",
+      s1:"¿Dónde se lee el ciclo?",
+      l1:["<strong>Ovario</strong>: un folículo madura, se libera un ovocito y el folículo se transforma en cuerpo lúteo.",
+          "<strong>Útero</strong>: el endometrio se desprende, vuelve a crecer y se prepara para una posible implantación."],
+      s2:"Puntos clave",
+      l2:["El <strong>primer día de sangrado</strong> es el día 1.",
+          "La menstruación coincide con el inicio de la <strong>fase folicular</strong>.",
+          "El día de la <strong>ovulación</strong> puede variar."],
+      img:"Ciclo ovárico: fase folicular, ovulación y fase lútea",
+      source:"Presentación: Sistema hormonal aplicado a la danza."},
+    s9:{title:"9. Fase folicular",sub:"El folículo madura",
+      s1:"Inicio",
+      l1:["Caen el estradiol y la progesterona del ciclo anterior.",
+          "Disminuye el freno sobre el eje y <strong>aumenta la FSH</strong>."],
+      s2:"Ovario y útero",
+      l2:["La FSH favorece el crecimiento de <strong>varios folículos</strong>.",
+          "Un folículo se hace <strong>dominante</strong> y produce cada vez más estradiol.",
+          "El estradiol estimula la <strong>regeneración y crecimiento del endometrio</strong>."],
+      img:"Fase folicular: FSH, folículo dominante y estradiol",
+      source:"Presentación: Sistema hormonal aplicado a la danza."},
+    s10:{title:"10. Ovulación y fase lútea",sub:"Pico de LH y cuerpo lúteo",
+      s1:"Ovulación",
+      l1:["Durante gran parte del ciclo, las hormonas ováricas hacen <strong>feedback negativo</strong>.",
+          "Justo antes de la ovulación, el <strong>estradiol alto y sostenido</strong> hace <strong>feedback positivo</strong>.",
+          "Esto provoca el <strong>pico de LH</strong>, que desencadena la liberación del ovocito."],
+      s2:"Fase lútea",
+      l2:["El folículo se transforma en <strong>cuerpo lúteo</strong>.",
+          "El cuerpo lúteo produce principalmente <strong>progesterona</strong>.",
+          "La progesterona prepara el endometrio para una posible implantación."],
+      img:"Curvas hormonales: FSH, LH, estradiol y progesterona",
+      source:"Presentación: Sistema hormonal aplicado a la danza."}
+  },
+  en: {
+    s1:{title:"1. The hormonal or endocrine system",sub:"Communication and regulation of the body",
+      s1:"What is it?",
+      l1:["It is a system of <strong>communication and regulation</strong> of the body.",
+          "It is made up of a set of <strong>glands and tissues</strong> that produce and release <strong>hormones</strong>.",
+          "Its function is to <strong>regulate and coordinate</strong> different activities of the body."],
+      s2:"What is a hormone?",
+      l2:["<strong>Chemical messenger</strong> that travels through the blood to cells with a <strong>specific receptor</strong>.",
+          "Only the <strong>target cell</strong> with the exact receptor responds: <strong>lock and key</strong> mechanism.",
+          "It helps maintain <strong>homeostasis</strong>: temperature, water and glucose."],
+      img:"Diagram: hormone → bloodstream → specific receptor → cellular response",
+      source:"Presentation: Hormonal system applied to dance."},
+    s2:{title:"2. Endocrine glands",sub:"Producers and releasers of hormones",
+      s1:"What are they?",
+      l1:["Structures specialized in <strong>producing and releasing hormones</strong>.",
+          "Unlike exocrine glands, they <strong>do not use ducts</strong>.",
+          "They release hormones into the fluid surrounding cells and then into the <strong>blood</strong>."],
+      s2:"Main glands",
+      l2:["<strong>Hypothalamus</strong> and <strong>pituitary</strong> (main endocrine gland).",
+          "<strong>Pineal</strong>, <strong>thyroid</strong>, <strong>parathyroid</strong>, <strong>thymus</strong>.",
+          "<strong>Adrenal glands</strong>, <strong>endocrine pancreas</strong>.",
+          "<strong>Ovaries</strong> and <strong>testes</strong>."],
+      img:"Body map of endocrine glands",
+      source:"Presentation: Hormonal system applied to dance."},
+    s3:{title:"3. Nervous system vs. endocrine system",sub:"Differences in speed and duration",
+      s1:"Nervous system",
+      l1:["<strong>Electrical impulse</strong> + <strong>neurotransmitters</strong>.",
+          "Speed: <strong>immediate</strong> response in milliseconds.",
+          "Duration: <strong>brief and localized</strong> effect.",
+          "In dance: instant balance in a turn."],
+      s2:"Endocrine system",
+      l2:["<strong>Hormones</strong> transported by the <strong>bloodstream</strong>.",
+          "Speed: <strong>progressive</strong> action in minutes or hours.",
+          "Duration: <strong>sustained</strong> effect throughout the class.",
+          "In dance: stable energy and post-rehearsal “rush”."],
+      img:"Visual comparison: nervous system vs. endocrine system",
+      source:"Presentation: Hormonal system applied to dance."},
+    s4:{title:"4. Hormonal axes",sub:"Hypothalamus–pituitary–target gland",
+      s1:"Axis organization",
+      l1:["The <strong>hypothalamus</strong> releases hormones that reach the <strong>pituitary</strong>.",
+          "The <strong>pituitary</strong> responds by releasing hormones that act on <strong>target glands</strong>.",
+          "Hormones from the target gland exert <strong>negative feedback</strong> on the hypothalamus and pituitary."],
+      s2:"Examples of axes",
+      l2:["<strong>Thyroid axis</strong>.",
+          "<strong>Adrenal axis</strong>.",
+          "<strong>Gonadal axis</strong>."],
+      img:"Diagram: hypothalamus → pituitary → target gland → negative feedback",
+      source:"Presentation: Hormonal system applied to dance."},
+    s5:{title:"5. Origin of oocytes",sub:"Ovarian reserve and puberty",
+      s1:"Before birth",
+      l1:["<strong>Oocytes form during fetal life</strong>.",
+          "At birth, each oocyte is inside a <strong>primordial follicle</strong>."],
+      s2:"Ovarian reserve and puberty",
+      l2:["The <strong>ovarian reserve</strong> is the number of oocytes remaining in the ovaries.",
+          "It decreases mainly through <strong>atresia</strong> (natural loss of follicles).",
+          "From <strong>puberty</strong> onward, in an ovulatory cycle normally <strong>one follicle matures</strong> and releases an oocyte."],
+      img:"Diagram: ovary, primordial follicle and immature oocyte",
+      source:"Presentation: Hormonal system applied to dance."},
+    s6:{title:"6. Hormones of the reproductive axis",sub:"GnRH, FSH, LH, estradiol and progesterone",
+      s1:"Hypothalamus and pituitary",
+      l1:["<strong>GnRH</strong>: gonadotropin-releasing hormone (FSH and LH).",
+          "<strong>FSH</strong>: follicle-stimulating hormone; promotes growth of ovarian follicles.",
+          "<strong>LH</strong>: luteinizing hormone; its <strong>peak</strong> triggers <strong>ovulation</strong>."],
+      s2:"Ovary",
+      l2:["The dominant follicle produces increasing amounts of <strong>estradiol</strong>.",
+          "After ovulation, the follicle becomes the <strong>corpus luteum</strong>.",
+          "The corpus luteum mainly produces <strong>progesterone</strong>."],
+      img:"Diagram: GnRH → FSH/LH → estradiol/progesterone",
+      source:"Presentation: Hormonal system applied to dance."},
+    s7:{title:"7. Hypothalamus–pituitary–ovary axis",sub:"How the cycle is regulated",
+      s1:"How it works",
+      l1:["The <strong>hypothalamus</strong> releases GnRH in pulses.",
+          "The <strong>pituitary</strong> responds by releasing FSH and LH into the blood.",
+          "The <strong>ovary</strong> produces estradiol and progesterone."],
+      s2:"Feedback",
+      l2:["Estradiol and progesterone act on the <strong>endometrium</strong>.",
+          "They also regulate the axis itself through <strong>feedback</strong>.",
+          "Feedback can be <strong>negative</strong> (brake) or <strong>positive</strong> (LH peak)."],
+      img:"Diagram: hypothalamus → pituitary → ovary → endometrium",
+      source:"Presentation: Hormonal system applied to dance."},
+    s8:{title:"8. Ovarian and uterine cycle",sub:"Phases and key points",
+      s1:"Where is the cycle read?",
+      l1:["<strong>Ovary</strong>: a follicle matures, an oocyte is released and the follicle becomes the corpus luteum.",
+          "<strong>Uterus</strong>: the endometrium sheds, regrows and prepares for possible implantation."],
+      s2:"Key points",
+      l2:["The <strong>first day of bleeding</strong> is day 1.",
+          "Menstruation coincides with the start of the <strong>follicular phase</strong>.",
+          "The day of <strong>ovulation</strong> can vary."],
+      img:"Ovarian cycle: follicular phase, ovulation and luteal phase",
+      source:"Presentation: Hormonal system applied to dance."},
+    s9:{title:"9. Follicular phase",sub:"The follicle matures",
+      s1:"Start",
+      l1:["Estradiol and progesterone from the previous cycle fall.",
+          "The brake on the axis decreases and <strong>FSH increases</strong>."],
+      s2:"Ovary and uterus",
+      l2:["FSH promotes the growth of <strong>several follicles</strong>.",
+          "One follicle becomes <strong>dominant</strong> and produces increasing estradiol.",
+          "Estradiol stimulates <strong>regeneration and growth of the endometrium</strong>."],
+      img:"Follicular phase: FSH, dominant follicle and estradiol",
+      source:"Presentation: Hormonal system applied to dance."},
+    s10:{title:"10. Ovulation and luteal phase",sub:"LH peak and corpus luteum",
+      s1:"Ovulation",
+      l1:["During most of the cycle, ovarian hormones exert <strong>negative feedback</strong>.",
+          "Just before ovulation, <strong>high and sustained estradiol</strong> exerts <strong>positive feedback</strong>.",
+          "This triggers the <strong>LH peak</strong>, which causes release of the oocyte."],
+      s2:"Luteal phase",
+      l2:["The follicle becomes the <strong>corpus luteum</strong>.",
+          "The corpus luteum mainly produces <strong>progesterone</strong>.",
+          "Progesterone prepares the endometrium for possible implantation."],
+      img:"Hormonal curves: FSH, LH, estradiol and progesterone",
+      source:"Presentation: Hormonal system applied to dance."}
+  }
+};
+
+let currentLang = "ca";
+
+function setLang(lang){
+  currentLang = lang;
+  document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.remove("active"));
+  const btn = document.getElementById("btn-"+lang);
+  if(btn) btn.classList.add("active");
+  render();
+}
+
+function render(){
+  const d = DATA[currentLang];
+  const slides = document.getElementById("slides");
+  slides.innerHTML = "";
+  for(let i=1;i<=10;i++){
+    const s = d["s"+i];
+    if(!s) continue;
+    const div = document.createElement("div");
+    div.className = "slide";
+    div.innerHTML = `
+      <div class="slide-header">
+        <h2>${s.title}</h2>
+        <div class="subtitle">${s.sub}</div>
+      </div>
+      <div class="slide-body">
+        <div class="section-title">${s.s1}</div>
+        <ul>${s.l1.map(x=>`<li>${x}</li>`).join("")}</ul>
+        <div class="section-title">${s.s2}</div>
+        <ul>${s.l2.map(x=>`<li>${x}</li>`).join("")}</ul>
+        <div class="image-placeholder">
+          <div class="icon">📊</div>
+          <div>${s.img}</div>
+        </div>
+        <div class="source">${s.source}</div>
+      </div>`;
+    slides.appendChild(div);
+  }
+}
+render();
+</script>
+</body>
+</html>
