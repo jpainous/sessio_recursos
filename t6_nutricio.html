@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrició per a les Arts Escèniques — Exercicis</title>
+<style>
+  :root{
+    --primary:#0f4c5c; --secondary:#1b7f8c; --accent:#e36414;
+    --bg:#f4f7f8; --card:#ffffff; --text:#1f2933; --muted:#5c6b73;
+    --ok:#2a9d8f; --err:#c1121f; --review:#8a5a00; --essay:#6a4c93;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px;line-height:1.55;}
+  header{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:28px 22px;border-radius:14px;margin-bottom:18px;box-shadow:0 6px 18px rgba(15,76,92,.25);}
+  header h1{margin:0 0 8px;font-size:1.7rem;}
+  header p{margin:0;opacity:.92;font-size:.98rem;}
+  .bloc-header{background:#fff;border-radius:12px;padding:14px 20px;margin:22px 0 14px;box-shadow:0 3px 10px rgba(0,0,0,.07);border-left:5px solid var(--accent);}
+  .bloc-header h2{margin:0;font-size:1.15rem;color:var(--primary);}
+  .bloc-header p{margin:4px 0 0;font-size:.88rem;color:var(--muted);}
+  .howto{background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:18px;box-shadow:0 3px 10px rgba(0,0,0,.07);border-left:5px solid var(--accent);}
+  .howto summary{cursor:pointer;font-weight:700;color:var(--primary);font-size:1.05rem;list-style:none;display:flex;align-items:center;gap:8px;}
+  .howto summary::-webkit-details-marker{display:none;}
+  .howto summary::before{content:"▶";font-size:.8rem;transition:.2s;color:var(--accent);}
+  .howto[open] summary::before{transform:rotate(90deg);}
+  .howto .howto-body{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+  .howto .step{background:#f4f9fa;border-radius:10px;padding:12px 14px;border:1px solid #e0ecee;}
+  .howto .step h4{margin:0 0 6px;font-size:.9rem;color:var(--secondary);text-transform:uppercase;letter-spacing:.5px;}
+  .howto .step p{margin:0;font-size:.88rem;color:var(--muted);}
+  .howto .legend{margin-top:14px;font-size:.85rem;color:var(--muted);background:#fbfdfd;padding:10px 14px;border-radius:8px;border:1px dashed #cbd5d9;}
+  .howto .legend b{color:var(--primary);}
+  .howto .legend code{background:#eef4f5;padding:1px 6px;border-radius:4px;font-size:.82rem;}
+  .lang-switch{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+  .lang-switch button{background:#fff;border:2px solid var(--secondary);color:var(--secondary);padding:8px 18px;border-radius:30px;font-weight:600;cursor:pointer;transition:.2s;font-size:.9rem;}
+  .lang-switch button.active,.lang-switch button:hover{background:var(--secondary);color:#fff;}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;background:#fff;padding:14px 16px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.07);align-items:center;}
+  .toolbar button{background:var(--primary);color:#fff;border:none;padding:9px 16px;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;}
+  .toolbar button:hover{background:var(--secondary);}
+  .toolbar button.alt{background:var(--accent);}
+  .toolbar button.alt:hover{background:#c0520e;}
+  .toolbar button.ghost{background:#eef4f5;color:var(--primary);border:2px solid var(--secondary);}
+  .toolbar button.ghost:hover{background:var(--secondary);color:#fff;}
+  .toolbar button.review{background:var(--review);}
+  .toolbar button.review:hover{background:#6b4600;}
+  .status{margin-left:auto;font-size:.85rem;color:var(--muted);font-weight:600;}
+  .exercise{background:var(--card);border-radius:12px;padding:20px 22px;margin-bottom:18px;box-shadow:0 3px 10px rgba(0,0,0,.07);border-left:5px solid var(--secondary);transition:.3s;}
+  .exercise.failed{border-left-color:var(--err);}
+  .exercise.corrected{border-left-color:var(--ok);}
+  .exercise h3{margin:0 0 12px;font-size:1.05rem;color:var(--primary);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .badge{font-size:.72rem;background:var(--accent);color:#fff;padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;}
+  .q{font-weight:600;margin-bottom:10px;}
+  .options label{display:block;background:#eef4f5;padding:9px 13px;border-radius:8px;margin-bottom:7px;cursor:pointer;transition:.15s;border:1px solid transparent;}
+  .options label:hover{background:#d9e8ea;}
+  .options input{margin-right:8px;}
+  input[type="text"], textarea, select{width:100%;padding:10px 12px;border:2px solid #cbd5d9;border-radius:8px;font-size:.95rem;font-family:inherit;background:#fbfdfd;}
+  input[type="text"]:focus, textarea:focus, select:focus{outline:none;border-color:var(--secondary);background:#fff;}
+  textarea{min-height:80px;resize:vertical;}
+  .match-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;align-items:center;}
+  .match-row span{background:#eef4f5;padding:8px 12px;border-radius:8px;font-size:.9rem;}
+  .match-row select{padding:8px;}
+  .order-list{list-style:none;padding:0;margin:0 0 10px;}
+  .order-list li{background:#eef4f5;padding:9px 13px;border-radius:8px;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+  .order-list input{width:60px;text-align:center;}
+  .btn-check{background:var(--primary);color:#fff;border:none;padding:11px 26px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:8px;transition:.2s;}
+  .btn-check:hover{background:var(--secondary);}
+  .feedback{margin-top:10px;font-weight:600;font-size:.9rem;display:none;padding:9px 13px;border-radius:8px;}
+  .feedback.ok{background:#d8f3ef;color:#1b6b5e;display:block;}
+  .feedback.err{background:#fde2e4;color:#a4131d;display:block;}
+  .banner{background:#fff3cd;border:1px solid #ffe08a;color:#7a5b00;padding:12px 16px;border-radius:10px;margin-bottom:18px;font-size:.9rem;display:none;}
+  .banner.show{display:block;}
+  .banner button{margin-left:10px;background:var(--primary);color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:.85rem;font-weight:600;}
+  .banner button.ghost{background:#fff;color:var(--primary);border:1px solid var(--primary);}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px;padding:18px;}
+  .review-mode .exercise:not(.failed){display:none;}
+  .review-mode .exercise.failed{display:block;}
+  .review-mode .bloc-header{display:none;}
+  @media(max-width:600px){.match-row{grid-template-columns:1fr;}header h1{font-size:1.35rem;}.status{margin-left:0;width:100%;}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🥗 Nutrició per a les Arts Escèniques — Exercicis</h1>
+  <p>Menjar, rendir i recuperar-se · Josep Painous · Institut del Teatre · Curs 2026-2027</p>
+</header>
+
+<details class="howto" open>
+  <summary id="howto-titol">ℹ️ Funcionament resumit — com utilitzar aquesta activitat</summary>
+  <div class="howto-body" id="howto-body"></div>
+  <div class="legend" id="howto-legend"></div>
+</details>
+
+<div class="lang-switch">
+  <button class="active" onclick="setLang('ca')">Català</button>
+  <button onclick="setLang('es')">Castellano</button>
+  <button onclick="setLang('en')">English</button>
+</div>
+
+<div class="toolbar">
+  <button class="ghost" id="btn-save" onclick="saveSession()">💾 Guardar sessió</button>
+  <button class="ghost" id="btn-load" onclick="loadSession()">📂 Recuperar sessió</button>
+  <button class="ghost" id="btn-reset" onclick="resetSession()">🗑️ Esborrar sessió</button>
+  <button class="review" id="reviewBtn" onclick="toggleReview()">🔁 Repàs d'errors</button>
+  <button class="ghost" id="btn-print" onclick="imprimir()">🖨 Imprimir</button>
+  <button class="ghost" id="btn-export" onclick="exportar()">📤 Exportar JSON</button>
+  <button class="ghost" id="btn-import" onclick="document.getElementById('fileInput').click()">📥 Importar JSON</button>
+  <input type="file" id="fileInput" accept=".json,application/json" style="display:none" onchange="importar(event)">
+  <span class="status" id="status">Sessió no guardada</span>
+</div>
+
+<div class="banner" id="banner"></div>
+<main id="quiz"></main>
+<footer>Fet per a pràctica de nutrició · Arts Escèniques · Institut del Teatre</footer>
+
+<script>
+/* ===== TRADUCCIONS ===== */
+const T = {
+  ca: {
+    check:"Comprova", correct:"✅ Correcte!", incorrect:"❌ Incorrecte. Resposta correcta: ",
+    select:"— Selecciona —", ex:"Exercici",
+    saved:"Sessió guardada correctament.", loaded:"Sessió recuperada.", noSession:"No hi ha cap sessió guardada.",
+    reset:"Sessió esborrada.", reviewOn:"Mode repàs activat: només es mostren els exercicis fallats.",
+    reviewOff:"Mode repàs desactivat: es mostren tots els exercicis.", reviewEmpty:"Encara no hi ha exercicis fallats per repassar.",
+    restorePrompt:"S'ha trobat una sessió guardada. Vols recuperar-la?", yes:"Sí, recupera", no:"No, comença de nou",
+    variantsOk:(c)=>`✔ Correcte. L'escriptura correcta és «${c}».`,
+    types:{fill:"Omple el buit",mc:"Elecció múltiple",match:"Relaciona",order:"Ordena",short:"Resposta curta",essay:"Raonament"},
+    demanarNom:"Escriu el teu nom i cognoms:",
+    missatgeLliurament:"L'arxiu en PDF de Nutrició per a les Arts Escèniques s'ha de fer arribar a la professora per email. També penjar una còpia d'ell a la intranet. També cal fer una còpia de l'arxiu JSON que guarda la feina feta.",
+    imprimirTitol:"Full de resultats · Nutrició per a les Arts Escèniques", imprimirAlumne:"Alumne/a:", imprimirData:"Data:",
+    imprimirResum:"Resum", imprimirTotal:"Total preguntes", imprimirFetes:"Respostes fetes", imprimirEncerts:"Encerts", imprimirPct:"Percentatge",
+    imprimirDetall:"Detall de preguntes", imprimirNum:"Núm.", imprimirPregunta:"Pregunta", imprimirResposta:"Resposta", imprimirCorrecta:"Correcta",
+    imprimirEncert:"Encert", imprimirSi:"Sí", imprimirNo:"No", imprimirPendent:"Pendent",
+    popupBlocked:"El navegador ha bloquejat la finestra d'impressió. Activa les finestres emergents.",
+    toolbar:{ save:"💾 Guardar sessió", load:"📂 Recuperar sessió", reset:"🗑️ Esborrar sessió", review:"🔁 Repàs d'errors", print:"🖨 Imprimir", export:"📤 Exportar JSON", import:"📥 Importar JSON", reviewExit:"🔁 Sortir del repàs" },
+    "howto-titol":"ℹ️ Funcionament resumit — com utilitzar aquesta activitat",
+    "howto-pas1-titol":"1. Idioma","howto-pas1-text":"Canvia entre <b>català</b>, <b>castellà</b> i <b>anglès</b>.",
+    "howto-pas2-titol":"2. Tipus d'exercici","howto-pas2-text":"5 tipus: <b>omplir buits</b>, <b>elecció múltiple</b>, <b>relacionar</b>, <b>ordenar</b> i de <b>raonament</b>.",
+    "howto-pas3-titol":"3. Comprovar","howto-pas3-text":"El botó <b>Comprova</b> corregeix. En raonament es validen <b>paraules clau</b>.",
+    "howto-pas4-titol":"4. Feedback","howto-pas4-text":"Verd = correcte, vermell = incorrecte amb la resposta correcta o model.",
+    "howto-pas5-titol":"5. Repàs d'errors","howto-pas5-text":"El botó <b>🔁 Repàs d'errors</b> amaga els encertats i mostra només els fallats.",
+    "howto-pas6-titol":"6. Guardar / Recuperar","howto-pas6-text":"<b>💾 Guardar</b> desa al navegador. <b>📂 Recuperar</b> restaura. <b>🗑️ Esborrar</b> elimina.",
+    "howto-pas7-titol":"7. Imprimir / Exportar / Importar","howto-pas7-text":"<b>🖨 Imprimir</b> genera full de resultats. <b>📤 Exportar</b> descarrega JSON. <b>📥 Importar</b> carrega un JSON exportat (per revisar).",
+    "howto-enviar-titol":"📤 Com enviar la feina a la professora",
+    "howto-enviar-intro":"Un cop hagis acabat l'activitat, fes aquests <b>3 passos</b>:",
+    "howto-enviar-pas1":"<b>Guarda la sessió.</b> Prem <b>💾 Guardar sessió</b> i escriu el teu <b>nom i cognoms</b>. Així el PDF i el JSON sortiran amb el teu nom.",
+    "howto-enviar-pas2":"<b>Penja el PDF a la carpeta compartida.</b> Prem <b>🖨 Imprimir</b>, tria <b>\"Desa com a PDF\"</b>, desa'l com a <code>cognom_nom_nutricio.pdf</code> i puja'l a la carpeta de la intranet.",
+    "howto-enviar-pas3":"<b>Envia el JSON per correu.</b> Prem <b>📤 Exportar JSON</b>, desa'l com a <code>cognom_nom_nutricio.json</code> i envia'l adjunt a la professora.",
+    "howto-enviar-avis":"<b>⚠️ Important:</b> treballa sempre des del <b>mateix navegador i el mateix ordinador</b>. Si canvies d'equip, exporta el JSON abans de marxar i importa'l a l'altre amb <b>📥 Importar JSON</b>.",
+    "howto-legend":"<b>Consell:</b> fes servir el <b>Repàs d'errors</b>. Les dades es guarden a <code>localStorage</code>."
+  },
+  es: {
+    check:"Comprobar", correct:"✅ ¡Correcto!", incorrect:"❌ Incorrecto. Respuesta correcta: ",
+    select:"— Selecciona —", ex:"Ejercicio",
+    saved:"Sesión guardada correctamente.", loaded:"Sesión recuperada.", noSession:"No hay ninguna sesión guardada.",
+    reset:"Sesión borrada.", reviewOn:"Modo repaso activado: solo se muestran los ejercicios fallados.",
+    reviewOff:"Modo repaso desactivado: se muestran todos los ejercicios.", reviewEmpty:"Todavía no hay ejercicios fallados para repasar.",
+    restorePrompt:"Se ha encontrado una sesión guardada. ¿Quieres recuperarla?", yes:"Sí, recuperar", no:"No, empezar de nuevo",
+    variantsOk:(c)=>`✔ Correcto. La escritura correcta es «${c}».`,
+    types:{fill:"Rellenar hueco",mc:"Elección múltiple",match:"Relacionar",order:"Ordenar",short:"Respuesta corta",essay:"Razonamiento"},
+    demanarNom:"Escribe tu nombre y apellidos:",
+    missatgeLliurament:"El archivo en PDF de Nutrición para las Artes Escénicas debe hacerse llegar a la profesora por email. También hay que colgar una copia en la intranet. También hay que hacer una copia del archivo JSON.",
+    imprimirTitol:"Hoja de resultados · Nutrición para las Artes Escénicas", imprimirAlumne:"Alumno/a:", imprimirData:"Fecha:",
+    imprimirResum:"Resumen", imprimirTotal:"Total preguntas", imprimirFetes:"Respuestas hechas", imprimirEncerts:"Aciertos", imprimirPct:"Porcentaje",
+    imprimirDetall:"Detalle de preguntas", imprimirNum:"N.º", imprimirPregunta:"Pregunta", imprimirResposta:"Respuesta", imprimirCorrecta:"Correcta",
+    imprimirEncert:"Acierto", imprimirSi:"Sí", imprimirNo:"No", imprimirPendent:"Pendiente",
+    popupBlocked:"El navegador ha bloqueado la ventana de impresión.",
+    toolbar:{ save:"💾 Guardar sesión", load:"📂 Recuperar sesión", reset:"🗑️ Borrar sesión", review:"🔁 Repaso de errores", print:"🖨 Imprimir", export:"📤 Exportar JSON", import:"📥 Importar JSON", reviewExit:"🔁 Salir del repaso" },
+    "howto-titol":"ℹ️ Funcionamiento resumido — cómo utilizar esta actividad",
+    "howto-pas1-titol":"1. Idioma","howto-pas1-text":"Cambia entre <b>catalán</b>, <b>castellano</b> e <b>inglés</b>.",
+    "howto-pas2-titol":"2. Tipo de ejercicio","howto-pas2-text":"5 tipos: <b>rellenar huecos</b>, <b>elección múltiple</b>, <b>relacionar</b>, <b>ordenar</b> y de <b>razonamiento</b>.",
+    "howto-pas3-titol":"3. Comprobar","howto-pas3-text":"El botón <b>Comprueba</b> corrige. En razonamiento se validan <b>palabras clave</b>.",
+    "howto-pas4-titol":"4. Feedback","howto-pas4-text":"Verde = correcto, rojo = incorrecto con la respuesta correcta o modelo.",
+    "howto-pas5-titol":"5. Repaso de errores","howto-pas5-text":"El botón <b>🔁 Repaso</b> esconde los ejercicios correctos.",
+    "howto-pas6-titol":"6. Guardar / Recuperar","howto-pas6-text":"<b>💾 Guardar</b> guarda en el navegador. <b>📂 Recuperar</b> restaura. <b>🗑️ Borrar</b> elimina.",
+    "howto-pas7-titol":"7. Imprimir / Exportar / Importar","howto-pas7-text":"<b>🖨 Imprimir</b> genera hoja. <b>📤 Exportar</b> descarga JSON. <b>📥 Importar</b> carga un JSON exportado.",
+    "howto-enviar-titol":"📤 Cómo enviar el trabajo a la profesora",
+    "howto-enviar-intro":"Cuando hayas terminado la actividad, haz estos <b>3 pasos</b>:",
+    "howto-enviar-pas1":"<b>Guarda la sesión.</b> Pulsa <b>💾 Guardar sesión</b> y escribe tu <b>nombre y apellidos</b>. Así el PDF y el JSON saldrán con tu nombre.",
+    "howto-enviar-pas2":"<b>Cuelga el PDF en la carpeta compartida.</b> Pulsa <b>🖨 Imprimir</b>, elige <b>\"Guardar como PDF\"</b>, guárdalo como <code>apellido_nombre_nutricio.pdf</code> y súbelo a la carpeta de la intranet.",
+    "howto-enviar-pas3":"<b>Envía el JSON por correo.</b> Pulsa <b>📤 Exportar JSON</b>, guárdalo como <code>apellido_nombre_nutricio.json</code> y envíalo adjunto a la profesora.",
+    "howto-enviar-avis":"<b>⚠️ Importante:</b> trabaja siempre desde el <b>mismo navegador y el mismo ordenador</b>. Si cambias de equipo, exporta el JSON antes de irte e impórtalo en el otro con <b>📥 Importar JSON</b>.",
+    "howto-legend":"<b>Consejo:</b> usa <b>Repaso de errores</b>. Los datos se guardan en <code>localStorage</code>."
+  },
+  en: {
+    check:"Check", correct:"✅ Correct!", incorrect:"❌ Incorrect. Correct answer: ",
+    select:"— Select —", ex:"Exercise",
+    saved:"Session saved successfully.", loaded:"Session restored.", noSession:"No saved session found.",
+    reset:"Session deleted.", reviewOn:"Review mode on: only failed exercises are shown.",
+    reviewOff:"Review mode off: all exercises are shown.", reviewEmpty:"No failed exercises to review yet.",
+    restorePrompt:"A saved session was found. Do you want to restore it?", yes:"Yes, restore", no:"No, start fresh",
+    variantsOk:(c)=>`✔ Correct. The correct spelling is «${c}».`,
+    types:{fill:"Fill in the blank",mc:"Multiple choice",match:"Match",order:"Order",short:"Short answer",essay:"Reasoning"},
+    demanarNom:"Write your name and surname:",
+    missatgeLliurament:"The PDF file of Nutrition for the Performing Arts must be sent to the teacher by email. A copy must also be uploaded to the intranet. You must also copy the JSON file.",
+    imprimirTitol:"Results sheet · Nutrition for the Performing Arts", imprimirAlumne:"Student:", imprimirData:"Date:",
+    imprimirResum:"Summary", imprimirTotal:"Total questions", imprimirFetes:"Questions answered", imprimirEncerts:"Correct", imprimirPct:"Percentage",
+    imprimirDetall:"Question detail", imprimirNum:"No.", imprimirPregunta:"Question", imprimirResposta:"Answer", imprimirCorrecta:"Correct",
+    imprimirEncert:"Correct?", imprimirSi:"Yes", imprimirNo:"No", imprimirPendent:"Pending",
+    popupBlocked:"The browser has blocked the print window.",
+    toolbar:{ save:"💾 Save session", load:"📂 Restore session", reset:"🗑️ Delete session", review:"🔁 Review errors", print:"🖨 Print", export:"📤 Export JSON", import:"📥 Import JSON", reviewExit:"🔁 Exit review" },
+    "howto-titol":"ℹ️ Summary of how it works",
+    "howto-pas1-titol":"1. Language","howto-pas1-text":"Switch between <b>Catalan</b>, <b>Spanish</b> and <b>English</b>.",
+    "howto-pas2-titol":"2. Exercise type","howto-pas2-text":"5 types: <b>fill in the blanks</b>, <b>multiple choice</b>, <b>match</b>, <b>order</b> and <b>reasoning</b>.",
+    "howto-pas3-titol":"3. Check","howto-pas3-text":"The <b>Check</b> button corrects. In reasoning, <b>keywords</b> are validated.",
+    "howto-pas4-titol":"4. Feedback","howto-pas4-text":"Green = correct, red = incorrect with correct or model answer.",
+    "howto-pas5-titol":"5. Review errors","howto-pas5-text":"The <b>🔁 Review</b> button hides correct exercises.",
+    "howto-pas6-titol":"6. Save / Restore","howto-pas6-text":"<b>💾 Save</b> stores in the browser. <b>📂 Restore</b> brings it back. <b>🗑️ Delete</b> removes it.",
+    "howto-pas7-titol":"7. Print / Export / Import","howto-pas7-text":"<b>🖨 Print</b> generates a results sheet. <b>📤 Export</b> downloads JSON. <b>📥 Import</b> loads an exported JSON.",
+    "howto-enviar-titol":"📤 How to send your work to the teacher",
+    "howto-enviar-intro":"Once you have finished the activity, follow these <b>3 steps</b>:",
+    "howto-enviar-pas1":"<b>Save the session.</b> Click <b>💾 Save session</b> and write your <b>name and surname</b>. This way the PDF and the JSON will show your name.",
+    "howto-enviar-pas2":"<b>Upload the PDF to the shared folder.</b> Click <b>🖨 Print</b>, choose <b>\"Save as PDF\"</b>, save it as <code>surname_name_nutricio.pdf</code> and upload it to the intranet folder.",
+    "howto-enviar-pas3":"<b>Send the JSON by email.</b> Click <b>📤 Export JSON</b>, save it as <code>surname_name_nutricio.json</code> and send it attached to the teacher.",
+    "howto-enviar-avis":"<b>⚠️ Important:</b> always work from the <b>same browser and the same computer</b>. If you change device, export the JSON before leaving and import it on the other device with <b>📥 Import JSON</b>.",
+    "howto-legend":"<b>Tip:</b> use <b>Review errors</b>. Data is stored in <code>localStorage</code>."
+  }
+};
+
+/* ===== EXERCICIS (30) ===== */
+const EX = [
+  /* ---------- BLOC 01 ---------- */
+  {type:"mc",bloc:1,ca:{q:"Quina diferència hi ha entre alimentació i nutrició?",o:["Són exactament el mateix","L'alimentació és una acció voluntària; la nutrició són els processos del cos","La nutrició és triar aliments; l'alimentació és digerir","L'alimentació només inclou líquids"],a:1},es:{q:"¿Qué diferencia hay entre alimentación y nutrición?",o:["Son exactamente lo mismo","La alimentación es una acción voluntaria; la nutrición son los procesos del cuerpo","La nutrición es elegir alimentos; la alimentación es digerir","La alimentación solo incluye líquidos"],a:1},en:{q:"What is the difference between eating and nutrition?",o:["They are exactly the same","Eating is a voluntary action; nutrition is the body's processes","Nutrition is choosing foods; eating is digesting","Eating only includes liquids"],a:1}},
+
+  {type:"mc",bloc:1,ca:{q:"Quantes kcal per gram aporten els greixos?",o:["4 kcal/g","7 kcal/g","9 kcal/g","12 kcal/g"],a:2},es:{q:"¿Cuántas kcal por gramo aportan las grasas?",o:["4 kcal/g","7 kcal/g","9 kcal/g","12 kcal/g"],a:2},en:{q:"How many kcal per gram do fats provide?",o:["4 kcal/g","7 kcal/g","9 kcal/g","12 kcal/g"],a:2}},
+
+  {type:"fill",bloc:1,ca:{q:"La ________ és l'energia necessària per mantenir les funcions vitals en repòs i sol representar la part més gran de la despesa energètica diària.",a:"metabolisme basal",variants:["metabolisme basal","metabolismo basal","basal metabolism"]},es:{q:"El ________ es la energía necesaria para mantener las funciones vitales en reposo y suele representar la parte más grande del gasto energético diario.",a:"metabolismo basal",variants:["metabolismo basal","metabolisme basal","basal metabolism"]},en:{q:"________ is the energy needed to maintain vital functions at rest and usually represents the largest part of daily energy expenditure.",a:"Basal metabolism",variants:["basal metabolism","metabolisme basal","metabolismo basal"]}},
+
+  {type:"mc",bloc:1,ca:{q:"Segons el balanç energètic, què passa si la ingesta és inferior a la despesa de forma persistent?",o:["S'acumulen reserves","Es mobilitzen reserves (dèficit)","No passa res","Augmenta el metabolisme basal"],a:1},es:{q:"Según el balance energético, ¿qué ocurre si la ingesta es inferior al gasto de forma persistente?",o:["Se acumulan reservas","Se movilizan reservas (déficit)","No pasa nada","Aumenta el metabolismo basal"],a:1},en:{q:"According to energy balance, what happens if intake is persistently lower than expenditure?",o:["Reserves accumulate","Reserves are mobilized (deficit)","Nothing happens","Basal metabolism increases"],a:1}},
+
+  {type:"match",bloc:1,shuffle:true,ca:{q:"Relaciona cada nutrient amb la seva funció principal:",pairs:[["Hidrats de carboni","Aporten glucosa i mantenen les reserves de glicogen"],["Proteïnes","Construeixen, reparen i mantenen els teixits"],["Greixos","Membranes cel·lulars i absorció de vitamines A, D, E i K"],["Vitamines i minerals","Regulen processos fisiològics sense aportar calories"]]},es:{q:"Relaciona cada nutriente con su función principal:",pairs:[["Hidratos de carbono","Aportan glucosa y mantienen las reservas de glucógeno"],["Proteínas","Construyen, reparan y mantienen los tejidos"],["Grasas","Membranas celulares y absorción de vitaminas A, D, E y K"],["Vitaminas y minerales","Regulan procesos fisiológicos sin aportar calorías"]]},en:{q:"Match each nutrient with its main function:",pairs:[["Carbohydrates","Provide glucose and maintain glycogen reserves"],["Proteins","Build, repair and maintain tissues"],["Fats","Cell membranes and absorption of vitamins A, D, E and K"],["Vitamins and minerals","Regulate physiological processes without providing calories"]]}},
+
+  {type:"mc",bloc:1,ca:{q:"Quin nutrient és especialment rellevant com a combustible en esforços d'alta intensitat?",o:["Els greixos","Els hidrats de carboni","Les vitamines","La fibra"],a:1},es:{q:"¿Qué nutriente es especialmente relevante como combustible en esfuerzos de alta intensidad?",o:["Las grasas","Los hidratos de carbono","Las vitaminas","La fibra"],a:1},en:{q:"Which nutrient is especially relevant as fuel in high-intensity efforts?",o:["Fats","Carbohydrates","Vitamins","Fiber"],a:1}},
+
+  {type:"order",bloc:1,shuffle:true,ca:{q:"Ordena el procés des que mengem hidrats fins que el múscul els utilitza (1-3):",items:["Digestió: es descomponen en sucres simples","Absorció: els sucres arriben a la sang","Reserva: el múscul i el fetge emmagatzemen glicogen"],a:[1,2,3]},es:{q:"Ordena el proceso desde que comemos hidratos hasta que el músculo los utiliza (1-3):",items:["Digestión: se descomponen en azúcares simples","Absorción: los azúcares llegan a la sangre","Reserva: el músculo y el hígado almacenan glucógeno"],a:[1,2,3]},en:{q:"Order the process from eating carbohydrates to muscle use (1-3):",items:["Digestion: broken down into simple sugars","Absorption: sugars reach the blood","Storage: muscle and liver store glycogen"],a:[1,2,3]}},
+
+  {type:"mc",bloc:1,ca:{q:"Quin mineral és essencial pel transport d'oxigen i la funció metabòlica?",o:["Calci","Ferro","Zinc","Iode"],a:1},es:{q:"¿Qué mineral es esencial para el transporte de oxígeno y la función metabólica?",o:["Calcio","Hierro","Zinc","Yodo"],a:1},en:{q:"Which mineral is essential for oxygen transport and metabolic function?",o:["Calcium","Iron","Zinc","Iodine"],a:1}},
+
+  {type:"essay",bloc:1,ca:{q:"Explica per què els hidrats de carboni no són 'l'enemic' i quina funció tenen en un plat complet per a un ballarí.",keywords:[["energia","combustible","glucosa"],["glicogen","reserves"],["no són l'enemic","eina energètica","no engreixen"]],model:"Els hidrats de carboni no són l'enemic perquè són una eina energètica: aporten glucosa i mantenen les reserves de glicogen, especialment rellevants en esforços d'alta intensitat com la dansa. Cap nutrient per si sol determina el canvi de greix corporal; el que importa és el patró global. En un plat complet, els hidrats (arròs, patata, pasta, pa o llegums) han d'anar acompanyats de proteïna, vegetals i greixos saludables, adaptant la ració a la gana i la despesa de cada dia."},es:{q:"Explica por qué los hidratos de carbono no son 'el enemigo' y qué función tienen en un plato completo para un bailarín.",keywords:[["energía","combustible","glucosa"],["glucógeno","reservas"],["no son el enemigo","herramienta energética","no engordan"]],model:"Los hidratos de carbono no son el enemigo porque son una herramienta energética: aportan glucosa y mantienen las reservas de glucógeno, especialmente relevantes en esfuerzos de alta intensidad como la danza. Ningún nutriente por sí solo determina el cambio de grasa corporal; lo que importa es el patrón global. En un plato completo, los hidratos (arroz, patata, pasta, pan o legumbres) deben ir acompañados de proteína, vegetales y grasas saludables, adaptando la ración al hambre y al gasto de cada día."},en:{q:"Explain why carbohydrates are not 'the enemy' and what role they play in a complete plate for a dancer.",keywords:[["energy","fuel","glucose"],["glycogen","reserves"],["not the enemy","energy tool","don't make you fat"]],model:"Carbohydrates are not the enemy because they are an energy tool: they provide glucose and maintain glycogen reserves, especially relevant in high-intensity efforts such as dance. No single nutrient determines body fat change on its own; what matters is the overall pattern. In a complete plate, carbohydrates (rice, potato, pasta, bread or legumes) should be accompanied by protein, vegetables and healthy fats, adapting the portion to hunger and daily expenditure."}},
+
+  {type:"mc",bloc:1,ca:{q:"Quin d'aquests mites és FALS segons la formació?",o:["Els hidrats engreixen","Sopar tard és dolent","Necessito suplements","Cap nutrient determina per si sol el canvi de greix corporal"],a:3},es:{q:"¿Cuál de estos mitos es FALSO según la formación?",o:["Los hidratos engordan","Cenar tarde es malo","Necesito suplementos","Ningún nutriente determina por sí solo el cambio de grasa corporal"],a:3},en:{q:"Which of these myths is FALSE according to the training?",o:["Carbs make you fat","Eating late is bad","I need supplements","No single nutrient determines body fat change on its own"],a:3}},
+
+  /* ---------- BLOC 02 ---------- */
+  {type:"mc",bloc:2,ca:{q:"Per què és important adaptar la digestibilitat dels hidrats abans d'un assaig o funció?",o:["Perquè els hidrats integrals sempre són millors","Per evitar molèsties digestives i maximitzar l'energia disponible","Perquè els hidrats simples són més sans","Per augmentar la fibra"],a:1},es:{q:"¿Por qué es importante adaptar la digestibilidad de los hidratos antes de un ensayo o función?",o:["Porque los hidratos integrales siempre son mejores","Para evitar molestias digestivas y maximizar la energía disponible","Porque los hidratos simples son más sanos","Para aumentar la fibra"],a:1},en:{q:"Why is it important to adapt carbohydrate digestibility before a rehearsal or performance?",o:["Because whole-grain carbs are always better","To avoid digestive discomfort and maximize available energy","Because simple carbs are healthier","To increase fiber"],a:1}},
+
+  {type:"fill",bloc:2,ca:{q:"Abans d'una actuació és preferible triar hidrats de digestió ________ per evitar molèsties i tenir energia ràpida.",a:"ràpida",variants:["rapida","rápida","fast"]},es:{q:"Antes de una actuación es preferible elegir hidratos de digestión ________ para evitar molestias y tener energía rápida.",a:"rápida",variants:["rapida","ràpida","fast"]},en:{q:"Before a performance it is preferable to choose ________-digesting carbohydrates to avoid discomfort and have quick energy.",a:"fast",variants:["fast","ràpida","rápida"]}},
+
+  {type:"mc",bloc:2,ca:{q:"Quin és el principal objectiu de la hidratació durant un assaig llarg?",o:["Eliminar la set","Mantenir el volum plasmàtic i la termoregulació","Augmentar la massa muscular","Reduir la gana"],a:1},es:{q:"¿Cuál es el principal objetivo de la hidratación durante un ensayo largo?",o:["Eliminar la sed","Mantener el volumen plasmático y la termorregulación","Aumentar la masa muscular","Reducir el hambre"],a:1},en:{q:"What is the main goal of hydration during a long rehearsal?",o:["Eliminate thirst","Maintain plasma volume and thermoregulation","Increase muscle mass","Reduce hunger"],a:1}},
+
+  {type:"match",bloc:2,shuffle:true,ca:{q:"Relaciona cada moment amb l'estratègia nutricional més adequada:",pairs:[["3-4 h abans de la funció","Àpat complet amb hidrats, proteïna i poc greix"],["1-2 h abans","Snack lleuger de digestió ràpida (fruita, pa)"],["Durant la funció","Aigua i petits glúcids si cal"],["Després de la funció","Hidrats + proteïna per recuperar glicogen i reparar"]]},es:{q:"Relaciona cada momento con la estrategia nutricional más adecuada:",pairs:[["3-4 h antes de la función","Comida completa con hidratos, proteína y poca grasa"],["1-2 h antes","Snack ligero de digestión rápida (fruta, pan)"],["Durante la función","Agua y pequeños glúcidos si hace falta"],["Después de la función","Hidratos + proteína para recuperar glucógeno y reparar"]]},en:{q:"Match each moment with the most appropriate nutritional strategy:",pairs:[["3-4 h before performance","Complete meal with carbs, protein and little fat"],["1-2 h before","Light fast-digesting snack (fruit, bread)"],["During performance","Water and small carbs if needed"],["After performance","Carbs + protein to restore glycogen and repair"]]}},
+
+  {type:"mc",bloc:2,ca:{q:"Quin paper té el glicogen muscular en la dansa?",o:["No té cap paper","Ajuda a sostenir el treball físic","Només s'utilitza en repòs","És un tipus de greix"],a:1},es:{q:"¿Qué papel tiene el glucógeno muscular en la danza?",o:["No tiene ningún papel","Ayuda a sostener el trabajo físico","Solo se utiliza en reposo","Es un tipo de grasa"],a:1},en:{q:"What role does muscle glycogen play in dance?",o:["It has no role","It helps sustain physical work","It is only used at rest","It is a type of fat"],a:1}},
+
+  {type:"mc",bloc:2,ca:{q:"Si un ballarí fa una funció a les 20h i dinar a les 14h, quin és el principal risc si no menja res entremig?",o:["Augment de massa muscular","Baixada de glucosa i fatiga abans de l'actuació","Millora del rendiment","Excés de proteïna"],a:1},es:{q:"Si un bailarín actúa a las 20h y come a las 14h, ¿cuál es el principal riesgo si no come nada entre medias?",o:["Aumento de masa muscular","Bajada de glucosa y fatiga antes de la actuación","Mejora del rendimiento","Exceso de proteína"],a:1},en:{q:"If a dancer performs at 8pm and eats at 2pm, what is the main risk if they eat nothing in between?",o:["Muscle mass increase","Blood glucose drop and fatigue before the performance","Performance improvement","Protein excess"],a:1}},
+
+  {type:"order",bloc:2,shuffle:true,ca:{q:"Ordena les prioritats nutricionals el dia d'una funció (1-4):",items:["Hidratar-se regularment durant el dia","Fer un àpat principal 3-4 h abans","Snack lleuger 1-2 h abans","Recuperar amb hidrats + proteïna després"],a:[1,2,3,4]},es:{q:"Ordena las prioridades nutricionales el día de una función (1-4):",items:["Hidratarse regularmente durante el día","Hacer una comida principal 3-4 h antes","Snack ligero 1-2 h antes","Recuperar con hidratos + proteína después"],a:[1,2,3,4]},en:{q:"Order the nutritional priorities on a performance day (1-4):",items:["Hydrate regularly during the day","Have a main meal 3-4 h before","Light snack 1-2 h before","Recover with carbs + protein afterwards"],a:[1,2,3,4]}},
+
+  {type:"mc",bloc:2,ca:{q:"Quin és l'efecte principal del consum excessiu de cafè o estimulants abans d'actuar?",o:["Millora sempre el rendiment","Pot augmentar l'ansietat, la freqüència cardíaca i les molèsties digestives","No té cap efecte","Redueix la hidratació"],a:1},es:{q:"¿Cuál es el efecto principal del consumo excesivo de café o estimulantes antes de actuar?",o:["Mejora siempre el rendimiento","Puede aumentar la ansiedad, la frecuencia cardíaca y las molestias digestivas","No tiene ningún efecto","Reduce la hidratación"],a:1},en:{q:"What is the main effect of excessive coffee or stimulant intake before performing?",o:["Always improves performance","Can increase anxiety, heart rate and digestive discomfort","Has no effect","Reduces hydration"],a:1}},
+
+  {type:"fill",bloc:2,ca:{q:"Després d'un assaig intens, és important combinar hidrats i ________ per recuperar el glicogen i reparar els teixits musculars.",a:"proteïna",variants:["proteina","proteína","protein"]},es:{q:"Después de un ensayo intenso, es importante combinar hidratos y ________ para recuperar el glucógeno y reparar los tejidos musculares.",a:"proteína",variants:["proteina","proteïna","protein"]},en:{q:"After intense rehearsal, it is important to combine carbs and ________ to restore glycogen and repair muscle tissue.",a:"protein",variants:["protein","proteïna","proteína"]}},
+
+  {type:"essay",bloc:2,ca:{q:"Explica com planificaries els àpats i la hidratació el dia d'una funció de dansa a les 19h, tenint en compte la digestibilitat i l'energia.",keywords:[["esmorzar","dinar","àpat principal"],["1-2 h","snack","lleuger"],["hidratació","aigua","regular"],["després","recuperació","proteïna"]],model:"El dia de la funció a les 19h, faria un esmorzar complet i un dinar principal 3-4 h abans (cap a les 15-16h) amb hidrats, proteïna i poc greix. Cap a les 17-18h faria un snack lleuger de digestió ràpida (fruita o pa). Mantindria una hidratació regular durant tot el dia, amb aigua, i petits glúcids si cal durant la funció. Després de la funció, combinaria hidrats i proteïna per recuperar el glicogen i reparar els teixits."},es:{q:"Explica cómo planificarías las comidas y la hidratación el día de una función de danza a las 19h, teniendo en cuenta la digestibilidad y la energía.",keywords:[["desayuno","comida","comida principal"],["1-2 h","snack","ligero"],["hidratación","agua","regular"],["después","recuperación","proteína"]],model:"El día de la función a las 19h, haría un desayuno completo y una comida principal 3-4 h antes (sobre las 15-16h) con hidratos, proteína y poca grasa. Sobre las 17-18h haría un snack ligero de digestión rápida (fruta o pan). Mantendría una hidratación regular durante todo el día, con agua, y pequeños glúcidos si hace falta durante la función. Después de la función, combinaría hidratos y proteína para recuperar el glucógeno y reparar los tejidos."},en:{q:"Explain how you would plan meals and hydration on the day of a dance performance at 7pm, considering digestibility and energy.",keywords:[["breakfast","lunch","main meal"],["1-2 h","snack","light"],["hydration","water","regular"],["after","recovery","protein"]],model:"On the day of the 7pm performance, I would have a complete breakfast and a main meal 3-4 h before (around 3-4pm) with carbs, protein and little fat. Around 5-6pm I would have a light fast-digesting snack (fruit or bread). I would maintain regular hydration throughout the day with water, and small carbs if needed during the performance. After the performance, I would combine carbs and protein to restore glycogen and repair tissues."}},
+
+  /* ---------- BLOC 03 ---------- */
+  {type:"mc",bloc:3,ca:{q:"Què mesura principalment l'InBody S10?",o:["La glucosa en sang","La composició corporal: massa grassa, massa magra i aigua corporal","La freqüència cardíaca","El nivell de ferro"],a:1},es:{q:"¿Qué mide principalmente el InBody S10?",o:["La glucosa en sangre","La composición corporal: masa grasa, masa magra y agua corporal","La frecuencia cardíaca","El nivel de hierro"],a:1},en:{q:"What does the InBody S10 mainly measure?",o:["Blood glucose","Body composition: fat mass, lean mass and body water","Heart rate","Iron levels"],a:1}},
+
+  {type:"mc",bloc:3,ca:{q:"La massa magra inclou principalment:",o:["Greix subcutani","Músculs, ossos, òrgans i aigua","Només múscul","Només aigua"],a:1},es:{q:"La masa magra incluye principalmente:",o:["Grasa subcutánea","Músculos, huesos, órganos y agua","Solo músculo","Solo agua"],a:1},en:{q:"Lean mass mainly includes:",o:["Subcutaneous fat","Muscles, bones, organs and water","Only muscle","Only water"],a:1}},
+
+  {type:"fill",bloc:3,ca:{q:"L'InBody S10 utilitza el mètode d'________ per estimar la composició corporal, enviant corrents elèctrics lleugers a través del cos.",a:"bioimpedància",variants:["bioimpedancia","bioimpedància","bioimpedance"]},es:{q:"El InBody S10 utiliza el método de ________ para estimar la composición corporal, enviando corrientes eléctricas ligeras a través del cuerpo.",a:"bioimpedancia",variants:["bioimpedancia","bioimpedància","bioimpedance"]},en:{q:"The InBody S10 uses the ________ method to estimate body composition, sending light electrical currents through the body.",a:"bioimpedance",variants:["bioimpedance","bioimpedància","bioimpedancia"]}},
+
+  {type:"mc",bloc:3,ca:{q:"Per què és important mesurar-se en condicions estandarditzades (hidratació, hora del dia, exercici previ)?",o:["Perquè l'aparell és molt car","Per reduir la variabilitat de les mesures i obtenir dades comparables","Perquè és obligatori","Per augmentar la massa muscular"],a:1},es:{q:"¿Por qué es importante medirse en condiciones estandarizadas (hidratación, hora del día, ejercicio previo)?",o:["Porque el aparato es muy caro","Para reducir la variabilidad de las medidas y obtener datos comparables","Porque es obligatorio","Para aumentar la masa muscular"],a:1},en:{q:"Why is it important to measure in standardized conditions (hydration, time of day, prior exercise)?",o:["Because the device is very expensive","To reduce measurement variability and obtain comparable data","Because it is mandatory","To increase muscle mass"],a:1}},
+
+  {type:"match",bloc:3,shuffle:true,ca:{q:"Relaciona cada paràmetre de l'InBody amb el seu significat:",pairs:[["Massa grassa","Greix corporal total i percentatge"],["Massa magra","Músculs, ossos, òrgans i aigua"],["Aigua corporal total","Nivell d'hidratació i distribució de líquids"],["Metabolisme basal","Energia estimada per mantenir funcions vitals"]]},es:{q:"Relaciona cada parámetro del InBody con su significado:",pairs:[["Masa grasa","Grasa corporal total y porcentaje"],["Masa magra","Músculos, huesos, órganos y agua"],["Agua corporal total","Nivel de hidratación y distribución de líquidos"],["Metabolismo basal","Energía estimada para mantener funciones vitales"]]},en:{q:"Match each InBody parameter with its meaning:",pairs:[["Fat mass","Total body fat and percentage"],["Lean mass","Muscles, bones, organs and water"],["Total body water","Hydration level and fluid distribution"],["Basal metabolism","Estimated energy to maintain vital functions"]]}},
+
+  {type:"order",bloc:3,shuffle:true,ca:{q:"Ordena els passos per fer una mesura fiable amb l'InBody S10 (1-3):",items:["Preparar el subjecte: hidratació estable, sense exercici intens previ","Col·locar els elèctrodes i el subjecte en posició correcta","Registrar i interpretar les dades amb context"],a:[1,2,3]},es:{q:"Ordena los pasos para realizar una medición fiable con el InBody S10 (1-3):",items:["Preparar al sujeto: hidratación estable, sin ejercicio intenso previo","Colocar los electrodos y el sujeto en posición correcta","Registrar e interpretar los datos con contexto"],a:[1,2,3]},en:{q:"Order the steps for a reliable InBody S10 measurement (1-3):",items:["Prepare the subject: stable hydration, no prior intense exercise","Place electrodes and subject in correct position","Record and interpret data with context"],a:[1,2,3]}},
+
+  {type:"mc",bloc:3,ca:{q:"Quina és una limitació important de l'InBody S10?",o:["No pot mesurar la massa grassa","Els resultats depenen molt de la hidratació i no substitueixen el criteri clínic","Només funciona en esportistes","No mesura l'aigua corporal"],a:1},es:{q:"¿Cuál es una limitación importante del InBody S10?",o:["No puede medir la masa grasa","Los resultados dependen mucho de la hidratación y no sustituyen el criterio clínico","Solo funciona en deportistas","No mide el agua corporal"],a:1},en:{q:"What is an important limitation of the InBody S10?",o:["It cannot measure fat mass","Results depend heavily on hydration and do not replace clinical judgement","It only works in athletes","It does not measure body water"],a:1}},
+
+  {type:"mc",bloc:3,ca:{q:"Un percentatge de greix corporal molt baix en ballarines pot comportar:",o:["Millor rendiment sempre","Risc de triada de l'atleta femenina: baixa disponibilitat energètica, amenorrea i baixa densitat òssia","Augment de la massa òssia","Menys lesions"],a:1},es:{q:"Un porcentaje de grasa corporal muy bajo en bailarinas puede conllevar:",o:["Mejor rendimiento siempre","Riesgo de tríada de la atleta femenina: baja disponibilidad energética, amenorrea y baja densidad ósea","Aumento de la masa ósea","Menos lesiones"],a:1},en:{q:"A very low body fat percentage in female dancers can lead to:",o:["Always better performance","Risk of female athlete triad: low energy availability, amenorrhea and low bone density","Increased bone mass","Fewer injuries"],a:1}},
+
+  {type:"fill",bloc:3,ca:{q:"La composició corporal és una ________ més, no un objectiu únic; cal interpretar-la amb el context de salut i rendiment.",a:"eina",variants:["eina","herramienta","tool"]},es:{q:"La composición corporal es una ________ más, no un objetivo único; hay que interpretarla con el contexto de salud y rendimiento.",a:"herramienta",variants:["herramienta","eina","tool"]},en:{q:"Body composition is just another ________, not a single goal; it must be interpreted in the context of health and performance.",a:"tool",variants:["tool","eina","herramienta"]}},
+
+  {type:"essay",bloc:3,ca:{q:"Explica com interpretaries un informe d'InBody S10 d'un ballarí i per què no s'ha de fer servir com a única referència per decidir la seva alimentació.",keywords:[["massa grassa","massa magra","aigua"],["hidratació","variabilitat"],["no única","context","salut","rendiment"]],model:"Interpretaria l'informe d'InBody S10 mirant la massa grassa, la massa magra i l'aigua corporal total, però sempre amb context: la hidratació, l'hora del dia i l'exercici previ poden alterar les mesures. No l'utilitzaria com a única referència per decidir l'alimentació, perquè la composició corporal és una eina més, no un objectiu únic; cal valorar la salut, el rendiment, l'energia disponible i el benestar general del ballarí."},es:{q:"Explica cómo interpretarías un informe de InBody S10 de un bailarín y por qué no debe usarse como única referencia para decidir su alimentación.",keywords:[["masa grasa","masa magra","agua"],["hidratación","variabilidad"],["no única","contexto","salud","rendimiento"]],model:"Interpretaría el informe de InBody S10 mirando la masa grasa, la masa magra y el agua corporal total, pero siempre con contexto: la hidratación, la hora del día y el ejercicio previo pueden alterar las medidas. No lo utilizaría como única referencia para decidir la alimentación, porque la composición corporal es una herramienta más, no un objetivo único; hay que valorar la salud, el rendimiento, la energía disponible y el bienestar general del bailarín."},en:{q:"Explain how you would interpret an InBody S10 report for a dancer and why it should not be used as the only reference for deciding their nutrition.",keywords:[["fat mass","lean mass","water"],["hydration","variability"],["not only","context","health","performance"]],model:"I would interpret the InBody S10 report by looking at fat mass, lean mass and total body water, but always in context: hydration, time of day and prior exercise can alter the measurements. I would not use it as the only reference for deciding nutrition, because body composition is just another tool, not a single goal; health, performance, available energy and the dancer's overall well-being must be assessed."}}
+];
+
+/* ===== ESTAT ===== */
+let currentLang = "ca";
+let results = {};
+let reviewMode = false;
+let estat = { nomAlumne:"" };
+const STORAGE_KEY = "nutricio_arts_esceniques_v1";
+
+/* ===== RENDER ===== */
+function setLang(lang){
+  currentLang = lang;
+  document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.remove("active"));
+  document.querySelector(`.lang-switch button[onclick="setLang('${lang}')"]`).classList.add("active");
+  renderToolbar();
+  render(); applyReviewFilter(); renderHowto();
+}
+
+function renderToolbar(){
+  const t = T[currentLang].toolbar;
+  document.getElementById("btn-save").textContent = t.save;
+  document.getElementById("btn-load").textContent = t.load;
+  document.getElementById("btn-reset").textContent = t.reset;
+  document.getElementById("btn-print").textContent = t.print;
+  document.getElementById("btn-export").textContent = t.export;
+  document.getElementById("btn-import").textContent = t.import;
+  document.getElementById("reviewBtn").textContent = reviewMode ? t.reviewExit : t.review;
+}
+
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function barrejarOpcions(ex){
+  if(!ex.shuffle) return {opcions:ex[currentLang].o, correcteIndex:ex[currentLang].a};
+  const opcions = ex[currentLang].o;
+  const parells = opcions.map((t,i)=>({t,orig:i}));
+  const barrejats = shuffleArray(parells);
+  return {opcions:barrejats.map(x=>x.t), correcteIndex:barrejats.findIndex(x=>x.orig===ex[currentLang].a)};
+}
+
+function renderHowto(){
+  const t = T[currentLang];
+  const titol = document.getElementById("howto-titol");
+  const body = document.getElementById("howto-body");
+  const legend = document.getElementById("howto-legend");
+  if(!titol||!body||!legend) return;
+  titol.textContent = t["howto-titol"];
+
+  let html = "";
+  for(let i=1;i<=7;i++){
+    html += `<div class="step"><h4>${t["howto-pas"+i+"-titol"]}</h4><p>${t["howto-pas"+i+"-text"]}</p></div>`;
+  }
+  html += `
+    <div class="step" style="grid-column:1/-1;background:#e8f5e9;border-color:#a5d6a7;">
+      <h4 style="color:#2e7d32;">${t["howto-enviar-titol"]}</h4>
+      <p>${t["howto-enviar-intro"]}</p>
+      <ol style="margin:8px 0 0 18px;padding:0;font-size:.88rem;color:#1f2933;">
+        <li>${t["howto-enviar-pas1"]}</li>
+        <li>${t["howto-enviar-pas2"]}</li>
+        <li>${t["howto-enviar-pas3"]}</li>
+      </ol>
+      <p style="margin-top:10px;">${t["howto-enviar-avis"]}</p>
+    </div>`;
+  body.innerHTML = html;
+  legend.innerHTML = t["howto-legend"];
+}
+
+function render(){
+  const quiz = document.getElementById("quiz");
+  quiz.innerHTML = "";
+  let lastBloc = null;
+  EX.forEach((ex,i)=>{
+    const d = ex[currentLang];
+    if(ex.bloc && ex.bloc !== lastBloc){
+      lastBloc = ex.bloc;
+      const bh = document.createElement("div");
+      bh.className = "bloc-header";
+      const blocTitols = {
+        1:{ca:"BLOC 01 · Fonaments de la nutrició",es:"BLOQUE 01 · Fundamentos de la nutrición",en:"BLOCK 01 · Nutrition foundations"},
+        2:{ca:"BLOC 02 · Aplicació a la dansa, els assajos i les funcions",es:"BLOQUE 02 · Aplicación a la danza, los ensayos y las funciones",en:"BLOCK 02 · Application to dance, rehearsals and performances"},
+        3:{ca:"BLOC 03 · Composició corporal i interpretació de l'InBody S10",es:"BLOQUE 03 · Composición corporal e interpretación del InBody S10",en:"BLOCK 03 · Body composition and InBody S10 interpretation"}
+      };
+      const bt = blocTitols[ex.bloc] || {ca:"BLOC "+ex.bloc,es:"BLOQUE "+ex.bloc,en:"BLOCK "+ex.bloc};
+      bh.innerHTML = `<h2>${bt[currentLang]}</h2><p>${EX.filter(e=>e.bloc===ex.bloc).length} exercicis</p>`;
+      quiz.appendChild(bh);
+    }
+    const div = document.createElement("div");
+    div.className = "exercise";
+    div.id = "ex"+i;
+    let html = `<h3>${T[currentLang].ex} ${i+1} <span class="badge">${T[currentLang].types[ex.type]}</span></h3>`;
+    html += `<p class="q">${d.q}</p>`;
+    if(ex.type==="mc"){
+      const {opcions, correcteIndex} = barrejarOpcions(ex);
+      ex._correcteIndexActual = correcteIndex;
+      html += `<div class="options">`;
+      opcions.forEach((opt,j)=>{ html += `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>`; });
+      html += `</div>`;
+    } else if(ex.type==="fill"||ex.type==="short"){
+      html += `<input type="text" id="in${i}" placeholder="${T[currentLang].select.replace('— ','').replace(' —','')}...">`;
+    } else if(ex.type==="essay"){
+      html += `<textarea id="in${i}" placeholder="${T[currentLang].select.replace('— ','').replace(' —','')}..."></textarea>`;
+    } else if(ex.type==="match"){
+      const parells = d.pairs;
+      let ordreOpcions = parells.map((_,k)=>k);
+      if(ex.shuffle) ordreOpcions = shuffleArray(ordreOpcions);
+      ex._ordreOpcions = ordreOpcions;
+      parells.forEach((p,j)=>{
+        html += `<div class="match-row"><span>${p[0]}</span><select id="m${i}_${j}"><option value="">${T[currentLang].select}</option>${ordreOpcions.map((origIdx)=>`<option value="${origIdx}">${parells[origIdx][1]}</option>`).join("")}</select></div>`;
+      });
+    } else if(ex.type==="order"){
+      let items = d.items.slice();
+      let ordreItems;
+      if(ex.shuffle){
+        const idxs = items.map((_,k)=>k);
+        const barrejats = shuffleArray(idxs);
+        items = barrejats.map(k=>d.items[k]);
+        ordreItems = barrejats.map(orig=>orig+1);
+      } else { ordreItems = items.map((_,k)=>k+1); }
+      ex._ordreCorrecte = ordreItems;
+      html += `<ul class="order-list">`;
+      items.forEach((it,j)=>{ html += `<li><input type="number" min="1" max="${items.length}" id="o${i}_${j}"> ${it}</li>`; });
+      html += `</ul>`;
+    }
+    html += `<button class="btn-check" onclick="check(${i})">${T[currentLang].check}</button>`;
+    html += `<div class="feedback" id="fb${i}"></div>`;
+    div.innerHTML = html;
+    quiz.appendChild(div);
+  });
+  updateStatus();
+}
+
+/* ===== CORRECCIÓ ===== */
+function normalize(s){
+  return s.toString().toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,;:!?·\-_.]/g,"").replace(/\s+/g,"");
+}
+
+function check(i, silent){
+  const ex = EX[i], d = ex[currentLang];
+  const fb = document.getElementById("fb"+i);
+  const card = document.getElementById("ex"+i);
+  let ok = false, correctText = "";
+
+  if(ex.type==="mc"){
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    const correcteIndex = ex._correcteIndexActual !== undefined ? ex._correcteIndexActual : d.a;
+    if(sel && parseInt(sel.value)===correcteIndex) ok = true;
+    correctText = d.o[correcteIndex];
+  } else if(ex.type==="fill"||ex.type==="short"){
+    const val = document.getElementById("in"+i).value;
+    const variants = d.variants && d.variants.length ? d.variants : [d.a];
+    if(variants.some(v=>normalize(v)===normalize(val))) ok = true;
+    correctText = d.a;
+    if(ok && normalize(val)!==normalize(d.a) && d.variants && d.variants.length){
+      fb.className = "feedback ok";
+      fb.innerHTML = T[currentLang].variantsOk(d.a);
+      results[i] = true;
+      card.classList.remove("corrected","failed"); card.classList.add("corrected");
+      if(!silent){ updateStatus(); if(reviewMode) applyReviewFilter(); }
+      return;
+    }
+  } else if(ex.type==="essay"){
+    const val = document.getElementById("in"+i).value.toLowerCase();
+    const keywords = d.keywords.flat();
+    const trobades = keywords.filter(k=>val.includes(k.toLowerCase()));
+    const minParaules = 15;
+    const paraules = val.split(/\s+/).filter(w=>w.length>0).length;
+    if(trobades.length >= 2 && paraules >= minParaules) ok = true;
+    correctText = d.model;
+  } else if(ex.type==="match"){
+    ok = true;
+    d.pairs.forEach((p,j)=>{ const sel = document.getElementById("m"+i+"_"+j).value; if(parseInt(sel)!==j) ok=false; });
+    correctText = d.pairs.map((p,j)=>`${p[0]} → ${p[1]}`).join("; ");
+  } else if(ex.type==="order"){
+    ok = true;
+    const ordreCorrecte = ex._ordreCorrecte || d.a;
+    ordreCorrecte.forEach((val,j)=>{ const inp = document.getElementById("o"+i+"_"+j).value; if(parseInt(inp)!==val) ok=false; });
+    correctText = d.items.map((it,j)=>`${d.a[j]}. ${it}`).join(" | ");
+  }
+
+  fb.className = "feedback " + (ok?"ok":"err");
+  fb.textContent = ok ? T[currentLang].correct : T[currentLang].incorrect + correctText;
+  results[i] = ok;
+  card.classList.remove("corrected","failed"); card.classList.add(ok?"corrected":"failed");
+  if(!silent){ updateStatus(); if(reviewMode) applyReviewFilter(); }
+}
+
+/* ===== REPÀS ===== */
+function toggleReview(){
+  if(!reviewMode){
+    const failed = Object.keys(results).filter(k=>results[k]===false);
+    if(failed.length===0){
+      showBanner(T[currentLang].reviewEmpty);
+      return;
+    }
+    reviewMode = true;
+    document.body.classList.add("review-mode");
+    document.getElementById("reviewBtn").textContent = T[currentLang].toolbar.reviewExit;
+    showBanner(T[currentLang].reviewOn);
+  } else {
+    reviewMode = false;
+    document.body.classList.remove("review-mode");
+    document.getElementById("reviewBtn").textContent = T[currentLang].toolbar.review;
+    showBanner(T[currentLang].reviewOff);
+  }
+  applyReviewFilter();
+  updateStatus();
+}
+
+function applyReviewFilter(){
+  document.querySelectorAll(".exercise").forEach(card=>{
+    card.classList.remove("failed","corrected");
+    const idx = parseInt(card.id.replace("ex",""));
+    if(results[idx]===true) card.classList.add("corrected");
+    if(results[idx]===false) card.classList.add("failed");
+  });
+}
+
+/* ===== SESSIÓ ===== */
+function collectState(){
+  const state = { lang:currentLang, results:results, reviewMode:reviewMode, nomAlumne:estat.nomAlumne||"", answers:{}, timestamp:Date.now() };
+  EX.forEach((ex,i)=>{
+    const d = ex[currentLang];
+    if(ex.type==="mc"){ const sel = document.querySelector(`input[name="q${i}"]:checked`); state.answers[i] = sel ? parseInt(sel.value) : null; }
+    else if(ex.type==="fill"||ex.type==="short"||ex.type==="essay"){ state.answers[i] = document.getElementById("in"+i).value; }
+    else if(ex.type==="match"){ state.answers[i] = d.pairs.map((_,j)=>document.getElementById("m"+i+"_"+j).value); }
+    else if(ex.type==="order"){ state.answers[i] = d.items.map((_,j)=>document.getElementById("o"+i+"_"+j).value); }
+  });
+  return state;
+}
+
+function saveSession(){
+  if(!estat.nomAlumne){
+    const nom = prompt(T[currentLang].demanarNom);
+    if(!nom) return;
+    estat.nomAlumne = nom.trim();
+  }
+  const state = collectState();
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); showBanner(T[currentLang].saved); }
+  catch(e){ showBanner("⚠️ No s'ha pogut guardar: "+e.message); }
+}
+
+function loadSession(silent){
+  let raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw){
+    if(!silent) showBanner(T[currentLang].noSession);
+    return false;
+  }
+  try{
+    const state = JSON.parse(raw);
+    applyState(state);
+    if(!silent) showBanner(T[currentLang].loaded);
+    return true;
+  }catch(e){
+    if(!silent) showBanner("⚠️ Error en recuperar: "+e.message);
+    return false;
+  }
+}
+
+function applyState(state){
+  currentLang = state.lang || "ca";
+  document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.remove("active"));
+  const btn = document.querySelector(`.lang-switch button[onclick="setLang('${currentLang}')"]`);
+  if(btn) btn.classList.add("active");
+  results = state.results || {};
+  estat.nomAlumne = state.nomAlumne || "";
+  reviewMode = false;
+  document.body.classList.remove("review-mode");
+  renderToolbar();
+  render(); renderHowto();
+  EX.forEach((ex,i)=>{
+    const val = state.answers ? state.answers[i] : null;
+    if(val===undefined||val===null) return;
+    if(ex.type==="mc"){ const radio = document.querySelector(`input[name="q${i}"][value="${val}"]`); if(radio) radio.checked = true; }
+    else if(ex.type==="fill"||ex.type==="short"||ex.type==="essay"){ const inp = document.getElementById("in"+i); if(inp) inp.value = val; }
+    else if(ex.type==="match"){ val.forEach((v,j)=>{ const sel = document.getElementById("m"+i+"_"+j); if(sel) sel.value = v; }); }
+    else if(ex.type==="order"){ val.forEach((v,j)=>{ const inp = document.getElementById("o"+i+"_"+j); if(inp) inp.value = v; }); }
+  });
+  Object.keys(results).forEach(k=>{ const i = parseInt(k); if(!isNaN(i)) check(i, true); });
+  applyReviewFilter(); updateStatus();
+}
+
+function resetSession(){
+  localStorage.removeItem(STORAGE_KEY);
+  results = {}; estat.nomAlumne = ""; reviewMode = false;
+  document.body.classList.remove("review-mode");
+  renderToolbar();
+  render(); showBanner(T[currentLang].reset); updateStatus();
+}
+
+/* ===== UTILITATS ===== */
+function showBanner(msg, withPrompt){
+  const b = document.getElementById("banner");
+  b.innerHTML = msg;
+  if(withPrompt){
+    const yes = document.createElement("button"); yes.textContent = T[currentLang].yes;
+    yes.onclick = ()=>{ loadSession(); b.classList.remove("show"); };
+    const no = document.createElement("button"); no.className = "ghost"; no.textContent = T[currentLang].no;
+    no.onclick = ()=>{ resetSession(); b.classList.remove("show"); };
+    b.appendChild(yes); b.appendChild(no);
+  }
+  b.classList.add("show");
+  if(!withPrompt){ clearTimeout(b._t); b._t = setTimeout(()=>b.classList.remove("show"),3500); }
+}
+
+function mostrarMissatgeLliurament(){
+  const b = document.getElementById("banner");
+  b.innerHTML = T[currentLang].missatgeLliurament;
+  b.classList.add("show");
+  clearTimeout(b._t); b._t = setTimeout(()=>b.classList.remove("show"),20000);
+}
+
+function updateStatus(){
+  const total = EX.length;
+  const done = Object.keys(results).length;
+  const ok = Object.values(results).filter(v=>v===true).length;
+  const ko = Object.values(results).filter(v=>v===false).length;
+  const labels = { ca:`Respostes: ${done}/${total} · ✅ ${ok} · ❌ ${ko}`, es:`Respuestas: ${done}/${total} · ✅ ${ok} · ❌ ${ko}`, en:`Answers: ${done}/${total} · ✅ ${ok} · ❌ ${ko}` };
+  document.getElementById("status").textContent = labels[currentLang];
+}
+
+/* ===== IMPRIMIR ===== */
+function imprimir(){
+  const lang = currentLang, t = T[lang];
+  let encerts = 0, fetes = 0;
+  EX.forEach((p,i)=>{ const resp = results[i]; if(resp!==undefined){ fetes++; if(resp===true) encerts++; } });
+  const total = EX.length;
+  const pct = total ? Math.round((encerts/total)*100) : 0;
+  const filesDetall = EX.map((p,i)=>{
+    const d = p[lang], resp = results[i], ok = resp===true;
+    const est = (resp===undefined)?t.imprimirPendent:(ok?t.imprimirSi:t.imprimirNo);
+    const color = (resp===undefined)?"#999":(ok?"#2e7d32":"#c62828");
+    let respostaAlumne = "—";
+    if(p.type==="mc"){ const sel = document.querySelector(`input[name="q${i}"]:checked`); if(sel) respostaAlumne = d.o[parseInt(sel.value)] || "—"; }
+    else if(p.type==="fill"||p.type==="short"||p.type==="essay"){ const inp = document.getElementById("in"+i); respostaAlumne = inp ? inp.value : "—"; }
+    else if(p.type==="match"||p.type==="order"){ respostaAlumne = (resp===true)?"Correcte":(resp===false?"Incorrecte":"—"); }
+    let respostaCorrecta = "—";
+    if(p.type==="mc") respostaCorrecta = d.o[d.a];
+    else if(p.type==="fill"||p.type==="short") respostaCorrecta = d.a;
+    else if(p.type==="essay") respostaCorrecta = d.model;
+    else if(p.type==="match") respostaCorrecta = d.pairs.map(pp=>`${pp[0]} → ${pp[1]}`).join("; ");
+    else if(p.type==="order") respostaCorrecta = d.items.map((it,j)=>`${d.a[j]}. ${it}`).join(" | ");
+    return `<tr><td>${i+1}</td><td>${d.q.replace(/<[^>]+>/g,"").slice(0,120)}</td><td>${respostaAlumne}</td><td>${respostaCorrecta}</td><td style="color:${color};font-weight:700">${est}</td></tr>`;
+  }).join("");
+  const nomAlumne = estat.nomAlumne || "(sense nom)";
+  const html = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><title>${t.imprimirTitol}</title>
+    <style>body{font-family:Georgia,serif;color:#1f2933;padding:1.5rem;font-size:11pt}
+    h1{color:#0f4c5c;font-size:16pt;margin:0 0 .2rem}
+    h2{color:#0f4c5c;font-size:13pt;margin:1rem 0 .3rem;border-bottom:2px solid #e36414;padding-bottom:.2rem}
+    .meta{display:flex;gap:2rem;margin:.6rem 0 1rem;font-size:10.5pt}
+    .meta span{display:inline-block;border-bottom:1px solid #999;min-width:180px}
+    table{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:9.5pt}
+    th,td{border:1px solid #ccc;padding:.3rem .45rem;text-align:left;vertical-align:top}
+    th{background:#eef4f5;color:#0f4c5c}
+    .resum-grid{display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1.5rem;font-size:10.5pt}
+    @media print{body{padding:0}}</style></head><body>
+    <h1>${t.imprimirTitol}</h1>
+    <div class="meta"><div>${t.imprimirAlumne} <span>${nomAlumne}</span></div><div>${t.imprimirData} <span>${new Date().toLocaleDateString()}</span></div></div>
+    <h2>${t.imprimirResum}</h2>
+    <div class="resum-grid"><div><strong>${t.imprimirTotal}:</strong> ${total}</div><div><strong>${t.imprimirFetes}:</strong> ${fetes}</div><div><strong>${t.imprimirEncerts}:</strong> ${encerts}</div><div><strong>${t.imprimirPct}:</strong> ${pct} %</div></div>
+    <h2>${t.imprimirDetall}</h2>
+    <table><thead><tr><th>${t.imprimirNum}</th><th>${t.imprimirPregunta}</th><th>${t.imprimirResposta}</th><th>${t.imprimirCorrecta}</th><th>${t.imprimirEncert}</th></tr></thead><tbody>${filesDetall}</tbody></table>
+    </body></html>`;
+  const win = window.open("", "_blank");
+  if(!win){ alert(t.popupBlocked); return; }
+  win.document.open(); win.document.write(html); win.document.close(); win.focus();
+  setTimeout(()=>{ try{ win.print(); }catch(e){} mostrarMissatgeLliurament(); }, 400);
+}
+
+/* ===== EXPORTAR ===== */
+function exportar(){
+  const state = collectState();
+  let encerts = 0, fetes = 0;
+  const detall = EX.map((p,i)=>{
+    const resp = state.results[i], ok = resp===true;
+    if(resp!==undefined){ fetes++; if(ok) encerts++; }
+    const d = p[currentLang];
+     let respostaText = "";
+    if(p.type==="mc"){ const sel = state.answers[i]; respostaText = (sel!==null&&sel!==undefined)?(d.o[sel]||""):""; }
+    else if(p.type==="fill"||p.type==="short"||p.type==="essay"){ respostaText = state.answers[i] || ""; }
+    else if(p.type==="match"||p.type==="order"){ respostaText = JSON.stringify(state.answers[i]||[]); }
+    let correctaText = "";
+    if(p.type==="mc") correctaText = d.o[d.a];
+    else if(p.type==="fill"||p.type==="short") correctaText = d.a;
+    else if(p.type==="essay") correctaText = d.model;
+    else if(p.type==="match") correctaText = d.pairs.map(pp=>`${pp[0]} → ${pp[1]}`).join("; ");
+    else if(p.type==="order") correctaText = d.items.map((it,j)=>`${d.a[j]}. ${it}`).join(" | ");
+    return { num:i+1, bloc:p.bloc, tipus:p.type, encert:resp===undefined?null:ok, resposta_alumne:respostaText, resposta_correcta:correctaText };
+  });
+  const data = {
+    activitat:"Nutrició per a les Arts Escèniques",
+    alumne: state.nomAlumne || "(sense nom)",
+    data_exportacio: new Date().toISOString(),
+    idioma_actual: currentLang,
+    total_preguntes: EX.length,
+    respostes_fetes: fetes,
+    encerts: encerts,
+    answers: state.answers,
+    detall
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  const avui = new Date().toISOString().slice(0,10);
+  const nomFitxer = (state.nomAlumne || "sense_nom").replace(/\s+/g,"_");
+  a.download = `${nomFitxer}_${avui}_nutricio.json`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  mostrarMissatgeLliurament();
+}
+
+/* ===== IMPORTAR ===== */
+function importar(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (e)=>{
+    try{
+      const data = JSON.parse(e.target.result);
+      const results = {};
+      if(Array.isArray(data.detall)){
+        data.detall.forEach(d=>{ if(d.encert!==null&&d.encert!==undefined) results[d.num-1] = d.encert; });
+      } else if(data.results){
+        Object.assign(results, data.results);
+      }
+      const state = {
+        lang: data.idioma_actual || data.lang || "ca",
+        results: results,
+        reviewMode: false,
+        nomAlumne: data.alumne || data.nomAlumne || "",
+        answers: data.answers || {},
+        timestamp: data.data_exportacio ? new Date(data.data_exportacio).getTime() : Date.now()
+      };
+      applyState(state);
+      showBanner(`✅ Sessió importada: ${state.nomAlumne||"sense nom"} · ${Object.keys(results).length} respostes.`);
+    } catch(err){ alert("❌ No s'ha pogut importar el JSON: "+err.message); }
+    finally { ev.target.value = ""; }
+  };
+  reader.readAsText(file);
+}
+
+/* ===== INICIALITZACIÓ ===== */
+function init(){
+  let raw = localStorage.getItem(STORAGE_KEY);
+  renderToolbar(); render(); renderHowto();
+  if(raw){
+    setTimeout(()=>{ showBanner(T[currentLang].restorePrompt, true); }, 400);
+  }
+}
+init();
+</script>
+</body>
+</html>
