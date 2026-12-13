@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recollida de respostes — Fisiologia (professora)</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  :root{
+    --blau:#1f4e79; --blau-clar:#eaf1f8; --verd:#1e7a46; --vermell:#b02a2a;
+    --gris:#f4f6f8; --vora:#cfd8e3; --text:#1c2733; --groc:#fff3cd;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+       background:var(--gris);color:var(--text);line-height:1.45}
+  header{background:var(--blau);color:#fff;padding:16px 22px;position:sticky;top:0;z-index:30;
+         box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  header h1{margin:0 0 2px;font-size:1.2rem}
+  header .sub{font-size:.82rem;opacity:.9}
+  .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+  .accions-top{display:flex;flex-wrap:wrap;gap:8px}
+  button{font:inherit;padding:9px 16px;border-radius:9px;cursor:pointer;border:1px solid var(--blau)}
+  button.primari{background:#fff;color:var(--blau);font-weight:600}
+  button.primari:hover{background:var(--blau-clar)}
+  button.secundari{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.6)}
+  button.perill{background:#fff;color:var(--vermell);border-color:var(--vermell)}
+  button.perill:hover{background:#fdecec}
+  .modal button.primari{background:var(--blau);color:#fff;border-color:var(--blau)}
+  .modal button.primari:hover{background:#163a5c}
+  .modal button.secundari{background:#fff;color:var(--blau);border-color:var(--blau)}
+  .modal button.secundari:hover{background:var(--blau-clar)}
+  main{max-width:1280px;margin:20px auto 80px;padding:0 16px}
+  .targeta{background:#fff;border:1px solid var(--vora);border-radius:12px;padding:16px 18px;margin-bottom:16px;
+           box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .targeta h2{font-size:1rem;margin:0 0 10px;color:var(--blau)}
+  .graella{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+  label.camp{display:block;font-weight:600;margin-bottom:4px;font-size:.85rem}
+  input[type=text],input[type=number],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--vora);
+                                                      border-radius:8px;font:inherit;background:#fff}
+  textarea{resize:vertical;min-height:70px}
+  .nota{font-size:.78rem;color:#5a6b7d;margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:.82rem}
+  th,td{border:1px solid var(--vora);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--blau-clar);color:var(--blau);position:sticky;top:0;z-index:5}
+  tr.encert td:nth-child(5){color:var(--verd);font-weight:700}
+  tr.error td:nth-child(5){color:var(--vermell);font-weight:700}
+  tr.pendent td:nth-child(5){color:#8a6d00;font-weight:700}
+  .taula-scroll{max-height:520px;overflow:auto;border:1px solid var(--vora);border-radius:10px}
+  .fila-alumne{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+               padding:10px 12px;border:1px solid var(--vora);border-radius:10px;margin-bottom:8px;background:#fff}
+  .fila-alumne .nom{font-weight:700}
+  .fila-alumne .meta{font-size:.78rem;color:#5a6b7d}
+  .fila-alumne .accions{display:flex;gap:6px;flex-wrap:wrap}
+  .fila-alumne button{padding:6px 10px;font-size:.8rem}
+  .resum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+  .resum div{background:var(--blau-clar);border-radius:10px;padding:10px;text-align:center}
+  .resum span{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#4a5b6d}
+  .resum b{font-size:1.25rem}
+  .amagat{display:none !important}
+  .barra-cerca{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .barra-cerca input,.barra-cerca select{max-width:260px}
+  .etiqueta{display:inline-block;padding:1px 8px;border-radius:20px;font-size:.72rem;font-weight:700}
+  .et-ok{background:#e3f4ea;color:var(--verd)}
+  .et-pend{background:var(--groc);color:#7a5d00}
+  .modal-fons{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;
+              justify-content:center;padding:30px 14px;z-index:60;overflow:auto}
+  .modal{background:#fff;border-radius:14px;max-width:1000px;width:100%;padding:18px 20px}
+  .modal h3{margin:0 0 10px;color:var(--blau)}
+  .modal .accions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:flex-end}
+  .criteri{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+  .criteri input[type=number]{width:70px;padding:5px;border:1px solid var(--vora);border-radius:6px}
+  @media print{
+    header,.no-print,.accions-top{display:none !important}
+    body{background:#fff}
+    main{max-width:none;margin:0;padding:0}
+    .targeta{border:none;box-shadow:none;page-break-inside:avoid}
+    .taula-scroll{max-height:none;overflow:visible;border:none}
+    th{position:static}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Recollida de respostes — Fisiologia</h1>
+  <div class="sub">Conservatori Superior de Dansa · 1r de Coreografia i Interpretació · 18 de desembre de 2026 · 60 minuts · 10 punts</div>
+  <div class="barra">
+    <div class="sub">Espai de la professora · Les dades es desen en aquest navegador</div>
+    <div class="accions-top no-print">
+      <button type="button" class="primari" id="btnNouAlumne">➕ Nou alumne</button>
+      <button type="button" class="primari" id="btnPdf">📄 Exportar PDF</button>
+      <button type="button" class="primari" id="btnXls">📊 Exportar full de càlcul</button>
+      <button type="button" class="perill" id="btnEsborrarTot">🗑️ Esborrar tot</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="targeta">
+    <h2>Alumnes registrats</h2>
+    <div class="barra-cerca no-print">
+      <input type="text" id="cerca" placeholder="Cercar per nom…">
+      <select id="filtreEstat">
+        <option value="tots">Tots els estats</option>
+        <option value="complet">Completats</option>
+        <option value="pendent">Pendents de correcció</option>
+      </select>
+      <span class="nota" id="comptador"></span>
+    </div>
+    <div id="llistaAlumnes"></div>
+    <p class="nota" id="capAlumne">Encara no hi ha cap alumne. Fes clic a «Nou alumne» o obre el fitxer de l'alumne en aquest mateix navegador.</p>
+  </section>
+
+  <section class="targeta">
+    <h2>Estadístiques de la prova</h2>
+    <div class="resum" id="estadistiques"></div>
+    <p class="nota">Calculades sobre els alumnes amb la prova completada (test + desenvolupament).</p>
+  </section>
+
+  <section class="targeta" id="seccioTaulaGlobal">
+    <h2>Resultats globals (ordre de la prova)</h2>
+    <div class="taula-scroll">
+      <table id="taulaGlobal">
+        <thead>
+          <tr>
+            <th>Alumne</th><th>Núm.</th><th>Títol de la pregunta</th>
+            <th>Resposta correcta</th><th>Resposta de l'alumne</th>
+            <th>Resultat</th><th>Punts</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="modal-fons amagat" id="modalFons">
+  <div class="modal" id="modal">
+    <h3 id="modalTitol">Fitxa de l'alumne</h3>
+    <div class="graella">
+      <div><label class="camp" for="fNom">Nom i cognoms *</label><input type="text" id="fNom" autocomplete="name"></div>
+      <div><label class="camp" for="fGrup">Grup / classe</label><input type="text" id="fGrup"></div>
+      <div><label class="camp" for="fData">Data de la prova</label><input type="text" id="fData" value="18/12/2026"></div>
+      <div><label class="camp" for="fInici">Hora d'inici</label><input type="text" id="fInici" placeholder="HH:MM"></div>
+      <div><label class="camp" for="fFinal">Hora d'acabament</label><input type="text" id="fFinal" placeholder="HH:MM"></div>
+    </div>
+
+    <h3 style="margin-top:18px">Part 1. Test (7 punts · 0,20 per encert)</h3>
+    <p class="nota">Marca la resposta de l'alumne. L'ordre és el de la prova annexada.</p>
+    <div class="taula-scroll" style="max-height:none">
+      <table id="taulaFormulari">
+        <thead><tr>
+          <th>Núm.</th><th>Títol de la pregunta</th><th>Resposta correcta</th>
+          <th>Resposta de l'alumne</th><th>Resultat</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:18px">Part 2. Desenvolupament (3 punts)</h3>
+    <p class="nota">Enganxa o escriu la resposta de l'alumne i puntua els tres criteris (0–1 cadascun).</p>
+    <textarea id="fDesenvolupament" placeholder="Resposta de l'alumne…"></textarea>
+    <div class="criteri"><input type="number" min="0" max="1" step="0.25" value="0" data-criteri="0"><span>Identifica la temperatura corporal com la variable regulada.</span></div>
+    <div class="criteri"><input type="number" min="0" max="1" step="0.25" value="0" data-criteri="1"><span>Descriu el temblor com a contraccions musculars involuntàries i repetides.</span></div>
+    <div class="criteri"><input type="number" min="0" max="1" step="0.25" value="0" data-criteri="2"><span>Explica que les contraccions produeixen calor i ajuden a mantenir la temperatura corporal.</span></div>
+
+    <div class="resum" id="resumModal"></div>
+
+    <div class="accions">
+      <button type="button" class="secundari" id="btnCancelarFitxa">Cancel·lar</button>
+      <button type="button" class="primari" id="btnDesarFitxa">Desar fitxa</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================== UTILITATS DOM ================== */
+const $  = (s)=>document.querySelector(s);
+const $$ = (s)=>document.querySelectorAll(s);
+
+/* ================== PREGUNTES (35) — MATEIXES QUE AL FITXER DE L'ALUMNE ================== */
+const PREGUNTES = [
+ { titol:"Quina d'aquestes preguntes estudia la fisiologia?", correct:1,
+   opcions:["On es troba el bíceps?","Com genera força el bíceps en contreure's?","En quin os s'insereix el tendó del bíceps?","Quina forma té el bíceps?"]},
+ { titol:"Quin percentatge de la massa corporal adulta correspon a l'aigua?", correct:3,
+   opcions:["Un 10 %.","Un 25 %.","Un 90 %.","Un 60 %."]},
+ { titol:"Ordre correcte dels nivells d'organització (del més simple al més complex)", correct:0,
+   opcions:["Cèl·lula → teixit → òrgan → sistema.","Teixit → cèl·lula → òrgan → sistema.","Cèl·lula → òrgan → teixit → sistema.","Òrgan → teixit → cèl·lula → sistema."]},
+ { titol:"Estructura que separa l'interior de la cèl·lula i regula el pas de substàncies", correct:2,
+   opcions:["El nucli.","La mitocondria.","La membrana cel·lular.","El citoplasma."]},
+ { titol:"Per què suar després d'un escalfament és retroalimentació negativa?", correct:3,
+   opcions:["La suor augmenta la producció de calor muscular.","La suor evita que es detecti l'augment de temperatura.","La suor apareix únicament quan acaba l'exercici.","L'evaporació de la suor afavoreix la pèrdua de calor."]},
+ { titol:"Funció de l'efector en un circuit homeostàtic", correct:0,
+   opcions:["Executa la resposta que corregeix la desviació.","Detecta el canvi inicial de la variable.","Porta la informació sensorial al centre integrador.","Integra la informació i determina la resposta."]},
+ { titol:"Com treballen els flexors plantars en baixar lentament d'un relevé?", correct:2,
+   opcions:["De forma concèntrica.","De forma isomètrica.","De forma excèntrica.","De forma passiva."]},
+ { titol:"Acció principal dels músculs que sostenen la cama en un arabesque estable", correct:1,
+   opcions:["Concèntrica.","Isomètrica.","Excèntrica.","Passiva."]},
+ { titol:"Què passa amb actina i miosina quan s'escurça un sarcòmer?", correct:3,
+   opcions:["Tots dos filaments s'escurcen.","L'actina s'escurça i la miosina conserva la longitud.","Es llisquen i disminueix el solapament.","Es llisquen i augmenta el solapament."]},
+ { titol:"Neurotransmissor de la motoneurona a la unió neuromuscular", correct:2,
+   opcions:["Dopamina.","Glucagó.","Acetilcolina.","Melatonina."]},
+ { titol:"Per què les fibres queden rígides en el rigor mortis?", correct:0,
+   opcions:["La miosina necessita ATP per separar-se de l'actina; sense ATP els ponts queden units.","Actina i miosina no es poden unir sense ATP.","Les motoneurones continuen enviant ordres.","L'ATP s'acumula i bloqueja els filaments."]},
+ { titol:"Com augmenta el sistema nerviós la força a més de reclutar unitats motores?", correct:2,
+   opcions:["Enviant impulsos més separats.","Reduint les fibres actives.","Enviant impulsos més freqüents.","Activant només la meitat de les fibres."]},
+ { titol:"Contracció sobtada i dolorosa del panxell durant un assaig", correct:2,
+   opcions:["Fatiga muscular.","Contracció voluntària.","Calambre muscular.","Agulletes."]},
+ { titol:"Què passa en la fatiga muscular d'origen perifèric?", correct:1,
+   opcions:["El múscul guanya força.","Canvis en el múscul dificulten mantenir la força.","La senyal nerviosa augmenta sempre.","Es conserva la capacitat de generar força."]},
+ { titol:"Estructures que formen una unitat motora", correct:1,
+   opcions:["Totes les motoneurones d'un múscul.","Una motoneurona i totes les fibres que innerva.","Una fibra i tots els seus sarcòmers.","Un múscul i el seu tendó."]},
+ { titol:"Característica de les fibres tipus I per a activitat sostinguda", correct:3,
+   opcions:["Elevada velocitat d'escurçament.","Major dependència de la glucòlisi ràpida.","Activació exclusiva en esforços màxims.","Elevada capacitat oxidativa i resistència a la fatiga."]},
+ { titol:"Què passa en la conducció saltatòria?", correct:2,
+   opcions:["El potencial disminueix progressivament.","Tota la membrana es despolaritza alhora.","El potencial es regenera als nodes de Ranvier.","L'impuls passa directament sense sinapsi."]},
+ { titol:"Què significa el principi de «tot o res»?", correct:1,
+   opcions:["La mida augmenta amb l'estímul.","Es genera completament en assolir el llindar.","Només apareix en neurones mielinitzades.","Es pot aturar a mig axó."]},
+ { titol:"Estructura que ajuda a corregir errors i coordinar el moviment (pirueta)", correct:1,
+   opcions:["L'hipotàlem.","El cerebel.","La hipòfisi.","La medul·la espinal."]},
+ { titol:"Estructures que participen en la selecció de moviments i l'aprenentatge de seqüències", correct:2,
+   opcions:["Nuclis vestibulars.","Nuclis hipotalàmics.","Ganglis basals.","Nuclis del tàlem visual."]},
+ { titol:"Informació que permet saber la flexió/extensió del genoll amb els ulls tancats", correct:3,
+   opcions:["Vestibular.","Nociceptiva.","Visual.","Propioceptiva."]},
+ { titol:"Resposta que explica cor accelerat i mans suades abans d'escena", correct:0,
+   opcions:["Augment de l'activitat simpàtica.","Augment de l'activitat parasimpàtica.","Disminució de l'activitat autònoma.","Activació voluntària de la musculatura esquelètica."]},
+ { titol:"Via que porta l'ordre del SNC al quàdriceps en un développé", correct:2,
+   opcions:["Aferent somàtica.","Eferent autònoma.","Eferent somàtica.","Aferent autònoma."]},
+ { titol:"Fibres que conté un nervi mixt", correct:1,
+   opcions:["Només sensitives.","Sensitatives i motores.","Només motores.","Només autònomes."]},
+ { titol:"Quan es concentra la major part del son profund N3?", correct:2,
+   opcions:["Al final de la nit.","Repartit per igual.","A la primera part de la nit.","Només en l'últim cicle."]},
+ { titol:"Recordar un somni en despertar d'una migdiada permet identificar la fase?", correct:3,
+   opcions:["Sí, necessàriament era REM.","Sí, necessàriament era N3.","La migdiada incloïa totes les fases.","No, el record per si sol no identifica la fase."]},
+ { titol:"A quin grup pertany la fase N2?", correct:2,
+   opcions:["Son REM.","Vigília.","Son no REM.","REM i no REM segons el moment."]},
+ { titol:"Què passa amb la pressió de son amb més hores despert?", correct:1,
+   opcions:["Disminueix.","Augmenta.","Es manté igual.","Desapareix al vespre."]},
+ { titol:"Com pot ajudar el son en l'aprenentatge d'una seqüència nova?", correct:0,
+   opcions:["Consolidant la seqüència apresa.","Impedint recordar-la.","Substituint la pràctica.","Només si se somia amb la seqüència."]},
+ { titol:"Què passa amb el to muscular durant el son REM?", correct:2,
+   opcions:["Augmenta en la majoria.","Es manté com en vigília.","Disminueix molt en la majoria de músculs esquelètics.","Augmenta amb els moviments oculars."]},
+ { titol:"Què descriu millor una hormona?", correct:3,
+   opcions:["Una proteïna que emmagatzema energia.","Un impuls elèctric per un axó.","Un enzim que descompon aliments.","Un missatger químic que viatja per la sang i regula cèl·lules amb receptors."]},
+ { titol:"Què passa durant l'ovulació?", correct:1,
+   opcions:["Es desprèn part de l'endometri.","S'allibera un ovòcit de l'ovari.","S'implanta un embrió.","Comença la maduració del fol·licle d'aquest ovòcit."]},
+ { titol:"Canvi hormonal que desencadena la menstruació al final d'un cicle sense embaràs", correct:0,
+   opcions:["Caiguda de progesterona i estrògens.","Pic de LH preovulatori.","Augment de progesterona postovulació.","Augment d'estrògens preovulació."]},
+ { titol:"Efecte de la progesterona sobre l'endometri després de l'ovulació", correct:2,
+   opcions:["Despreniment immediat.","Alliberament d'un ovòcit.","Preparar-lo per a una possible implantació.","Impedir la resposta a hormones ovàriques."]},
+ { titol:"Teixit que recobreix l'interior de l'úter i es desprèn en la menstruació", correct:0,
+   opcions:["Endometri.","Miometri.","Fol·licle ovàric.","Cos luti."]}
+];
+
+const DESENVOLUPAMENT_CA = "En una sala d'assaig freda, una ballarina està una estona quieta i comença a tiritar. Explica com aquest tremor ajuda a regular la seva temperatura corporal.";
+const LLETRES = ["A","B","C","D"];
+const CLAU_STORAGE = "fisiologia_respostes_v1";
+
+let alumnes = [];
+let idEditat = null;
+
+function carrega(){
+  try{ alumnes = JSON.parse(localStorage.getItem(CLAU_STORAGE) || "[]"); }catch(e){ alumnes = []; }
+}
+function desa(){ localStorage.setItem(CLAU_STORAGE, JSON.stringify(alumnes)); }
+
+/* ================== PUNTUACIÓ ================== */
+function puntsTest(respostes){
+  let encerts = 0;
+  (respostes||[]).forEach((r,i)=>{ if(r === PREGUNTES[i].correct) encerts++; });
+  return { encerts, punts: encerts * 0.20 };
+}
+function puntsDesenvolupament(a){
+  if(!a.desenvolupament) return 0;
+  return Math.min(3, (a.desenvolupament.criteris||[0,0,0]).reduce((s,v)=>s+(Number(v)||0),0));
+}
+function totalAlumne(a){ return puntsTest(a.respostes).punts + puntsDesenvolupament(a); }
+function estatAlumne(a){
+  const teTotes = (a.respostes||[]).every(r => r !== null && r !== undefined);
+  const teDev = (a.desenvolupament?.criteris || []).some(v => Number(v) > 0);
+  return teTotes && teDev ? "complet" : "pendent";
+}
+function escapeHtml(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ================== LLISTAT ================== */
+function renderLlista(){
+  const cerca = ($("#cerca").value||"").toLowerCase().trim();
+  const filtre = $("#filtreEstat").value;
+  const cont = $("#llistaAlumnes");
+  cont.innerHTML = "";
+
+  const filtrats = alumnes.filter(a=>{
+    if(cerca && !a.nom.toLowerCase().includes(cerca)) return false;
+    if(filtre !== "tots" && estatAlumne(a) !== filtre) return false;
+    return true;
+  });
+  $("#comptador").textContent = `${filtrats.length} de ${alumnes.length} alumnes`;
+  $("#capAlumne").classList.toggle("amagat", alumnes.length > 0);
+
+  filtrats.forEach(a=>{
+    const pT = puntsTest(a.respostes).punts;
+    const pD = puntsDesenvolupament(a);
+    const total = pT + pD;
+    const et = estatAlumne(a)==="complet"
+      ? `<span class="etiqueta et-ok">Complet</span>`
+      : `<span class="etiqueta et-pend">Pendent de correcció</span>`;
+    const fila = document.createElement("div");
+    fila.className = "fila-alumne";
+    fila.innerHTML = `
+      <div>
+        <div class="nom">${escapeHtml(a.nom)} ${et}</div>
+        <div class="meta">${escapeHtml(a.grup||"—")} · ${escapeHtml(a.data||"—")} · Inici ${escapeHtml(a.inici||"—")} · Final ${escapeHtml(a.final||"—")}</div>
+        <div class="meta">Test ${pT.toFixed(2)}/7 · Desenvolupament ${pD.toFixed(2)}/3 · <strong>Total ${total.toFixed(2)}/10</strong></div>
+      </div>
+      <div class="accions no-print">
+        <button type="button" class="primari" data-accio="editar" data-id="${a.id}">✏️ Editar</button>
+        <button type="button" class="perill" data-accio="esborrar" data-id="${a.id}">🗑️ Esborrar</button>
+      </div>`;
+    cont.appendChild(fila);
+  });
+  cont.querySelectorAll("button[data-accio]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const id = b.dataset.id;
+      if(b.dataset.accio === "editar") obreFitxa(id);
+      if(b.dataset.accio === "esborrar") esborraAlumne(id);
+    });
+  });
+  renderEstadistiques();
+  renderTaulaGlobal();
+}
+
+function renderEstadistiques(){
+  const complets = alumnes.filter(a => estatAlumne(a) === "complet");
+  const totals = complets.map(totalAlumne);
+  const mitjana = totals.length ? totals.reduce((s,v)=>s+v,0)/totals.length : 0;
+  const maxim = totals.length ? Math.max(...totals) : 0;
+  const minim = totals.length ? Math.min(...totals) : 0;
+  const aprovats = totals.filter(v => v >= 5).length;
+  const pct = totals.length ? Math.round((aprovats/totals.length)*100) : 0;
+  $("#estadistiques").innerHTML = `
+    <div><span>Alumnes</span><b>${alumnes.length}</b></div>
+    <div><span>Completats</span><b>${complets.length}</b></div>
+    <div><span>Mitjana</span><b>${mitjana.toFixed(2)} / 10</b></div>
+    <div><span>Màxim</span><b>${maxim.toFixed(2)}</b></div>
+    <div><span>Mínim</span><b>${minim.toFixed(2)}</b></div>
+    <div><span>Aprovats</span><b>${aprovats} (${pct} %)</b></div>`;
+}
+
+function renderTaulaGlobal(){
+  const tbody = $("#taulaGlobal tbody");
+  tbody.innerHTML = "";
+  if(alumnes.length === 0){
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#5a6b7d">Sense dades.</td></tr>`;
+    return;
+  }
+  alumnes.forEach(a=>{
+    PREGUNTES.forEach((p,i)=>{
+      const triada = a.respostes?.[i];
+      const encert = triada === p.correct;
+      const alumneTxt = (triada===null||triada===undefined)
+        ? "<em>(en blanc)</em>"
+        : `${LLETRES[triada]}. ${escapeHtml(p.opcions[triada])}`;
+      const correctaTxt = `${LLETRES[p.correct]}. ${escapeHtml(p.opcions[p.correct])}`;
+      const tr = document.createElement("tr");
+      tr.className = encert ? "encert" : (triada===null||triada===undefined ? "pendent" : "error");
+      tr.innerHTML = `<td>${escapeHtml(a.nom)}</td><td>${i+1}</td><td>${escapeHtml(p.titol)}</td>
+                      <td>${correctaTxt}</td><td>${alumneTxt}</td>
+                      <td>${encert ? "Correcte" : (triada===null||triada===undefined ? "En blanc" : "Incorrecte")}</td>
+                      <td>${encert?"0,20":"0"}</td>`;
+      tbody.appendChild(tr);
+    });
+    const pT = puntsTest(a.respostes).punts;
+    const pD = puntsDesenvolupament(a);
+    const trResum = document.createElement("tr");
+    trResum.style.background = "#fafcff";
+    trResum.innerHTML = `<td colspan="6" style="text-align:right;font-weight:700">Resum ${escapeHtml(a.nom)}</td>
+                         <td style="font-weight:700">${pT.toFixed(2)} + ${pD.toFixed(2)} = ${(pT+pD).toFixed(2)} / 10</td>`;
+    tbody.appendChild(trResum);
+  });
+}
+
+/* ================== FITXA ================== */
+function obreFitxa(id){
+  idEditat = id || null;
+  const a = id ? alumnes.find(x=>x.id===id) : null;
+  $("#modalTitol").textContent = a ? "Editar fitxa de l'alumne" : "Nou alumne";
+  $("#fNom").value = a?.nom || "";
+  $("#fGrup").value = a?.grup || "";
+  $("#fData").value = a?.data || "18/12/2026";
+  $("#fInici").value = a?.inici || "";
+  $("#fFinal").value = a?.final || "";
+  $("#fDesenvolupament").value = a?.desenvolupament?.text || "";
+
+  const criteris = a?.desenvolupament?.criteris || [0,0,0];
+  $$("#modal input[data-criteri]").forEach(inp=>{
+    inp.value = Number(criteris[Number(inp.dataset.criteri)]) || 0;
+  });
+
+  const tbody = document.querySelector("#taulaFormulari tbody");
+  tbody.innerHTML = "";
+  PREGUNTES.forEach((p,i)=>{
+    const triada = a?.respostes?.[i] ?? null;
+    const encert = triada === p.correct;
+    const tr = document.createElement("tr");
+    tr.className = encert ? "encert" : (triada===null||triada===undefined ? "pendent" : "error");
+    tr.innerHTML = `
+      <td>${i+1}</td>
+      <td>${escapeHtml(p.titol)}</td>
+      <td>${LLETRES[p.correct]}. ${escapeHtml(p.opcions[p.correct])}</td>
+      <td>
+        <select data-pregunta="${i}">
+          <option value="">— en blanc —</option>
+          ${p.opcions.map((op,j)=>`<option value="${j}" ${triada===j?"selected":""}>${LLETRES[j]}. ${escapeHtml(op)}</option>`).join("")}
+        </select>
+      </td>
+      <td class="resultat-cel·la">${encert?"✔":(triada===null||triada===undefined?"—":"✘")}</td>`;
+    tbody.appendChild(tr);
+  });
+  actualitzaResumModal();
+
+  tbody.querySelectorAll("select[data-pregunta]").forEach(sel=>{
+    sel.addEventListener("change", ()=>{
+      const i = Number(sel.dataset.pregunta);
+      const triada = sel.value === "" ? null : Number(sel.value);
+      const tr = sel.closest("tr");
+      const encert = triada === PREGUNTES[i].correct;
+      tr.className = encert ? "encert" : (triada===null ? "pendent" : "error");
+      tr.querySelector(".resultat-cel·la").textContent = encert ? "✔" : (triada===null ? "—" : "✘");
+      actualitzaResumModal();
+    });
+  });
+  $$("#modal input[data-criteri]").forEach(inp=>{
+    inp.addEventListener("input", ()=>{
+      let v = Number(inp.value);
+      if(isNaN(v)) v = 0;
+      v = Math.min(1, Math.max(0, v));
+      inp.value = v;
+      actualitzaResumModal();
+    });
+  });
+
+  $("#modalFons").classList.remove("amagat");
+}
+
+function actualitzaResumModal(){
+  const respostes = llegeixRespostesModal();
+  const pT = puntsTest(respostes).punts;
+  const pD = Math.min(3, llegeixCriterisModal().reduce((s,v)=>s+v,0));
+  $("#resumModal").innerHTML = `
+    <div><span>Test</span><b>${pT.toFixed(2)} / 7</b></div>
+    <div><span>Desenvolupament</span><b>${pD.toFixed(2)} / 3</b></div>
+    <div><span>Total</span><b>${(pT+pD).toFixed(2)} / 10</b></div>`;
+}
+
+function llegeixRespostesModal(){
+  const r = new Array(PREGUNTES.length).fill(null);
+  $$("#taulaFormulari select[data-pregunta]").forEach(sel=>{
+    r[Number(sel.dataset.pregunta)] = sel.value === "" ? null : Number(sel.value);
+  });
+  return r;
+}
+function llegeixCriterisModal(){
+  const c = [0,0,0];
+  $$("#modal input[data-criteri]").forEach(inp=>{
+    c[Number(inp.dataset.criteri)] = Number(inp.value) || 0;
+  });
+  return c;
+}
+
+function desaFitxa(){
+  const nom = $("#fNom").value.trim();
+  if(!nom){ alert("Cal indicar el nom de l'alumne."); return; }
+  const alumne = {
+    id: idEditat || (Date.now().toString(36) + Math.random().toString(36).slice(2,6)),
+    nom,
+    grup: $("#fGrup").value.trim(),
+    data: $("#fData").value.trim(),
+    inici: $("#fInici").value.trim(),
+    final: $("#fFinal").value.trim(),
+    respostes: llegeixRespostesModal(),
+    desenvolupament: { text: $("#fDesenvolupament").value.trim(), criteris: llegeixCriterisModal() }
+  };
+  if(idEditat){
+    const i = alumnes.findIndex(a=>a.id===idEditat);
+    if(i >= 0) alumnes[i] = alumne;
+  }else{
+    alumnes.push(alumne);
+  }
+  desa(); tancaModal(); renderLlista();
+}
+
+function esborraAlumne(id){
+  const a = alumnes.find(x=>x.id===id);
+  if(!a) return;
+  if(!confirm(`Esborrar la fitxa de «${a.nom}»?`)) return;
+  alumnes = alumnes.filter(x=>x.id!==id);
+  desa(); renderLlista();
+}
+
+function tancaModal(){ $("#modalFons").classList.add("amagat"); idEditat = null; }
+
+/* ================== FORMAT UNIFICAT D'EXPORTACIÓ ================== */
+/* IDÈNTICA A LA DEL FITXER DE L'ALUMNE */
+function generaFilesExportacio(alumnes){
+  const files = [];
+  alumnes.forEach(a=>{
+    PREGUNTES.forEach((p,i)=>{
+      const triada = a.respostes?.[i];
+      files.push({
+        Alumne: a.nom,
+        Grup: a.grup || "",
+        Data: a.data || "",
+        Hora_inici: a.inici || "",
+        Hora_final: a.final || "",
+        Numero: i+1,
+        Pregunta: p.titol,
+        Resposta_correcta: `${LLETRES[p.correct]}. ${p.opcions[p.correct]}`,
+        Resposta_alumne: (triada===null||triada===undefined) ? "(en blanc)" : `${LLETRES[triada]}. ${p.opcions[triada]}`,
+        Resultat: triada===p.correct ? "Correcte" : (triada===null||triada===undefined ? "En blanc" : "Incorrecte"),
+        Punts: triada===p.correct ? 0.20 : 0,
+        Punts_test: "",
+        Punts_desenvolupament: "",
+        Punts_total: ""
+      });
+    });
+    const pT = puntsTest(a.respostes).punts;
+    const pD = puntsDesenvolupament(a);
+    files.push({
+      Alumne: a.nom, Grup: a.grup || "", Data: a.data || "",
+      Hora_inici: a.inici || "", Hora_final: a.final || "",
+      Numero: "DEV",
+      Pregunta: DESENVOLUPAMENT_CA,
+      Resposta_correcta: "Vegeu pauta de correcció",
+      Resposta_alumne: a.desenvolupament?.text || "(en blanc)",
+      Resultat: `Criteris: ${(a.desenvolupament?.criteris||[0,0,0]).join(" / ")}`,
+      Punts: pD.toFixed(2),
+      Punts_test: "", Punts_desenvolupament: "", Punts_total: ""
+    });
+    files.push({
+      Alumne: a.nom, Grup: a.grup || "", Data: a.data || "",
+      Hora_inici: a.inici || "", Hora_final: a.final || "",
+      Numero: "RESUM",
+      Pregunta: "RESUM (test + desenvolupament)",
+      Resposta_correcta: "",
+      Resposta_alumne: "",
+      Resultat: `Test ${pT.toFixed(2)}/7 + Desenvolupament ${pD.toFixed(2)}/3`,
+      Punts: "",
+      Punts_test: pT.toFixed(2),
+      Punts_desenvolupament: pD.toFixed(2),
+      Punts_total: (pT+pD).toFixed(2)
+    });
+  });
+  return files;
+}
+
+function exportaXLS(){
+  const files = generaFilesExportacio(alumnes);
+  if(files.length === 0){ alert("No hi ha dades per exportar."); return; }
+  if(typeof XLSX !== "undefined"){
+    const ws = XLSX.utils.json_to_sheet(files);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Resultats");
+    XLSX.writeFile(wb, "resultats_fisiologia.xlsx");
+  }else{
+    const caps = Object.keys(files[0]);
+    const linies = [caps.join(";")];
+    files.forEach(f=>{
+      linies.push(caps.map(c=>{
+        const v = String(f[c] ?? "").replace(/"/g,'""');
+        return `"${v}"`;
+      }).join(";"));
+    });
+    const blob = new Blob(["\ufeff" + linies.join("\n")],{type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "resultats_fisiologia.csv";
+    a.click(); URL.revokeObjectURL(url);
+  }
+}
+function exportaPDF(){ window.print(); }
+
+/* ================== ESDEVENIMENTS ================== */
+$("#btnNouAlumne").addEventListener("click", ()=>obreFitxa(null));
+$("#btnPdf").addEventListener("click", exportaPDF);
+$("#btnXls").addEventListener("click", exportaXLS);
+$("#btnEsborrarTot").addEventListener("click", ()=>{
+  if(alumnes.length === 0) return;
+  if(!confirm("Esborrar TOTES les fitxes d'alumnes? Aquesta acció no es pot desfer.")) return;
+  alumnes = []; desa(); renderLlista();
+});
+$("#btnCancelarFitxa").addEventListener("click", tancaModal);
+$("#btnDesarFitxa").addEventListener("click", desaFitxa);
+$("#modalFons").addEventListener("click", (e)=>{ if(e.target === $("#modalFons")) tancaModal(); });
+$("#cerca").addEventListener("input", renderLlista);
+$("#filtreEstat").addEventListener("change", renderLlista);
+document.addEventListener("keydown", (e)=>{ if(e.key === "Escape") tancaModal(); });
+
+carrega();
+renderLlista();
+</script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examen de Fisiologia — Alumne</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  :root{
+    --blau:#1f4e79; --blau-clar:#eaf1f8; --verd:#1e7a46; --vermell:#b02a2a;
+    --gris:#f4f6f8; --vora:#cfd8e3; --text:#1c2733;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+       background:var(--gris);color:var(--text);line-height:1.5}
+  header{background:var(--blau);color:#fff;padding:16px 22px;position:sticky;top:0;z-index:20;
+         box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  header h1{margin:0 0 4px;font-size:1.2rem}
+  header .sub{font-size:.85rem;opacity:.9}
+  .barra{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}
+  .idiomes{display:flex;gap:6px}
+  .idiomes button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);
+                  padding:6px 12px;border-radius:20px;cursor:pointer;font-size:.85rem}
+  .idiomes button.actiu{background:#fff;color:var(--blau);font-weight:600}
+  .rellotge{display:flex;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums;
+            background:rgba(0,0,0,.18);padding:8px 14px;border-radius:10px;font-size:.85rem}
+  .rellotge strong{font-size:1.05rem}
+  .rellotge .avis{color:#ffd166;font-weight:700}
+  main{max-width:900px;margin:22px auto 80px;padding:0 16px}
+  .targeta{background:#fff;border:1px solid var(--vora);border-radius:12px;padding:18px 20px;
+           margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .targeta h2{font-size:1rem;margin:0 0 10px;color:var(--blau)}
+  label.camp{display:block;font-weight:600;margin-bottom:6px}
+  input[type=text],textarea{width:100%;padding:10px 12px;border:1px solid var(--vora);border-radius:8px;
+                              font:inherit;background:#fff}
+  textarea{resize:vertical;min-height:110px}
+  .pregunta{padding:14px 0;border-bottom:1px dashed var(--vora)}
+  .pregunta:last-child{border-bottom:none}
+  .enunciat{font-weight:600;margin:0 0 10px}
+  .opcions{display:grid;gap:6px}
+  .opcions label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;
+                 cursor:pointer;border:1px solid transparent}
+  .opcions label:hover{background:var(--blau-clar)}
+  .opcions input{margin-top:4px;accent-color:var(--blau)}
+  .opcions label.sel{border-color:var(--blau);background:var(--blau-clar)}
+  button{font:inherit;padding:11px 20px;border-radius:10px;cursor:pointer;border:1px solid var(--blau)}
+  button.primari{background:var(--blau);color:#fff;font-weight:600}
+  button.primari:disabled{opacity:.5;cursor:not-allowed}
+  button.secundari{background:#fff;color:var(--blau)}
+  .accions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .nota{font-size:.82rem;color:#5a6b7d;margin-top:6px}
+  .amagat{display:none !important}
+  .resum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+  .resum div{background:var(--blau-clar);border-radius:10px;padding:12px;text-align:center}
+  .resum span{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#4a5b6d}
+  .resum b{font-size:1.3rem}
+  table{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:10px}
+  th,td{border:1px solid var(--vora);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--blau-clar);color:var(--blau)}
+  tr.encert td:nth-child(2){color:var(--verd);font-weight:600}
+  tr.error td:nth-child(2){color:var(--vermell);font-weight:600}
+  .desenvolupament-alumne{background:var(--gris);border-left:4px solid var(--blau);padding:10px 14px;
+                          border-radius:6px;white-space:pre-wrap;margin:8px 0 14px}
+  .total-final{font-size:1.3rem;font-weight:700;color:var(--blau);text-align:right;margin-top:12px}
+  @media print{
+    header,.accions,.no-print{display:none !important}
+    body{background:#fff}
+    main{max-width:none;margin:0;padding:0}
+    .targeta{border:none;box-shadow:none;page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="titol">Examen parcial de Fisiologia — Conservatori Superior de Dansa</h1>
+  <div class="sub" id="subtitol">1r de Coreografia i Interpretació · 18 de desembre de 2026 · 60 minuts · 10 punts</div>
+  <div class="barra">
+    <div class="idiomes" role="group" aria-label="Idioma">
+      <button type="button" data-idioma="ca" class="actiu">Català</button>
+      <button type="button" data-idioma="es">Castellano</button>
+      <button type="button" data-idioma="en">English</button>
+    </div>
+    <div class="rellotge">
+      <div><span data-i="inici">Inici</span>: <strong id="horaInici">—</strong></div>
+      <div><span data-i="restant">Temps restant</span>: <strong id="compteEnrere">60:00</strong></div>
+      <div><span data-i="final">Final previst</span>: <strong id="horaFinal">—</strong></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="formulari">
+    <div class="targeta">
+      <h2 id="capsaleraDades">Dades de l'alumne</h2>
+      <label class="camp" for="nom" id="etNom">Nom i cognoms</label>
+      <input type="text" id="nom" autocomplete="name">
+      <label class="camp" for="grup" id="etGrup" style="margin-top:10px">Grup / classe</label>
+      <input type="text" id="grup">
+      <p class="nota" id="notaTemps">El cronòmetre s'inicia en començar la prova i s'atura automàticament als 60 minuts.</p>
+    </div>
+
+    <div class="targeta">
+      <h2 id="capsaleraTest">Part 1. Preguntes tipus test (7 punts · 0,20 pts per encert)</h2>
+      <div id="contenidorTest"></div>
+    </div>
+
+    <div class="targeta">
+      <h2 id="capsaleraDesenvolupament">Part 2. Pregunta de desenvolupament (3 punts)</h2>
+      <p id="enunciatDesenvolupament" style="font-weight:600"></p>
+      <p class="nota" id="instruccionsDesenvolupament"></p>
+      <label class="camp" for="respostaDesenvolupament" id="etResposta">Resposta</label>
+      <textarea id="respostaDesenvolupament"></textarea>
+    </div>
+
+    <div class="accions">
+      <button type="button" class="primari" id="botoLliurar">Lliurar i corregir</button>
+      <button type="button" class="secundari" id="botoReiniciar">Reiniciar formulari</button>
+    </div>
+    <p class="nota" id="notaPrivacitat">En lliurar, la fitxa es desa en aquest navegador i es pot exportar.</p>
+  </section>
+
+  <section id="informe" class="amagat">
+    <div class="targeta">
+      <h2 id="titolInforme">Informe de la prova</h2>
+      <p id="dadesAlumne"></p>
+      <div class="resum" id="resumPunts"></div>
+      <h3 id="titolTest">Detall del test</h3>
+      <table id="taulaTest">
+        <thead><tr>
+          <th id="thPregunta">Pregunta</th>
+          <th id="thAlumne">Resposta de l'alumne</th>
+          <th id="thCorrecta">Resposta correcta</th>
+          <th id="thPunts">Punts</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <h3 id="titolDesenvolupament" style="margin-top:22px">Part 2 — Desenvolupament</h3>
+      <p id="enunciatDesenvolupamentInforme" style="font-weight:600"></p>
+      <div class="desenvolupament-alumne" id="respostaAlumneInforme"></div>
+      <div class="total-final" id="totalFinal"></div>
+      <div class="accions no-print">
+        <button type="button" class="primari" id="botoPdf">📄 Exportar PDF</button>
+        <button type="button" class="primari" id="botoXls">📊 Exportar full de càlcul</button>
+        <button type="button" class="secundari" onclick="window.scrollTo({top:0,behavior:'smooth'})">Tornar a dalt</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ================== UTILITATS DOM ================== */
+const $  = (s)=>document.querySelector(s);
+const $$ = (s)=>document.querySelectorAll(s);
+
+/* ================== TRADUCCIONS ================== */
+const I18N = {
+  ca:{titol:"Examen parcial de Fisiologia — Conservatori Superior de Dansa",
+      subtitol:"1r de Coreografia i Interpretació · 18 de desembre de 2026 · 60 minuts · 10 punts",
+      inici:"Inici",restant:"Temps restant",final:"Final previst",
+      capsaleraDades:"Dades de l'alumne",etNom:"Nom i cognoms",etGrup:"Grup / classe",
+      notaTemps:"El cronòmetre s'inicia en començar la prova i s'atura automàticament als 60 minuts.",
+      capsaleraTest:"Part 1. Preguntes tipus test (7 punts · 0,20 pts per encert)",
+      capsaleraDesenvolupament:"Part 2. Pregunta de desenvolupament (3 punts)",
+      instruccionsDesenvolupament:"En 3–5 línies, indica quina variable es regula, què fan els músculs en tiritar i com ajuda aquesta resposta davant del fred.",
+      etResposta:"Resposta",botoLliurar:"Lliurar i corregir",botoReiniciar:"Reiniciar formulari",
+      notaPrivacitat:"En lliurar, la fitxa es desa en aquest navegador i es pot exportar.",
+      titolInforme:"Informe de la prova",
+      dadesAlumne:(n,g)=>`Alumne: <strong>${n||"(sense nom)"}</strong>${g?` · Grup: <strong>${g}</strong>`:""}`,
+      iniciReal:"Hora d'inici",finalReal:"Hora d'acabament",durada:"Durada real",
+      puntsTest:"Punts del test",puntsDesenvolupament:"Punts desenvolupament",total:"Total",
+      titolTest:"Detall del test",thPregunta:"Pregunta",thAlumne:"Resposta de l'alumne",
+      thCorrecta:"Resposta correcta",thPunts:"Punts",
+      titolDesenvolupament:"Part 2 — Desenvolupament",
+      senseResposta:"(en blanc)",botoPdf:"📄 Exportar PDF",botoXls:"📊 Exportar full de càlcul",
+      alertLliurar:"Segur que vols lliurar la prova? Ja no podràs modificar les respostes.",
+      alertNova:"Vols començar una prova nova? Es perdran les dades actuals.",
+      tempsEsgotat:"⏰ Temps esgotat: la prova s'ha lliurat automàticament."},
+  es:{titol:"Examen parcial de Fisiología — Conservatori Superior de Dansa",
+      subtitol:"1.º de Coreografía e Interpretación · 18 de diciembre de 2026 · 60 minutos · 10 puntos",
+      inici:"Inicio",restant:"Tiempo restante",final:"Fin previsto",
+      capsaleraDades:"Datos del alumno",etNom:"Nombre y apellidos",etGrup:"Grupo / clase",
+      notaTemps:"El cronómetro se inicia al empezar la prueba y se detiene automáticamente a los 60 minutos.",
+      capsaleraTest:"Parte 1. Preguntas tipo test (7 puntos · 0,20 pts por acierto)",
+      capsaleraDesenvolupament:"Parte 2. Pregunta de desarrollo (3 puntos)",
+      instruccionsDesenvolupament:"En 3–5 líneas, indica qué variable se regula, qué hacen los músculos al tiritar y cómo ayuda esa respuesta frente al frío.",
+      etResposta:"Respuesta",botoLliurar:"Entregar y corregir",botoReiniciar:"Reiniciar formulario",
+      notaPrivacitat:"Al entregar, la ficha se guarda en este navegador y se puede exportar.",
+      titolInforme:"Informe de la prueba",
+      dadesAlumne:(n,g)=>`Alumno: <strong>${n||"(sin nombre)"}</strong>${g?` · Grupo: <strong>${g}</strong>`:""}`,
+      iniciReal:"Hora de inicio",finalReal:"Hora de finalización",durada:"Duración real",
+      puntsTest:"Puntos del test",puntsDesenvolupament:"Puntos desarrollo",total:"Total",
+      titolTest:"Detalle del test",thPregunta:"Pregunta",thAlumne:"Respuesta del alumno",
+      thCorrecta:"Respuesta correcta",thPunts:"Puntos",
+      titolDesenvolupament:"Parte 2 — Desarrollo",
+      senseResposta:"(en blanco)",botoPdf:"📄 Exportar PDF",botoXls:"📊 Exportar hoja de cálculo",
+      alertLliurar:"¿Seguro que quieres entregar la prueba? Ya no podrás modificar las respuestas.",
+      alertNova:"¿Quieres empezar una prueba nueva? Se perderán los datos actuales.",
+      tempsEsgotat:"⏰ Tiempo agotado: la prueba se ha entregado automáticamente."},
+  en:{titol:"Physiology Midterm Exam — Conservatori Superior de Dansa",
+      subtitol:"1st year of Choreography and Performance · 18 December 2026 · 60 minutes · 10 points",
+      inici:"Start",restant:"Time left",final:"Expected end",
+      capsaleraDades:"Student details",etNom:"Full name",etGrup:"Group / class",
+      notaTemps:"The timer starts when the exam begins and stops automatically at 60 minutes.",
+      capsaleraTest:"Part 1. Multiple-choice questions (7 points · 0.20 pts per correct answer)",
+      capsaleraDesenvolupament:"Part 2. Essay question (3 points)",
+      instruccionsDesenvolupament:"In 3–5 lines, state which variable is regulated, what the muscles do when shivering, and how that response helps against the cold.",
+      etResposta:"Answer",botoLliurar:"Submit and grade",botoReiniciar:"Reset form",
+      notaPrivacitat:"On submission, the record is saved in this browser and can be exported.",
+      titolInforme:"Exam report",
+      dadesAlumne:(n,g)=>`Student: <strong>${n||"(no name)"}</strong>${g?` · Group: <strong>${g}</strong>`:""}`,
+      iniciReal:"Start time",finalReal:"End time",durada:"Actual duration",
+      puntsTest:"Test score",puntsDesenvolupament:"Essay score",total:"Total",
+      titolTest:"Test details",thPregunta:"Question",thAlumne:"Student's answer",
+      thCorrecta:"Correct answer",thPunts:"Points",
+      titolDesenvolupament:"Part 2 — Essay",
+      senseResposta:"(blank)",botoPdf:"📄 Export PDF",botoXls:"📊 Export spreadsheet",
+      alertLliurar:"Are you sure you want to submit? You won't be able to change your answers.",
+      alertNova:"Start a new exam? Current data will be lost.",
+      tempsEsgotat:"⏰ Time's up: the exam has been submitted automatically."}
+};
+
+/* ================== PREGUNTES (35) EN 3 IDIOMES ================== */
+const PREGUNTES = [
+ { correct:1,
+   ca:{q:"Quina d'aquestes preguntes estudia la fisiologia?",o:["On es troba el bíceps?","Com genera força el bíceps en contreure's?","En quin os s'insereix el tendó del bíceps?","Quina forma té el bíceps?"]},
+   es:{q:"¿Cuál de estas preguntas estudia la fisiología?",o:["¿Dónde se encuentra el bíceps?","¿Cómo genera fuerza el bíceps al contraerse?","¿En qué hueso se inserta el tendón del bíceps?","¿Qué forma tiene el bíceps?"]},
+   en:{q:"Which of these questions belongs to physiology?",o:["Where is the biceps located?","How does the biceps generate force when it contracts?","Which bone does the biceps tendon insert into?","What shape does the biceps have?"]}},
+ { correct:3,
+   ca:{q:"Aproximadament, quin percentatge de la massa corporal d'una persona adulta correspon a l'aigua?",o:["Un 10 %.","Un 25 %.","Un 90 %.","Un 60 %."]},
+   es:{q:"Aproximadamente, ¿qué porcentaje de la masa corporal de una persona adulta corresponde al agua?",o:["Un 10 %.","Un 25 %.","Un 90 %.","Un 60 %."]},
+   en:{q:"Approximately what percentage of an adult's body mass is water?",o:["10 %.","25 %.","90 %.","60 %."]}},
+ { correct:0,
+   ca:{q:"Quin és l'ordre correcte dels nivells d'organització, del més simple al més complex?",o:["Cèl·lula → teixit → òrgan → sistema.","Teixit → cèl·lula → òrgan → sistema.","Cèl·lula → òrgan → teixit → sistema.","Òrgan → teixit → cèl·lula → sistema."]},
+   es:{q:"¿Cuál es el orden correcto de los niveles de organización, del más simple al más complejo?",o:["Célula → tejido → órgano → sistema.","Tejido → célula → órgano → sistema.","Célula → órgano → tejido → sistema.","Órgano → tejido → célula → sistema."]},
+   en:{q:"What is the correct order of levels of organisation, from simplest to most complex?",o:["Cell → tissue → organ → system.","Tissue → cell → organ → system.","Cell → organ → tissue → system.","Organ → tissue → cell → system."]}},
+ { correct:2,
+   ca:{q:"Quina estructura separa l'interior de la cèl·lula del seu entorn i regula el pas de substàncies?",o:["El nucli.","La mitocondria.","La membrana cel·lular.","El citoplasma."]},
+   es:{q:"¿Qué estructura separa el interior de la célula de su entorno y regula el paso de sustancias?",o:["El núcleo.","La mitocondria.","La membrana celular.","El citoplasma."]},
+   en:{q:"Which structure separates the cell interior from its environment and regulates the passage of substances?",o:["The nucleus.","The mitochondrion.","The cell membrane.","The cytoplasm."]}},
+ { correct:3,
+   ca:{q:"Després de diversos minuts d'assaig puja la temperatura corporal i la ballarina comença a suar. Per què és un exemple de retroalimentació negativa?",o:["La suor augmenta la producció de calor muscular.","La suor evita que es detecti l'augment de temperatura.","La suor apareix únicament quan acaba l'exercici.","L'evaporació de la suor afavoreix la pèrdua de calor."]},
+   es:{q:"Tras varios minutos de ensayo sube la temperatura corporal y la bailarina empieza a sudar. ¿Por qué es un ejemplo de retroalimentación negativa?",o:["El sudor aumenta la producción de calor muscular.","El sudor evita que se detecte el aumento de temperatura.","El sudor aparece únicamente cuando acaba el ejercicio.","La evaporación del sudor favorece la pérdida de calor."]},
+   en:{q:"After several minutes of rehearsal body temperature rises and the dancer begins to sweat. Why is this an example of negative feedback?",o:["Sweat increases muscle heat production.","Sweat prevents the temperature rise from being detected.","Sweat appears only when exercise ends.","Evaporation of sweat promotes heat loss."]}},
+ { correct:0,
+   ca:{q:"Quina funció compleix l'efector en un circuit homeostàtic?",o:["Executa la resposta que contribueix a corregir la desviació.","Detecta el canvi inicial de la variable.","Porta la informació sensorial al centre integrador.","Integra la informació i determina la resposta."]},
+   es:{q:"¿Qué función cumple el efector en un circuito homeostático?",o:["Ejecuta la respuesta que contribuye a corregir la desviación.","Detecta el cambio inicial de la variable.","Lleva la información sensorial al centro integrador.","Integra la información y determina la respuesta."]},
+   en:{q:"What is the role of the effector in a homeostatic circuit?",o:["It carries out the response that helps correct the deviation.","It detects the initial change in the variable.","It carries sensory information to the integrating centre.","It integrates information and determines the response."]}},
+ { correct:2,
+   ca:{q:"Una ballarina baixa lentament des d'un relevé i controla el descens dels talons. Com treballen principalment els flexors plantars durant el descens?",o:["De forma concèntrica, perquè generen força mentre s'escurcen.","De forma isomètrica, perquè el descens és lent.","De forma excèntrica, perquè generen força mentre s'allarguen.","De forma passiva, perquè el pes corporal provoca el descens."]},
+   es:{q:"Una bailarina baja lentamente desde un relevé y controla el descenso de los talones. ¿Cómo trabajan principalmente los flexores plantares durante el descenso?",o:["De forma concéntrica, porque generan fuerza mientras se acortan.","De forma isométrica, porque el descenso es lento.","De forma excéntrica, porque generan fuerza mientras se alargan.","De forma pasiva, porque el peso corporal provoca el descenso."]},
+   en:{q:"A dancer slowly lowers from a relevé and controls the descent of her heels. How do the plantar flexors mainly work during the descent?",o:["Concentrically, generating force while shortening.","Isometrically, because the descent is slow.","Eccentrically, generating force while lengthening.","Passively, because body weight causes the descent."]}},
+ { correct:1,
+   ca:{q:"Quin tipus d'acció realitzen principalment els músculs que sostenen la cama elevada en un arabesque estable?",o:["Concèntrica.","Isomètrica.","Excèntrica.","Passiva."]},
+   es:{q:"¿Qué tipo de acción realizan principalmente los músculos que sostienen la pierna elevada en un arabesque estable?",o:["Concéntrica.","Isométrica.","Excéntrica.","Pasiva."]},
+   en:{q:"What type of action do the muscles mainly perform that hold the raised leg in a stable arabesque?",o:["Concentric.","Isometric.","Eccentric.","Passive."]}},
+ { correct:3,
+   ca:{q:"Què passa amb l'actina i la miosina quan s'escurça un sarcòmer?",o:["Tots dos filaments s'escurcen.","L'actina s'escurça i la miosina conserva la seva longitud.","Es llisquen entre si i disminueix el seu solapament.","Es llisquen entre si i augmenta el seu solapament."]},
+   es:{q:"¿Qué ocurre con la actina y la miosina cuando se acorta un sarcómero?",o:["Ambos filamentos se acortan.","La actina se acorta y la miosina conserva su longitud.","Se deslizan entre sí y disminuye su solapamiento.","Se deslizan entre sí y aumenta su solapamiento."]},
+   en:{q:"What happens to actin and myosin when a sarcomere shortens?",o:["Both filaments shorten.","Actin shortens and myosin keeps its length.","They slide past each other and their overlap decreases.","They slide past each other and their overlap increases."]}},
+ { correct:2,
+   ca:{q:"Com s'anomena el neurotransmissor que allibera la motoneurona a la unió neuromuscular?",o:["Dopamina.","Glucagó.","Acetilcolina.","Melatonina."]},
+   es:{q:"¿Cómo se llama el neurotransmisor que libera la motoneurona en la unión neuromuscular?",o:["Dopamina.","Glucagón.","Acetilcolina.","Melatonina."]},
+   en:{q:"What is the neurotransmitter released by the motor neuron at the neuromuscular junction?",o:["Dopamine.","Glucagon.","Acetylcholine.","Melatonin."]}},
+ { correct:0,
+   ca:{q:"En el rigor mortis, per què les fibres musculars queden rígides durant un temps?",o:["Perquè la miosina necessita ATP per separar-se de l'actina i, en esgotar-se l'ATP, els ponts queden units.","Perquè l'actina i la miosina deixen de poder unir-se en esgotar-se l'ATP.","Perquè les motoneurones continuen enviant ordres de contracció.","Perquè l'ATP s'acumula i bloqueja els filaments musculars."]},
+   es:{q:"En el rigor mortis, ¿por qué las fibras musculares quedan rígidas durante un tiempo?",o:["Porque la miosina necesita ATP para separarse de la actina y, al agotarse el ATP, los puentes quedan unidos.","Porque la actina y la miosina dejan de poder unirse al agotarse el ATP.","Porque las motoneuronas siguen enviando órdenes de contracción.","Porque el ATP se acumula y bloquea los filamentos musculares."]},
+   en:{q:"In rigor mortis, why do muscle fibres stay stiff for a while?",o:["Because myosin needs ATP to detach from actin, and when ATP runs out the cross-bridges stay attached.","Because actin and myosin can no longer bind once ATP is depleted.","Because motor neurons keep sending contraction commands.","Because ATP accumulates and blocks the muscle filaments."]}},
+ { correct:2,
+   ca:{q:"Una ballarina puja progressivament a relevé. A més de reclutar més unitats motores, com pot el sistema nerviós augmentar la força muscular?",o:["Enviant impulsos més separats a les unitats motores actives.","Reduint el nombre de fibres actives.","Enviant impulsos més freqüents a les unitats motores actives.","Fent que cada unitat motora activi només la meitat de les seves fibres."]},
+   es:{q:"Una bailarina sube progresivamente a relevé. Además de reclutar más unidades motoras, ¿cómo puede el sistema nervioso aumentar la fuerza muscular?",o:["Enviando impulsos más separados a las unidades motoras activas.","Reduciendo el número de fibras activas.","Enviando impulsos más frecuentes a las unidades motoras activas.","Haciendo que cada unidad motora active solo la mitad de sus fibras."]},
+   en:{q:"A dancer gradually rises to relevé. Besides recruiting more motor units, how can the nervous system increase muscle force?",o:["By sending more widely spaced impulses to active motor units.","By reducing the number of active fibres.","By sending more frequent impulses to active motor units.","By making each motor unit activate only half of its fibres."]}},
+ { correct:2,
+   ca:{q:"Durant un assaig, una ballarina nota que el múscul del panxell es contreu de cop, sense que ella ho vulgui, i li fa mal. Com s'anomena aquest episodi?",o:["Fatiga muscular.","Contracció voluntària.","Calambre muscular.","Agulletes."]},
+   es:{q:"Durante un ensayo, una bailarina nota que el músculo de la pantorrilla se contrae de repente, sin que ella quiera, y le duele. ¿Cómo se llama este episodio?",o:["Fatiga muscular.","Contracción voluntaria.","Calambre muscular.","Agujetas."]},
+   en:{q:"During rehearsal, a dancer feels the calf muscle suddenly contract against her will and it hurts. What is this episode called?",o:["Muscle fatigue.","Voluntary contraction.","Muscle cramp.","Delayed-onset muscle soreness."]}},
+ { correct:1,
+   ca:{q:"Què passa en la fatiga muscular d'origen perifèric?",o:["El múscul guanya força a mesura que es repeteix el moviment.","Es produeixen canvis en el propi múscul que dificulten mantenir la força.","La senyal que surt del sistema nerviós cap al múscul augmenta sempre.","El múscul conserva la mateixa capacitat de generar força."]},
+   es:{q:"¿Qué ocurre en la fatiga muscular de origen periférico?",o:["El músculo gana fuerza a medida que se repite el movimiento.","Se producen cambios en el propio músculo que dificultan mantener la fuerza.","La señal que sale del sistema nervioso hacia el músculo aumenta siempre.","El músculo conserva la misma capacidad de generar fuerza."]},
+   en:{q:"What happens in peripherally originated muscle fatigue?",o:["The muscle gains strength as the movement is repeated.","Changes occur within the muscle itself that make it harder to sustain force.","The signal from the nervous system to the muscle always increases.","The muscle keeps the same capacity to generate force."]}},
+ { correct:1,
+   ca:{q:"Quines estructures formen una unitat motora?",o:["Totes les motoneurones que activen un múscul.","Una motoneurona i totes les fibres musculars que innerva.","Una fibra muscular i tots els seus sarcòmers.","Un múscul i el tendó pel qual transmet força."]},
+   es:{q:"¿Qué estructuras forman una unidad motora?",o:["Todas las motoneuronas que activan un músculo.","Una motoneurona y todas las fibras musculares que inerva.","Una fibra muscular y todos sus sarcómeros.","Un músculo y el tendón por el que transmite fuerza."]},
+   en:{q:"What structures make up a motor unit?",o:["All motor neurons that activate a muscle.","One motor neuron and all the muscle fibres it innervates.","One muscle fibre and all its sarcomeres.","One muscle and the tendon through which it transmits force."]}},
+ { correct:3,
+   ca:{q:"Quina característica fa que les fibres de tipus I siguin adequades per a una activitat sostinguda?",o:["La seva elevada velocitat d'escurçament.","La seva major dependència de la glucòlisi ràpida.","La seva activació exclusiva en esforços màxims.","La seva elevada capacitat oxidativa i resistència a la fatiga."]},
+   es:{q:"¿Qué característica hace que las fibras de tipo I sean adecuadas para una actividad sostenida?",o:["Su elevada velocidad de acortamiento.","Su mayor dependencia de la glucólisis rápida.","Su activación exclusiva en esfuerzos máximos.","Su elevada capacidad oxidativa y resistencia a la fatiga."]},
+   en:{q:"What feature makes type I fibres suitable for sustained activity?",o:["Their high shortening velocity.","Their greater reliance on fast glycolysis.","Their exclusive activation in maximal efforts.","Their high oxidative capacity and resistance to fatigue."]}},
+ { correct:2,
+   ca:{q:"Què passa en la conducció saltatòria?",o:["El potencial d'acció disminueix progressivament.","Tota la membrana axonal es despolaritza simultàniament.","El potencial d'acció es regenera als nodes de Ranvier.","L'impuls passa directament d'una neurona a una altra sense sinapsi."]},
+   es:{q:"¿Qué sucede en la conducción saltatoria?",o:["El potencial de acción disminuye progresivamente.","Toda la membrana axonal se despolariza simultáneamente.","El potencial de acción se regenera en los nodos de Ranvier.","El impulso pasa directamente de una neurona a otra sin sinapsis."]},
+   en:{q:"What happens in saltatory conduction?",o:["The action potential progressively decreases.","The entire axonal membrane depolarises simultaneously.","The action potential is regenerated at the nodes of Ranvier.","The impulse passes directly from one neuron to another without a synapse."]}},
+ { correct:1,
+   ca:{q:"Què significa que el potencial d'acció segueix el principi de «tot o res»?",o:["La seva mida augmenta quan l'estímul és més intens.","Es genera completament quan s'assoleix el llindar.","Només apareix en neurones mielinitzades.","Es pot aturar a mig axó."]},
+   es:{q:"¿Qué significa que el potencial de acción sigue el principio de «todo o nada»?",o:["Su tamaño aumenta cuando el estímulo es más intenso.","Se genera completamente cuando se alcanza el umbral.","Solo aparece en neuronas mielinizadas.","Puede detenerse a mitad del axón."]},
+   en:{q:"What does it mean that the action potential follows the 'all-or-none' principle?",o:["Its size increases when the stimulus is stronger.","It is generated fully once the threshold is reached.","It only appears in myelinated neurons.","It can stop halfway along the axon."]}},
+ { correct:1,
+   ca:{q:"En practicar una pirueta, un ballarí perd l'equilibri en acabar el gir. A cada intent, ajusta la postura i el moment de col·locar el peu a terra. Quina estructura l'ajuda a corregir aquests errors i a coordinar millor el moviment?",o:["L'hipotàlem.","El cerebel.","La hipòfisi.","La medul·la espinal."]},
+   es:{q:"Al practicar una pirueta, un bailarín pierde el equilibrio al terminar el giro. Con cada intento, ajusta la postura y el momento de colocar el pie en el suelo. ¿Qué estructura le ayuda a corregir estos errores y a coordinar mejor el movimiento?",o:["El hipotálamo.","El cerebelo.","La hipófisis.","La médula espinal."]},
+   en:{q:"While practising a pirouette, a dancer loses balance at the end of the turn. With each attempt he adjusts his posture and when he places his foot on the floor. Which structure helps him correct these errors and coordinate the movement better?",o:["The hypothalamus.","The cerebellum.","The pituitary gland.","The spinal cord."]}},
+ { correct:2,
+   ca:{q:"Quines estructures participen especialment en la selecció de moviments i en l'aprenentatge de seqüències que es tornen més automàtiques amb la pràctica?",o:["Els nuclis vestibulars.","Els nuclis hipotalàmics.","Els ganglis basals.","Els nuclis del tàlem visual."]},
+   es:{q:"¿Qué estructuras participan especialmente en la selección de movimientos y en el aprendizaje de secuencias que se vuelven más automáticas con la práctica?",o:["Los núcleos vestibulares.","Los núcleos hipotalámicos.","Los ganglios basales.","Los núcleos del tálamo visual."]},
+   en:{q:"Which structures are especially involved in selecting movements and learning sequences that become more automatic with practice?",o:["The vestibular nuclei.","The hypothalamic nuclei.","The basal ganglia.","The visual thalamic nuclei."]}},
+ { correct:3,
+   ca:{q:"Amb els ulls tancats, una alumna pot dir si té el genoll flexionat o estès. Quin tipus d'informació li permet saber-ho?",o:["Vestibular.","Nociceptiva.","Visual.","Propioceptiva."]},
+   es:{q:"Con los ojos cerrados, una alumna puede decir si tiene la rodilla flexionada o extendida. ¿Qué tipo de información le permite saberlo?",o:["Vestibular.","Nociceptiva.","Visual.","Propioceptiva."]},
+   en:{q:"With her eyes closed, a student can tell whether her knee is flexed or extended. What type of information allows her to know this?",o:["Vestibular.","Nociceptive.","Visual.","Proprioceptive."]}},
+ { correct:0,
+   ca:{q:"Abans de sortir a escena, un ballarí nota que el cor li batega més ràpid i li suen les mans. Quina resposta explica millor tots dos canvis?",o:["Un augment de l'activitat simpàtica.","Un augment de l'activitat parasimpàtica.","Una disminució general de l'activitat autònoma.","L'activació voluntària de la musculatura esquelètica."]},
+   es:{q:"Antes de salir a escena, un bailarín nota que el corazón le late más rápido y le sudan las manos. ¿Qué respuesta explica mejor ambos cambios?",o:["Un aumento de la actividad simpática.","Un aumento de la actividad parasimpática.","Una disminución general de la actividad autónoma.","La activación voluntaria de la musculatura esquelética."]},
+   en:{q:"Before going on stage, a dancer notices his heart beating faster and his hands sweating. Which response best explains both changes?",o:["An increase in sympathetic activity.","An increase in parasympathetic activity.","A general decrease in autonomic activity.","Voluntary activation of skeletal muscle."]}},
+ { correct:2,
+   ca:{q:"Una ballarina decideix estendre el genoll per completar un développé. Quina via porta l'ordre des del sistema nerviós central fins al quàdriceps?",o:["La via aferent del sistema somàtic.","La via eferent del sistema autònom.","La via eferent del sistema somàtic.","La via aferent del sistema autònom."]},
+   es:{q:"Una bailarina decide extender la rodilla para completar un développé. ¿Qué vía lleva la orden desde el sistema nervioso central hasta el cuádriceps?",o:["La vía aferente del sistema somático.","La vía eferente del sistema autónomo.","La vía eferente del sistema somático.","La vía aferente del sistema autónomo."]},
+   en:{q:"A dancer decides to extend her knee to complete a développé. Which pathway carries the command from the central nervous system to the quadriceps?",o:["The afferent pathway of the somatic system.","The efferent pathway of the autonomic system.","The efferent pathway of the somatic system.","The afferent pathway of the autonomic system."]}},
+ { correct:1,
+   ca:{q:"Quines fibres conté un nervi mixt?",o:["Només fibres sensitives.","Fibres sensitives i motores.","Només fibres motores.","Només fibres del sistema nerviós autònom."]},
+   es:{q:"¿Qué fibras contiene un nervio mixto?",o:["Solo fibras sensitivas.","Fibras sensitivas y motoras.","Solo fibras motoras.","Solo fibras del sistema nervioso autónomo."]},
+   en:{q:"What fibres does a mixed nerve contain?",o:["Only sensory fibres.","Sensory and motor fibres.","Only motor fibres.","Only autonomic nervous system fibres."]}},
+ { correct:2,
+   ca:{q:"En quin moment d'una nit habitual se sol concentrar la major part del son profund N3?",o:["Al final de la nit.","Es reparteix per igual entre tots els cicles.","A la primera part de la nit.","Només en l'últim cicle complet."]},
+   es:{q:"¿En qué momento de una noche habitual suele concentrarse la mayor parte del sueño profundo N3?",o:["Al final de la noche.","Se reparte por igual entre todos los ciclos.","En la primera parte de la noche.","Solo en el último ciclo completo."]},
+   en:{q:"At what point of a typical night is most N3 deep sleep usually concentrated?",o:["At the end of the night.","It is spread evenly across all cycles.","In the first part of the night.","Only in the last complete cycle."]}},
+ { correct:3,
+   ca:{q:"Una ballarina recorda un somni en despertar d'una migdiada. Què pot concloure sobre la fase de son en què va somiar?",o:["Que necessàriament estava en fase REM.","Que necessàriament estava en fase N3.","Que la migdiada va incloure totes les fases d'un cicle complet.","Que el record del somni, per si sol, no permet identificar la fase."]},
+   es:{q:"Una bailarina recuerda un sueño al despertar de una siesta. ¿Qué puede concluir sobre la fase de sueño en la que soñó?",o:["Que necesariamente estaba en fase REM.","Que necesariamente estaba en fase N3.","Que la siesta incluyó todas las fases de un ciclo completo.","Que el recuerdo del sueño, por sí solo, no permite identificar la fase."]},
+   en:{q:"A dancer remembers a dream when waking from a nap. What can she conclude about the sleep stage she was in?",o:["That she was necessarily in REM sleep.","That she was necessarily in N3 sleep.","That the nap included all stages of a complete cycle.","That the dream recall alone does not allow identifying the stage."]}},
+ { correct:2,
+   ca:{q:"A quin grup pertany la fase N2 del son?",o:["Al son REM.","A la vigília.","Al son no REM.","Al son REM i al son no REM, segons el moment de la nit."]},
+   es:{q:"¿A qué grupo pertenece la fase N2 del sueño?",o:["Al sueño REM.","A la vigilia.","Al sueño no REM.","Al sueño REM y al sueño no REM, según el momento de la noche."]},
+   en:{q:"To which group does N2 sleep belong?",o:["To REM sleep.","To wakefulness.","To non-REM sleep.","To REM and non-REM sleep, depending on the time of night."]}},
+ { correct:1,
+   ca:{q:"Què sol passar amb la pressió de son a mesura que portem més hores despert?",o:["Disminueix.","Augmenta.","Es manté igual.","Desapareix al vespre."]},
+   es:{q:"¿Qué suele pasar con la presión de sueño a medida que llevamos más horas despiertos?",o:["Disminuye.","Aumenta.","Se mantiene igual.","Desaparece al anochecer."]},
+   en:{q:"What usually happens to sleep pressure as we spend more hours awake?",o:["It decreases.","It increases.","It stays the same.","It disappears at dusk."]}},
+ { correct:0,
+   ca:{q:"Una ballarina aprèn una seqüència nova durant l'assaig. Com pot ajudar-li el son aquella nit?",o:["Pot ajudar a consolidar la seqüència apresa.","Pot impedir que recordi la seqüència l'endemà.","Pot substituir la pràctica de la seqüència.","Només pot ajudar si somia amb la seqüència."]},
+   es:{q:"Una bailarina aprende una secuencia nueva durante el ensayo. ¿Cómo puede ayudarle el sueño esa noche?",o:["Puede ayudar a consolidar la secuencia aprendida.","Puede impedir que recuerde la secuencia al día siguiente.","Puede sustituir la práctica de la secuencia.","Solo puede ayudar si sueña con la secuencia."]},
+   en:{q:"A dancer learns a new sequence during rehearsal. How can sleep that night help her?",o:["It can help consolidate the learned sequence.","It can prevent her from remembering the sequence the next day.","It can replace practising the sequence.","It can only help if she dreams about the sequence."]}},
+ { correct:2,
+   ca:{q:"Què passa normalment amb el to muscular durant el son REM?",o:["Augmenta en la majoria dels músculs.","Es manté igual que durant la vigília.","Disminueix molt en la majoria dels músculs esquelètics.","Augmenta cada vegada que es mouen els ulls."]},
+   es:{q:"¿Qué ocurre normalmente con el tono muscular durante el sueño REM?",o:["Aumenta en la mayoría de los músculos.","Se mantiene igual que durante la vigilia.","Disminuye mucho en la mayoría de los músculos esqueléticos.","Aumenta cada vez que se mueven los ojos."]},
+   en:{q:"What normally happens to muscle tone during REM sleep?",o:["It increases in most muscles.","It stays the same as during wakefulness.","It greatly decreases in most skeletal muscles.","It increases every time the eyes move."]}},
+ { correct:3,
+   ca:{q:"Què descriu millor una hormona?",o:["Una proteïna que emmagatzema energia al múscul.","Un impuls elèctric que es propaga per un axó.","Un enzim que descompon els aliments.","Un missatger químic que pot viatjar per la sang i regular cèl·lules que tenen receptors per a ell."]},
+   es:{q:"¿Qué describe mejor una hormona?",o:["Una proteína que almacena energía en el músculo.","Un impulso eléctrico que se propaga por un axón.","Una enzima que descompone los alimentos.","Un mensajero químico que puede viajar por la sangre y regular células que tienen receptores para él."]},
+   en:{q:"What best describes a hormone?",o:["A protein that stores energy in muscle.","An electrical impulse that travels along an axon.","An enzyme that breaks down food.","A chemical messenger that can travel through the blood and regulate cells that have receptors for it."]}},
+ { correct:1,
+   ca:{q:"Què passa durant l'ovulació?",o:["Es desprèn part de l'endometri.","S'allibera un ovòcit/òvul de l'ovari.","S'implanta un embrió a l'úter.","Comença la maduració del fol·licle que donarà lloc a aquest mateix ovòcit."]},
+   es:{q:"¿Qué ocurre durante la ovulación?",o:["Se desprende parte del endometrio.","Se libera un ovocito/óvulo del ovario.","Se implanta un embrión en el útero.","Empieza la maduración del folículo que dará lugar a ese mismo ovocito."]},
+   en:{q:"What happens during ovulation?",o:["Part of the endometrium is shed.","An oocyte/egg is released from the ovary.","An embryo implants in the uterus.","The follicle that will give rise to that same oocyte begins to mature."]}},
+ { correct:0,
+   ca:{q:"Quin canvi hormonal desencadena habitualment la menstruació al final d'un cicle sense embaràs?",o:["La caiguda de la progesterona i dels estrògens.","El pic de LH que precedeix l'ovulació.","L'augment de progesterona després de l'ovulació.","L'augment d'estrògens abans de l'ovulació."]},
+   es:{q:"¿Qué cambio hormonal desencadena habitualmente la menstruación al final de un ciclo sin embarazo?",o:["La caída de la progesterona y de los estrógenos.","El pico de LH que precede a la ovulación.","El aumento de progesterona después de la ovulación.","El aumento de estrógenos antes de la ovulación."]},
+   en:{q:"Which hormonal change usually triggers menstruation at the end of a cycle without pregnancy?",o:["The fall in progesterone and oestrogens.","The LH surge that precedes ovulation.","The rise in progesterone after ovulation.","The rise in oestrogens before ovulation."]}},
+ { correct:2,
+   ca:{q:"Quin efecte té la progesterona sobre l'endometri després de l'ovulació?",o:["Provoca el seu despreniment immediat.","Fa que l'endometri alliberi un ovòcit.","Afavoreix que l'endometri es prepari per a una possible implantació.","Impedeix que l'endometri respongui a les hormones ovàriques."]},
+   es:{q:"¿Qué efecto tiene la progesterona sobre el endometrio después de la ovulación?",o:["Provoca su desprendimiento inmediato.","Hace que el endometrio libere un ovocito.","Favorece que el endometrio se prepare para una posible implantación.","Impide que el endometrio responda a las hormonas ováricas."]},
+   en:{q:"What effect does progesterone have on the endometrium after ovulation?",o:["It causes its immediate shedding.","It makes the endometrium release an oocyte.","It helps the endometrium prepare for possible implantation.","It prevents the endometrium from responding to ovarian hormones."]}},
+ { correct:0,
+   ca:{q:"Com s'anomena el teixit que recobreix l'interior de l'úter i que es desprèn en part durant la menstruació?",o:["Endometri.","Miometri.","Fol·licle ovàric.","Cos luti."]},
+   es:{q:"¿Cómo se llama el tejido que recubre el interior del útero y que se desprende en parte durante la menstruación?",o:["Endometrio.","Miometrio.","Folículo ovárico.","Cuerpo lúteo."]},
+   en:{q:"What is the tissue lining the inside of the uterus, part of which is shed during menstruation, called?",o:["Endometrium.","Myometrium.","Ovarian follicle.","Corpus luteum."]}}
+];
+
+const DESENVOLUPAMENT = {
+  ca:"En una sala d'assaig freda, una ballarina està una estona quieta i comença a tiritar. Explica com aquest tremolor ajuda a regular la seva temperatura corporal.",
+  es:"En una sala de ensayo fría, una bailarina lleva un rato quieta y empieza a tiritar. Explica cómo este temblor ayuda a regular su temperatura corporal.",
+  en:"In a cold rehearsal room, a dancer stands still for a while and begins to shiver. Explain how this shivering helps regulate her body temperature."
+};
+
+const LLETRES = ["A","B","C","D"];
+const CLAU_STORAGE = "fisiologia_respostes_v1"; // MATEIXA CLAU QUE EL FITXER DE LA PROFESSORA
+
+/* ================== ESTAT ================== */
+let idioma = "ca";
+let inici = null, finalPrevist = null, intervalRellotge = null, lliurat = false;
+
+/* ================== UTILITATS ================== */
+function t(k){ return I18N[idioma][k]; }
+function textPregunta(p){ return p[idioma]; }
+function formatHora(d){ return d ? d.toLocaleString("ca-ES",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}) : "—"; }
+function formatDurada(ms){ const s=Math.floor(ms/1000); return `${Math.floor(s/60)} min ${String(s%60).padStart(2,"0")} s`; }
+function formatHoraCurta(d){ return d ? d.toLocaleTimeString("ca-ES",{hour:"2-digit",minute:"2-digit"}) : ""; }
+function formatDataCurta(d){ return d ? d.toLocaleDateString("ca-ES",{day:"2-digit",month:"2-digit",year:"numeric"}) : ""; }
+function escapeHtml(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ================== RENDER ================== */
+function renderFormulari(){
+  $("#titol").textContent = t("titol");
+  $("#subtitol").textContent = t("subtitol");
+  $$("[data-i]").forEach(el=>{ el.textContent = t(el.dataset.i); });
+  $("#capsaleraDades").textContent = t("capsaleraDades");
+  $("#etNom").textContent = t("etNom");
+  $("#etGrup").textContent = t("etGrup");
+  $("#notaTemps").textContent = t("notaTemps");
+  $("#capsaleraTest").textContent = t("capsaleraTest");
+  $("#capsaleraDesenvolupament").textContent = t("capsaleraDesenvolupament");
+  $("#etResposta").textContent = t("etResposta");
+  $("#botoLliurar").textContent = t("botoLliurar");
+  $("#botoReiniciar").textContent = t("botoReiniciar");
+  $("#notaPrivacitat").textContent = t("notaPrivacitat");
+
+  const cont = $("#contenidorTest");
+  cont.innerHTML = "";
+  PREGUNTES.forEach((p, idx)=>{
+    const d = textPregunta(p);
+    const bloc = document.createElement("div");
+    bloc.className = "pregunta";
+    bloc.innerHTML = `
+      <p class="enunciat">${idx+1}. ${escapeHtml(d.q)}</p>
+      <div class="opcions">
+        ${d.o.map((op,i)=>`
+          <label data-op="${i}">
+            <input type="radio" name="p${idx}" value="${i}">
+            <span><strong>${LLETRES[i]}.</strong> ${escapeHtml(op)}</span>
+          </label>`).join("")}
+      </div>`;
+    cont.appendChild(bloc);
+  });
+  cont.querySelectorAll("input[type=radio]").forEach(inp=>{
+    inp.addEventListener("change",(e)=>{
+      const g = e.target.name;
+      cont.querySelectorAll(`input[name="${g}"]`).forEach(r=>{
+        r.closest("label").classList.toggle("sel", r.checked);
+      });
+    });
+  });
+
+  $("#enunciatDesenvolupament").textContent = DESENVOLUPAMENT[idioma];
+  $("#instruccionsDesenvolupament").textContent = t("instruccionsDesenvolupament");
+  $("#enunciatDesenvolupamentInforme").textContent = DESENVOLUPAMENT[idioma];
+  $("#thPregunta").textContent = t("thPregunta");
+  $("#thAlumne").textContent = t("thAlumne");
+  $("#thCorrecta").textContent = t("thCorrecta");
+  $("#thPunts").textContent = t("thPunts");
+  $("#titolInforme").textContent = t("titolInforme");
+  $("#titolTest").textContent = t("titolTest");
+  $("#titolDesenvolupament").textContent = t("titolDesenvolupament");
+  $("#botoPdf").textContent = t("botoPdf");
+  $("#botoXls").textContent = t("botoXls");
+}
+
+/* ================== RELLOTGE ================== */
+function iniciaRellotge(){
+  inici = new Date();
+  finalPrevist = new Date(inici.getTime() + 60*60*1000);
+  $("#horaInici").textContent = formatHora(inici);
+  $("#horaFinal").textContent = formatHora(finalPrevist);
+  clearInterval(intervalRellotge);
+  intervalRellotge = setInterval(()=>{
+    const restant = finalPrevist - new Date();
+    if(restant <= 0){
+      $("#compteEnrere").textContent = "00:00";
+      clearInterval(intervalRellotge);
+      if(!lliurat){ alert(t("tempsEsgotat")); lliura(true); }
+      return;
+    }
+    const s = Math.floor(restant/1000);
+    const el = $("#compteEnrere");
+    el.textContent = `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+    el.classList.toggle("avis", restant < 60*1000);
+  }, 250);
+}
+
+/* ================== PUNTUACIÓ ================== */
+function puntsTest(respostes){
+  let encerts = 0;
+  respostes.forEach((r,i)=>{ if(r === PREGUNTES[i].correct) encerts++; });
+  return { encerts, punts: encerts * 0.20 };
+}
+
+/* ================== LLIURAR ================== */
+function lliura(automatic){
+  if(lliurat) return;
+  if(!automatic && !confirm(t("alertLliurar"))) return;
+  lliurat = true;
+  clearInterval(intervalRellotge);
+
+  const nom = $("#nom").value.trim();
+  const grup = $("#grup").value.trim();
+  const respostes = PREGUNTES.map((p, idx)=>{
+    const sel = document.querySelector(`input[name="p${idx}"]:checked`);
+    return sel ? Number(sel.value) : null;
+  });
+  const text = $("#respostaDesenvolupament").value.trim();
+
+  const ara = new Date();
+  const { punts: pTest } = puntsTest(respostes);
+
+  // === DESA LA FITXA AL LOCALSTORAGE AMB EL MATEIX ESQUEMA QUE LA PROFESSORA ===
+  const alumne = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+    nom,
+    grup,
+    data: formatDataCurta(ara),
+    inici: formatHoraCurta(inici),
+    final: formatHoraCurta(ara),
+    respostes,
+    desenvolupament: { text, criteris: [0,0,0] } // la professora puntua els criteris
+  };
+  let alumnes = [];
+  try{ alumnes = JSON.parse(localStorage.getItem(CLAU_STORAGE) || "[]"); }catch(e){}
+  alumnes.push(alumne);
+  localStorage.setItem(CLAU_STORAGE, JSON.stringify(alumnes));
+
+  // === MOSTRA L'INFORME ===
+  $("#formulari").classList.add("amagat");
+  $("#informe").classList.remove("amagat");
+  $("#dadesAlumne").innerHTML = t("dadesAlumne")(nom, grup);
+
+  $("#resumPunts").innerHTML = `
+    <div><span>${t("iniciReal")}</span><b>${formatHora(inici)}</b></div>
+    <div><span>${t("finalReal")}</span><b>${formatHora(ara)}</b></div>
+    <div><span>${t("durada")}</span><b>${formatDurada(ara - inici)}</b></div>
+    <div><span>${t("puntsTest")}</span><b>${pTest.toFixed(2)} / 7</b></div>
+    <div><span>${t("puntsDesenvolupament")}</span><b>Pendent</b></div>
+    <div><span>${t("total")}</span><b>${pTest.toFixed(2)} + pendent</b></div>`;
+
+  const tbody = $("#taulaTest tbody");
+  tbody.innerHTML = "";
+  PREGUNTES.forEach((p, idx)=>{
+    const triada = respostes[idx];
+    const encert = triada === p.correct;
+    const d = textPregunta(p);
+    const alumneTxt = triada === null ? `<em>${t("senseResposta")}</em>` : `${LLETRES[triada]}. ${escapeHtml(d.o[triada])}`;
+    const correctaTxt = `${LLETRES[p.correct]}. ${escapeHtml(d.o[p.correct])}`;
+    const tr = document.createElement("tr");
+    tr.className = encert ? "encert" : "error";
+    tr.innerHTML = `<td>${idx+1}</td><td>${alumneTxt}</td><td>${correctaTxt}</td><td>${encert?"0,20":"0"}</td>`;
+    tbody.appendChild(tr);
+  });
+  $("#respostaAlumneInforme").textContent = text || t("senseResposta");
+  $("#totalFinal").textContent = `${t("total")}: ${pTest.toFixed(2)} / 10 (pendent desenvolupament)`;
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ================== FORMAT UNIFICAT D'EXPORTACIÓ ================== */
+/* AQUESTA FUNCIÓ ÉS IDÈNTICA A LA DEL FITXER DE LA PROFESSORA */
+function generaFilesExportacio(alumnes){
+  const files = [];
+  alumnes.forEach(a=>{
+    PREGUNTES.forEach((p, i)=>{
+      const triada = a.respostes?.[i];
+      const d = p.ca; // el títol sempre en català per unificar
+      files.push({
+        Alumne: a.nom,
+        Grup: a.grup || "",
+        Data: a.data || "",
+        Hora_inici: a.inici || "",
+        Hora_final: a.final || "",
+        Numero: i+1,
+        Pregunta: d.q,
+        Resposta_correcta: `${LLETRES[p.correct]}. ${d.o[p.correct]}`,
+        Resposta_alumne: (triada===null||triada===undefined) ? "(en blanc)" : `${LLETRES[triada]}. ${d.o[triada]}`,
+        Resultat: triada===p.correct ? "Correcte" : (triada===null||triada===undefined ? "En blanc" : "Incorrecte"),
+        Punts: triada===p.correct ? 0.20 : 0,
+        Punts_test: "",
+        Punts_desenvolupament: "",
+        Punts_total: ""
+      });
+    });
+    const pT = (a.respostes||[]).reduce((s,r,i)=>s+(r===PREGUNTES[i].correct?0.20:0),0);
+    const pD = Math.min(3, (a.desenvolupament?.criteris||[0,0,0]).reduce((s,v)=>s+(Number(v)||0),0));
+    // Fila DEV
+    files.push({
+      Alumne: a.nom, Grup: a.grup || "", Data: a.data || "",
+      Hora_inici: a.inici || "", Hora_final: a.final || "",
+      Numero: "DEV",
+      Pregunta: DESENVOLUPAMENT.ca,
+      Resposta_correcta: "Vegeu pauta de correcció",
+      Resposta_alumne: a.desenvolupament?.text || "(en blanc)",
+      Resultat: `Criteris: ${(a.desenvolupament?.criteris||[0,0,0]).join(" / ")}`,
+      Punts: pD.toFixed(2),
+      Punts_test: "", Punts_desenvolupament: "", Punts_total: ""
+    });
+    // Fila RESUM
+    files.push({
+      Alumne: a.nom, Grup: a.grup || "", Data: a.data || "",
+      Hora_inici: a.inici || "", Hora_final: a.final || "",
+      Numero: "RESUM",
+      Pregunta: "RESUM (test + desenvolupament)",
+      Resposta_correcta: "",
+      Resposta_alumne: "",
+      Resultat: `Test ${pT.toFixed(2)}/7 + Desenvolupament ${pD.toFixed(2)}/3`,
+      Punts: "",
+      Punts_test: pT.toFixed(2),
+      Punts_desenvolupament: pD.toFixed(2),
+      Punts_total: (pT+pD).toFixed(2)
+    });
+  });
+  return files;
+}
+
+/* ================== EXPORTACIÓ ================== */
+function alumnesActuals(){
+  try{ return JSON.parse(localStorage.getItem(CLAU_STORAGE) || "[]"); }catch(e){ return []; }
+}
+
+function exportaXLS(){
+  const alumnes = alumnesActuals();
+  if(alumnes.length === 0){ alert("No hi ha dades per exportar."); return; }
+  const files = generaFilesExportacio(alumnes);
+  if(typeof XLSX !== "undefined"){
+    const ws = XLSX.utils.json_to_sheet(files);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Resultats");
+    XLSX.writeFile(wb, "resultats_fisiologia.xlsx");
+  }else{
+    const caps = Object.keys(files[0]);
+    const linies = [caps.join(";")];
+    files.forEach(f=>{
+      linies.push(caps.map(c=>{
+        const v = String(f[c] ?? "").replace(/"/g,'""');
+        return `"${v}"`;
+      }).join(";"));
+    });
+    const blob = new Blob(["\ufeff" + linies.join("\n")],{type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "resultats_fisiologia.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+}
+
+function exportaPDF(){ window.print(); }
+
+/* ================== ESDEVENIMENTS ================== */
+$$(".idiomes button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    idioma = b.dataset.idioma;
+    $$(".idiomes button").forEach(x=>x.classList.toggle("actiu", x === b));
+    renderFormulari();
+  });
+});
+$("#botoLliurar").addEventListener("click", ()=>lliura(false));
+$("#botoReiniciar").addEventListener("click", ()=>{
+  if(!confirm(t("alertNova"))) return;
+  lliurat = false; clearInterval(intervalRellotge);
+  $("#informe").classList.add("amagat");
+  $("#formulari").classList.remove("amagat");
+  $("#nom").value = ""; $("#grup").value = "";
+  $("#respostaDesenvolupament").value = "";
+  $$("#contenidorTest input[type=radio]").forEach(r=>{ r.checked = false; });
+  $$("#contenidorTest label").forEach(l=>{ l.classList.remove("sel"); });
+  renderFormulari();
+  iniciaRellotge();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+$("#botoPdf").addEventListener("click", exportaPDF);
+$("#botoXls").addEventListener("click", exportaXLS);
+
+renderFormulari();
+iniciaRellotge();
+</script>
+</body>
+</html>
