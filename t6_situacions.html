@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrició per a les Arts Escèniques — 30 situacions pràctiques</title>
+<style>
+  :root{
+    --primary:#0f4c5c; --secondary:#1b7f8c; --accent:#e36414;
+    --bg:#f4f7f8; --card:#ffffff; --text:#1f2933; --muted:#5c6b73;
+    --ok:#2a9d8f; --err:#c1121f; --review:#8a5a00;
+    --home:#1d4ed8; --dona:#be185d;
+    --ctxA:#0e7490; --ctxB:#b45309; --ctxC:#15803d; --ctxD:#6d28d9; --ctxE:#9f1239;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px;line-height:1.55;}
+  header{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:28px 22px;border-radius:14px;margin-bottom:18px;box-shadow:0 6px 18px rgba(15,76,92,.25);}
+  header h1{margin:0 0 8px;font-size:1.6rem;}
+  header p{margin:0;opacity:.92;font-size:.95rem;}
+  .howto{background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:18px;box-shadow:0 3px 10px rgba(0,0,0,.07);border-left:5px solid var(--accent);}
+  .howto summary{cursor:pointer;font-weight:700;color:var(--primary);font-size:1.05rem;list-style:none;display:flex;align-items:center;gap:8px;}
+  .howto summary::-webkit-details-marker{display:none;}
+  .howto summary::before{content:"▶";font-size:.8rem;transition:.2s;color:var(--accent);}
+  .howto[open] summary::before{transform:rotate(90deg);}
+  .howto .howto-body{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+  .howto .step{background:#f4f9fa;border-radius:10px;padding:12px 14px;border:1px solid #e0ecee;}
+  .howto .step h4{margin:0 0 6px;font-size:.9rem;color:var(--secondary);text-transform:uppercase;letter-spacing:.5px;}
+  .howto .step p{margin:0;font-size:.88rem;color:var(--muted);}
+  .howto .legend{margin-top:14px;font-size:.85rem;color:var(--muted);background:#fbfdfd;padding:10px 14px;border-radius:8px;border:1px dashed #cbd5d9;}
+  .howto .legend b{color:var(--primary);}
+  .howto .legend code{background:#eef4f5;padding:1px 6px;border-radius:4px;font-size:.82rem;}
+  .lang-switch{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+  .lang-switch button{background:#fff;border:2px solid var(--secondary);color:var(--secondary);padding:8px 18px;border-radius:30px;font-weight:600;cursor:pointer;transition:.2s;font-size:.9rem;}
+  .lang-switch button.active,.lang-switch button:hover{background:var(--secondary);color:#fff;}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;background:#fff;padding:14px 16px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.07);align-items:center;}
+  .toolbar button{background:var(--primary);color:#fff;border:none;padding:9px 16px;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;}
+  .toolbar button:hover{background:var(--secondary);}
+  .toolbar button.ghost{background:#eef4f5;color:var(--primary);border:2px solid var(--secondary);}
+  .toolbar button.ghost:hover{background:var(--secondary);color:#fff;}
+  .toolbar button.review{background:var(--review);}
+  .toolbar button.review:hover{background:#6b4600;}
+  .status{margin-left:auto;font-size:.85rem;color:var(--muted);font-weight:600;}
+  .ctx-header{background:#fff;border-radius:12px;padding:14px 20px;margin:22px 0 14px;box-shadow:0 3px 10px rgba(0,0,0,.07);border-left:5px solid var(--accent);}
+  .ctx-header h2{margin:0;font-size:1.12rem;color:var(--primary);}
+  .ctx-header p{margin:4px 0 0;font-size:.88rem;color:var(--muted);}
+  .situacio{background:var(--card);border-radius:12px;padding:20px 22px;margin-bottom:18px;box-shadow:0 3px 10px rgba(0,0,0,.07);border-left:5px solid var(--secondary);transition:.3s;}
+  .situacio.failed{border-left-color:var(--err);}
+  .situacio.corrected{border-left-color:var(--ok);}
+  .situacio h3{margin:0 0 8px;font-size:1.02rem;color:var(--primary);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .meta-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+  .tag{font-size:.72rem;padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#fff;}
+  .tag.home{background:var(--home);}
+  .tag.dona{background:var(--dona);}
+  .tag.ctx{background:var(--secondary);}
+  .tag.A{background:var(--ctxA);}
+  .tag.B{background:var(--ctxB);}
+  .tag.C{background:var(--ctxC);}
+  .tag.D{background:var(--ctxD);}
+  .tag.E{background:var(--ctxE);}
+  .situacio-text{font-weight:600;margin:0 0 12px;font-size:.98rem;}
+  .options label{display:block;background:#eef4f5;padding:10px 13px;border-radius:8px;margin-bottom:7px;cursor:pointer;transition:.15s;border:1px solid transparent;font-size:.93rem;}
+  .options label:hover{background:#d9e8ea;}
+  .options input{margin-right:8px;}
+  .btn-check{background:var(--primary);color:#fff;border:none;padding:11px 26px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:8px;transition:.2s;}
+  .btn-check:hover{background:var(--secondary);}
+  .feedback{margin-top:12px;font-size:.92rem;display:none;padding:12px 14px;border-radius:8px;line-height:1.55;}
+  .feedback.ok{background:#d8f3ef;color:#1b6b5e;display:block;}
+  .feedback.err{background:#fde2e4;color:#a4131d;display:block;}
+  .feedback .exp{display:block;margin-top:8px;font-weight:400;color:#1f2933;background:rgba(255,255,255,.6);padding:10px 12px;border-radius:6px;}
+  .feedback .exp b{color:var(--primary);}
+  .banner{background:#fff3cd;border:1px solid #ffe08a;color:#7a5b00;padding:12px 16px;border-radius:10px;margin-bottom:18px;font-size:.9rem;display:none;}
+  .banner.show{display:block;}
+  .banner button{margin-left:10px;background:var(--primary);color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:.85rem;font-weight:600;}
+  .banner button.ghost{background:#fff;color:var(--primary);border:1px solid var(--primary);}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px;padding:18px;}
+  .review-mode .situacio:not(.failed){display:none;}
+  .review-mode .situacio.failed{display:block;}
+  .review-mode .ctx-header{display:none;}
+  @media(max-width:600px){header h1{font-size:1.3rem;}.status{margin-left:0;width:100%;}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🥗 Nutrició per a les Arts Escèniques — 30 situacions pràctiques</h1>
+  <p>Home / Dona · Entrenament, assaig, dia de funció, restabliment i hidratació · Josep Painous · Institut del Teatre</p>
+</header>
+
+<details class="howto" open>
+  <summary id="howto-titol">ℹ️ Funcionament resumit — com utilitzar aquesta activitat</summary>
+  <div class="howto-body" id="howto-body"></div>
+  <div class="legend" id="howto-legend"></div>
+</details>
+
+<div class="lang-switch">
+  <button class="active" onclick="setLang('ca')">Català</button>
+  <button onclick="setLang('es')">Castellano</button>
+  <button onclick="setLang('en')">English</button>
+</div>
+
+<div class="toolbar">
+  <button class="ghost" id="btn-save" onclick="saveSession()">💾 Guardar sessió</button>
+  <button class="ghost" id="btn-load" onclick="loadSession()">📂 Recuperar sessió</button>
+  <button class="ghost" id="btn-reset" onclick="resetSession()">🗑️ Esborrar sessió</button>
+  <button class="review" id="reviewBtn" onclick="toggleReview()">🔁 Repàs d'errors</button>
+  <button class="ghost" id="btn-print" onclick="imprimir()">🖨 Imprimir</button>
+  <button class="ghost" id="btn-export" onclick="exportar()">📤 Exportar JSON</button>
+  <button class="ghost" id="btn-import" onclick="document.getElementById('fileInput').click()">📥 Importar JSON</button>
+  <input type="file" id="fileInput" accept=".json,application/json" style="display:none" onchange="importar(event)">
+  <span class="status" id="status">Sessió no guardada</span>
+</div>
+
+<div class="banner" id="banner"></div>
+<main id="quiz"></main>
+<footer>Fet per a pràctica de nutrició · Arts Escèniques · Institut del Teatre</footer>
+
+<script>
+/* ===== TRADUCCIONS ===== */
+const T = {
+  ca: {
+    check:"Comprova", correct:"✅ Correcte!", incorrect:"❌ Incorrecte. La millor opció era: ",
+    select:"— Selecciona —", ex:"Situació",
+    saved:"Sessió guardada correctament.", loaded:"Sessió recuperada.", noSession:"No hi ha cap sessió guardada.",
+    reset:"Sessió esborrada.", reviewOn:"Mode repàs activat: només es mostren les situacions fallades.",
+    reviewOff:"Mode repàs desactivat: es mostren totes les situacions.", reviewEmpty:"Encara no hi ha situacions fallades per repassar.",
+    restorePrompt:"S'ha trobat una sessió guardada. Vols recuperar-la?", yes:"Sí, recupera", no:"No, comença de nou",
+    types:{mc:"Elecció única"},
+    demanarNom:"Escriu el teu nom i cognoms:",
+    missatgeLliurament:"L'arxiu en PDF de les 30 situacions de nutrició s'ha de fer arribar a la professora per email. També penjar una còpia d'ell a la intranet. També cal fer una còpia de l'arxiu JSON que guarda la feina feta.",
+    imprimirTitol:"Full de resultats · 30 situacions de nutrició per a la dansa", imprimirAlumne:"Alumne/a:", imprimirData:"Data:",
+    imprimirResum:"Resum", imprimirTotal:"Total situacions", imprimirFetes:"Respostes fetes", imprimirEncerts:"Encerts", imprimirPct:"Percentatge",
+    imprimirDetall:"Detall de situacions", imprimirNum:"Núm.", imprimirPregunta:"Situació", imprimirResposta:"Resposta", imprimirCorrecta:"Correcta",
+    imprimirEncert:"Encert", imprimirSi:"Sí", imprimirNo:"No", imprimirPendent:"Pendent", imprimirExplicacio:"Explicació",
+    popupBlocked:"El navegador ha bloquejat la finestra d'impressió. Activa les finestres emergents.",
+    toolbar:{ save:"💾 Guardar sessió", load:"📂 Recuperar sessió", reset:"🗑️ Esborrar sessió", review:"🔁 Repàs d'errors", print:"🖨 Imprimir", export:"📤 Exportar JSON", import:"📥 Importar JSON", reviewExit:"🔁 Sortir del repàs" },
+    "howto-titol":"ℹ️ Funcionament resumit — com utilitzar aquesta activitat",
+    "howto-pas1-titol":"1. Idioma","howto-pas1-text":"Canvia entre <b>català</b>, <b>castellà</b> i <b>anglès</b>.",
+    "howto-pas2-titol":"2. Situacions","howto-pas2-text":"30 situacions amb <b>home/dona</b>, context (entrenament, funció, restabliment, hidratació) i <b>4 opcions</b>.",
+    "howto-pas3-titol":"3. Comprovar","howto-pas3-text":"El botó <b>Comprova</b> corregeix i mostra l'<b>explicació</b> de la millor opció.",
+    "howto-pas4-titol":"4. Feedback","howto-pas4-text":"Verd = correcte, vermell = incorrecte, sempre amb l'explicació nutricional.",
+    "howto-pas5-titol":"5. Repàs d'errors","howto-pas5-text":"El botó <b>🔁 Repàs d'errors</b> amaga les encertades i mostra només les fallades.",
+    "howto-pas6-titol":"6. Guardar / Recuperar","howto-pas6-text":"<b>💾 Guardar</b> desa al navegador. <b>📂 Recuperar</b> restaura. <b>🗑️ Esborrar</b> elimina.",
+    "howto-pas7-titol":"7. Imprimir / Exportar / Importar","howto-pas7-text":"<b>🖨 Imprimir</b> genera full de resultats. <b>📤 Exportar</b> descarrega JSON. <b>📥 Importar</b> carrega un JSON exportat.",
+    "howto-enviar-titol":"📤 Com enviar la feina a la professora",
+    "howto-enviar-intro":"Un cop hagis acabat l'activitat, fes aquests <b>3 passos</b>:",
+    "howto-enviar-pas1":"<b>Guarda la sessió.</b> Prem <b>💾 Guardar sessió</b> i escriu el teu <b>nom i cognoms</b>.",
+    "howto-enviar-pas2":"<b>Penja el PDF a la carpeta compartida.</b> Prem <b>🖨 Imprimir</b>, tria <b>\"Desa com a PDF\"</b>, desa'l com a <code>cognom_nom_situacions.pdf</code>.",
+    "howto-enviar-pas3":"<b>Envia el JSON per correu.</b> Prem <b>📤 Exportar JSON</b>, desa'l com a <code>cognom_nom_situacions.json</code> i envia'l adjunt.",
+    "howto-enviar-avis":"<b>⚠️ Important:</b> treballa sempre des del <b>mateix navegador i el mateix ordinador</b>.",
+    "howto-legend":"<b>Consell:</b> llegeix l'explicació de cada situació: és on hi ha l'aprenentatge. Les dades es guarden a <code>localStorage</code>."
+  },
+  es: {
+    check:"Comprobar", correct:"✅ ¡Correcto!", incorrect:"❌ Incorrecto. La mejor opción era: ",
+    select:"— Selecciona —", ex:"Situación",
+    saved:"Sesión guardada correctamente.", loaded:"Sesión recuperada.", noSession:"No hay ninguna sesión guardada.",
+    reset:"Sesión borrada.", reviewOn:"Modo repaso activado: solo se muestran las situaciones falladas.",
+    reviewOff:"Modo repaso desactivado: se muestran todas las situaciones.", reviewEmpty:"Todavía no hay situaciones falladas para repasar.",
+    restorePrompt:"Se ha encontrado una sesión guardada. ¿Quieres recuperarla?", yes:"Sí, recuperar", no:"No, empezar de nuevo",
+    types:{mc:"Elección única"},
+    demanarNom:"Escribe tu nombre y apellidos:",
+    missatgeLliurament:"El archivo en PDF de las 30 situaciones de nutrición debe hacerse llegar a la profesora por email. También hay que colgar una copia en la intranet. También hay que hacer una copia del archivo JSON.",
+    imprimirTitol:"Hoja de resultados · 30 situaciones de nutrición para la danza", imprimirAlumne:"Alumno/a:", imprimirData:"Fecha:",
+    imprimirResum:"Resumen", imprimirTotal:"Total situaciones", imprimirFetes:"Respuestas hechas", imprimirEncerts:"Aciertos", imprimirPct:"Porcentaje",
+    imprimirDetall:"Detalle de situaciones", imprimirNum:"N.º", imprimirPregunta:"Situación", imprimirResposta:"Respuesta", imprimirCorrecta:"Correcta",
+    imprimirEncert:"Acierto", imprimirSi:"Sí", imprimirNo:"No", imprimirPendent:"Pendiente", imprimirExplicacio:"Explicación",
+    popupBlocked:"El navegador ha bloqueado la ventana de impresión.",
+    toolbar:{ save:"💾 Guardar sesión", load:"📂 Recuperar sesión", reset:"🗑️ Borrar sesión", review:"🔁 Repaso de errores", print:"🖨 Imprimir", export:"📤 Exportar JSON", import:"📥 Importar JSON", reviewExit:"🔁 Salir del repaso" },
+    "howto-titol":"ℹ️ Funcionamiento resumido — cómo utilizar esta actividad",
+    "howto-pas1-titol":"1. Idioma","howto-pas1-text":"Cambia entre <b>catalán</b>, <b>castellano</b> e <b>inglés</b>.",
+    "howto-pas2-titol":"2. Situaciones","howto-pas2-text":"30 situaciones con <b>hombre/mujer</b>, contexto (entrenamiento, función, restablecimiento, hidratación) y <b>4 opciones</b>.",
+    "howto-pas3-titol":"3. Comprobar","howto-pas3-text":"El botón <b>Comprueba</b> corrige y muestra la <b>explicación</b> de la mejor opción.",
+    "howto-pas4-titol":"4. Feedback","howto-pas4-text":"Verde = correcto, rojo = incorrecto, siempre con la explicación nutricional.",
+    "howto-pas5-titol":"5. Repaso de errores","howto-pas5-text":"El botón <b>🔁 Repaso</b> esconde las acertadas y muestra solo las falladas.",
+    "howto-pas6-titol":"6. Guardar / Recuperar","howto-pas6-text":"<b>💾 Guardar</b> guarda en el navegador. <b>📂 Recuperar</b> restaura. <b>🗑️ Borrar</b> elimina.",
+    "howto-pas7-titol":"7. Imprimir / Exportar / Importar","howto-pas7-text":"<b>🖨 Imprimir</b> genera hoja. <b>📤 Exportar</b> descarga JSON. <b>📥 Importar</b> carga un JSON exportado.",
+    "howto-enviar-titol":"📤 Cómo enviar el trabajo a la profesora",
+    "howto-enviar-intro":"Cuando hayas terminado la actividad, haz estos <b>3 pasos</b>:",
+    "howto-enviar-pas1":"<b>Guarda la sesión.</b> Pulsa <b>💾 Guardar sesión</b> y escribe tu <b>nombre y apellidos</b>.",
+    "howto-enviar-pas2":"<b>Cuelga el PDF en la carpeta compartida.</b> Pulsa <b>🖨 Imprimir</b>, elige <b>\"Guardar como PDF\"</b>, guárdalo como <code>apellido_nombre_situaciones.pdf</code>.",
+    "howto-enviar-pas3":"<b>Envía el JSON por correo.</b> Pulsa <b>📤 Exportar JSON</b>, guárdalo como <code>apellido_nombre_situaciones.json</code> y envíalo adjunto.",
+    "howto-enviar-avis":"<b>⚠️ Importante:</b> trabaja siempre desde el <b>mismo navegador y el mismo ordenador</b>.",
+    "howto-legend":"<b>Consejo:</b> lee la explicación de cada situación: es donde está el aprendizaje. Los datos se guardan en <code>localStorage</code>."
+  },
+  en: {
+    check:"Check", correct:"✅ Correct!", incorrect:"❌ Incorrect. The best option was: ",
+    select:"— Select —", ex:"Situation",
+    saved:"Session saved successfully.", loaded:"Session restored.", noSession:"No saved session found.",
+    reset:"Session deleted.", reviewOn:"Review mode on: only failed situations are shown.",
+    reviewOff:"Review mode off: all situations are shown.", reviewEmpty:"No failed situations to review yet.",
+    restorePrompt:"A saved session was found. Do you want to restore it?", yes:"Yes, restore", no:"No, start fresh",
+    types:{mc:"Single choice"},
+    demanarNom:"Write your name and surname:",
+    missatgeLliurament:"The PDF file of the 30 nutrition situations must be sent to the teacher by email. A copy must also be uploaded to the intranet. You must also copy the JSON file.",
+    imprimirTitol:"Results sheet · 30 nutrition situations for dance", imprimirAlumne:"Student:", imprimirData:"Date:",
+    imprimirResum:"Summary", imprimirTotal:"Total situations", imprimirFetes:"Questions answered", imprimirEncerts:"Correct", imprimirPct:"Percentage",
+    imprimirDetall:"Situation detail", imprimirNum:"No.", imprimirPregunta:"Situation", imprimirResposta:"Answer", imprimirCorrecta:"Correct",
+    imprimirEncert:"Correct?", imprimirSi:"Yes", imprimirNo:"No", imprimirPendent:"Pending", imprimirExplicacio:"Explanation",
+    popupBlocked:"The browser has blocked the print window.",
+    toolbar:{ save:"💾 Save session", load:"📂 Restore session", reset:"🗑️ Delete session", review:"🔁 Review errors", print:"🖨 Print", export:"📤 Export JSON", import:"📥 Import JSON", reviewExit:"🔁 Exit review" },
+    "howto-titol":"ℹ️ Summary of how it works",
+    "howto-pas1-titol":"1. Language","howto-pas1-text":"Switch between <b>Catalan</b>, <b>Spanish</b> and <b>English</b>.",
+    "howto-pas2-titol":"2. Situations","howto-pas2-text":"30 situations with <b>male/female</b>, context (training, performance, recovery, hydration) and <b>4 options</b>.",
+    "howto-pas3-titol":"3. Check","howto-pas3-text":"The <b>Check</b> button corrects and shows the <b>explanation</b> of the best option.",
+    "howto-pas4-titol":"4. Feedback","howto-pas4-text":"Green = correct, red = incorrect, always with the nutritional explanation.",
+    "howto-pas5-titol":"5. Review errors","howto-pas5-text":"The <b>🔁 Review</b> button hides correct situations and shows only failed ones.",
+    "howto-pas6-titol":"6. Save / Restore","howto-pas6-text":"<b>💾 Save</b> stores in the browser. <b>📂 Restore</b> brings it back. <b>🗑️ Delete</b> removes it.",
+    "howto-pas7-titol":"7. Print / Export / Import","howto-pas7-text":"<b>🖨 Print</b> generates a results sheet. <b>📤 Export</b> downloads JSON. <b>📥 Import</b> loads an exported JSON.",
+    "howto-enviar-titol":"📤 How to send your work to the teacher",
+    "howto-enviar-intro":"Once you have finished the activity, follow these <b>3 steps</b>:",
+    "howto-enviar-pas1":"<b>Save the session.</b> Click <b>💾 Save session</b> and write your <b>name and surname</b>.",
+    "howto-enviar-pas2":"<b>Upload the PDF to the shared folder.</b> Click <b>🖨 Print</b>, choose <b>\"Save as PDF\"</b>, save it as <code>surname_name_situations.pdf</code>.",
+    "howto-enviar-pas3":"<b>Send the JSON by email.</b> Click <b>📤 Export JSON</b>, save it as <code>surname_name_situations.json</code> and send it attached.",
+    "howto-enviar-avis":"<b>⚠️ Important:</b> always work from the <b>same browser and the same computer</b>.",
+    "howto-legend":"<b>Tip:</b> read the explanation of each situation: that is where the learning is. Data is stored in <code>localStorage</code>."
+  }
+};
+
+/* ===== CONTEXTOS ===== */
+const CONTEXTOS = {
+  A:{ca:"Entrenament / assaig",es:"Entrenamiento / ensayo",en:"Training / rehearsal"},
+  B:{ca:"Dia de funció",es:"Día de función",en:"Performance day"},
+  C:{ca:"Restabliment de l'esforç",es:"Restablecimiento del esfuerzo",en:"Recovery from effort"},
+  D:{ca:"Hidratació i ambient",es:"Hidratación y ambiente",en:"Hydration and environment"},
+  E:{ca:"Cas específic home/dona",es:"Caso específico hombre/mujer",en:"Specific male/female case"}
+};
+
+/* ===== 30 SITUACIONS ===== */
+/* Camps: ctx (A-E), sexe ("home"|"dona"), q (enunciat), o (4 opcions), a (índex correcte), exp (explicació) */
+const EX = [
+/* ---------- CONTEXT A: ENTRENAMENT / ASSAIG (1-6) ---------- */
+{ctx:"A",sexe:"dona",ca:{q:"Dona, 22 anys, ballarina. Té un assaig intens de 2 h a les 18h i ha dinat a les 13h. Què li convé menjar cap a les 16:30h per arribar amb energia i sense molèsties?",o:["Un plat de llenties amb xoriço i pa","Un iogurt grec amb fruita i un grapat de civada","Un entrepà de formatge curat i fruits secs","Una amanida amb oli d'oliva i ou dur"],a:1,exp:"1-2 h abans d'un assaig intens convé un snack lleuger de digestió ràpida: hidrats (fruita, civada) + una mica de proteïna (iogurt). Així s'eviten molèsties digestives i es manté la glucosa disponible. Els plats amb llegums, greixos o fibra abundant (opcions A, C, D) són massa pesats just abans de l'esforç."},es:{q:"Mujer, 22 años, bailarina. Tiene un ensayo intenso de 2 h a las 18h y ha comido a las 13h. ¿Qué le conviene comer hacia las 16:30h para llegar con energía y sin molestias?",o:["Un plato de lentejas con chorizo y pan","Un yogur griego con fruta y un puñado de avena","Un bocadillo de queso curado y frutos secos","Una ensalada con aceite de oliva y huevo duro"],a:1,exp:"1-2 h antes de un ensayo intenso conviene un snack ligero de digestión rápida: hidratos (fruta, avena) + algo de proteína (yogur). Así se evitan molestias digestivas y se mantiene la glucosa disponible. Los platos con legumbres, grasas o fibra abundante (opciones A, C, D) son demasiado pesados justo antes del esfuerzo."},en:{q:"Female, 22, dancer. She has an intense 2h rehearsal at 6pm and ate lunch at 1pm. What should she eat around 4:30pm to arrive with energy and no discomfort?",o:["A plate of lentils with chorizo and bread","Greek yogurt with fruit and a handful of oats","A cured cheese sandwich with nuts","A salad with olive oil and hard-boiled egg"],a:1,exp:"1-2 h before intense rehearsal, a light fast-digesting snack is best: carbs (fruit, oats) + some protein (yogurt). This avoids digestive discomfort and keeps glucose available. Dishes with legumes, fats or abundant fiber (A, C, D) are too heavy right before effort."}},
+
+{ctx:"A",sexe:"home",ca:{q:"Home, 25 anys, ballarí. Abans d'un assaig de 90 minuts vol assegurar el combustible per a esforços d'alta intensitat. Quina font d'hidrats és la més adequada?",o:["Pa integral, arròs o pasta","Només verdures de fulla verda","Fruits secs i oli d'oliva","Proteïna de xai i greixos saturats"],a:0,exp:"Els hidrats de carboni són el combustible especialment rellevant en esforços d'alta intensitat: aporten glucosa i mantenen les reserves de glicogen. Pa, arròs, pasta, patata, cereals i fruita són les fonts habituals. Les verdures (B) aporten pocs hidrats; els greixos (C, D) no són el combustible principal per a alta intensitat."},es:{q:"Hombre, 25 años, bailarín. Antes de un ensayo de 90 minutos quiere asegurar el combustible para esfuerzos de alta intensidad. ¿Qué fuente de hidratos es la más adecuada?",o:["Pan integral, arroz o pasta","Solo verduras de hoja verde","Frutos secos y aceite de oliva","Proteína de cordero y grasas saturadas"],a:0,exp:"Los hidratos de carbono son el combustible especialmente relevante en esfuerzos de alta intensidad: aportan glucosa y mantienen las reservas de glucógeno. Pan, arroz, pasta, patata, cereales y fruta son las fuentes habituales. Las verduras (B) aportan pocos hidratos; las grasas (C, D) no son el combustible principal para alta intensidad."},en:{q:"Male, 25, dancer. Before a 90-min rehearsal he wants to secure fuel for high-intensity efforts. Which carbohydrate source is most suitable?",o:["Whole-grain bread, rice or pasta","Only leafy green vegetables","Nuts and olive oil","Lamb protein and saturated fats"],a:0,exp:"Carbohydrates are the especially relevant fuel in high-intensity efforts: they provide glucose and maintain glycogen reserves. Bread, rice, pasta, potato, cereals and fruit are the usual sources. Vegetables (B) provide few carbs; fats (C, D) are not the main fuel for high intensity."}},
+
+{ctx:"A",sexe:"dona",ca:{q:"Dona, 19 anys, estudiant de dansa. Fa doble sessió d'assaig i nota que al final de la segona hora li baixa l'energia. Quina estratègia li ajuda més a mantenir el rendiment?",o:["Saltar-se l'esmorzar per 'cremar greix'","Distribuir hidrats entre els àpats i prendre un snack abans de la segona sessió","Eliminar els hidrats i augmentar la proteïna","Beure només cafè abans d'entrenar"],a:1,exp:"Distribuir fonts d'hidrats entre els àpats i prendre un snack abans de la segona sessió ajuda a mantenir la glucosa i el glicogen disponibles. Saltar-se àpats (A) o eliminar hidrats (C) empitjora el rendiment en esforços repetits. El cafè sol (D) no aporta energia ni hidrats."},es:{q:"Mujer, 19 años, estudiante de danza. Hace doble sesión de ensayo y nota que al final de la segunda hora le baja la energía. ¿Qué estrategia le ayuda más a mantener el rendimiento?",o:["Saltarse el desayuno para 'quemar grasa'","Distribuir hidratos entre las comidas y tomar un snack antes de la segunda sesión","Eliminar los hidratos y aumentar la proteína","Beber solo café antes de entrenar"],a:1,exp:"Distribuir fuentes de hidratos entre las comidas y tomar un snack antes de la segunda sesión ayuda a mantener la glucosa y el glucógeno disponibles. Saltarse comidas (A) o eliminar hidratos (C) empeora el rendimiento en esfuerzos repetidos. El café solo (D) no aporta energía ni hidratos."},en:{q:"Female, 19, dance student. She does a double rehearsal session and notices energy drops at the end of the second hour. Which strategy best helps maintain performance?",o:["Skipping breakfast to 'burn fat'","Distributing carbs across meals and having a snack before the second session","Eliminating carbs and increasing protein","Drinking only coffee before training"],a:1,exp:"Distributing carb sources across meals and having a snack before the second session helps keep glucose and glycogen available. Skipping meals (A) or eliminating carbs (C) worsens performance in repeated efforts. Coffee alone (D) provides no energy or carbs."}},
+
+{ctx:"A",sexe:"home",ca:{q:"Home, 28 anys, ballarí. Vol assegurar la reparació i manteniment dels teixits musculars durant una setmana d'assajos intensos. Quina pauta proteica és la més adequada?",o:["Concentrar tota la proteïna en un sol àpat","Distribuir fonts proteiques entre els àpats (ous, peix, carn, lactis, llegums, tofu)","Eliminar la proteïna animal i no compensar-la","Prendre només suplements de proteïna"],a:1,exp:"Les proteïnes són materials per construir, reparar i mantenir els teixits. Convé distribuir fonts proteiques entre els àpats, combinant animals (ous, peix, carn, lactis) i vegetals (llegums, tofu, tempeh, soja). Concentrar-les (A) o eliminar-les sense compensar (C) no és adequat; els suplements (D) no substitueixen una alimentació suficient."},es:{q:"Hombre, 28 años, bailarín. Quiere asegurar la reparación y mantenimiento de los tejidos musculares durante una semana de ensayos intensos. ¿Qué pauta proteica es la más adecuada?",o:["Concentrar toda la proteína en una sola comida","Distribuir fuentes proteicas entre las comidas (huevos, pescado, carne, lácteos, legumbres, tofu)","Eliminar la proteína animal y no compensarla","Tomar solo suplementos de proteína"],a:1,exp:"Las proteínas son materiales para construir, reparar y mantener los tejidos. Conviene distribuir fuentes proteicas entre las comidas, combinando animales (huevos, pescado, carne, lácteos) y vegetales (legumbres, tofu, tempeh, soja). Concentrarlas (A) o eliminarlas sin compensar (C) no es adecuado; los suplementos (D) no sustituyen una alimentación suficiente."},en:{q:"Male, 28, dancer. He wants to ensure repair and maintenance of muscle tissue during a week of intense rehearsals. Which protein guideline is most suitable?",o:["Concentrating all protein in a single meal","Distributing protein sources across meals (eggs, fish, meat, dairy, legumes, tofu)","Eliminating animal protein without compensating","Taking only protein supplements"],a:1,exp:"Proteins are materials to build, repair and maintain tissues. It is advisable to distribute protein sources across meals, combining animal (eggs, fish, meat, dairy) and plant (legumes, tofu, tempeh, soy) sources. Concentrating them (A) or eliminating them without compensation (C) is not adequate; supplements (D) do not replace sufficient nutrition."}},
+
+{ctx:"A",sexe:"dona",ca:{q:"Dona, 24 anys, ballarina. Un assaig acaba a les 21h i sopa a les 21:30h. Quina opció li convé més per recuperar-se i no interferir en el descans?",o:["Un plat complet amb hidrats, proteïna, vegetals i greixos saludables","Un sopar molt gras i abundant","Saltar-se el sopar per compensar","Només un cafè i una peça de fruita"],a:0,exp:"Després de l'esforç convé un plat complet amb hidrats (recuperar glicogen), proteïna (reparar), vegetals i greixos saludables, adaptat a la gana. Un sopar molt gras (B) pot dificultar la digestió i el descans; saltar-se'l (C) dificulta la recuperació; cafè i fruita (D) no cobreixen les necessitats."},es:{q:"Mujer, 24 años, bailarina. Un ensayo acaba a las 21h y cena a las 21:30h. ¿Qué opción le conviene más para recuperarse y no interferir en el descanso?",o:["Un plato completo con hidratos, proteína, vegetales y grasas saludables","Una cena muy grasa y abundante","Saltarse la cena para compensar","Solo un café y una pieza de fruta"],a:0,exp:"Después del esfuerzo conviene un plato completo con hidratos (recuperar glucógeno), proteína (reparar), vegetales y grasas saludables, adaptado al hambre. Una cena muy grasa (B) puede dificultar la digestión y el descanso; saltársela (C) dificulta la recuperación; café y fruta (D) no cubren las necesidades."},en:{q:"Female, 24, dancer. A rehearsal ends at 9pm and she dines at 9:30pm. Which option is best for recovery without interfering with rest?",o:["A complete plate with carbs, protein, vegetables and healthy fats","A very fatty and abundant dinner","Skipping dinner to compensate","Only coffee and a piece of fruit"],a:0,exp:"After effort, a complete plate with carbs (restore glycogen), protein (repair), vegetables and healthy fats, adapted to hunger, is advisable. A very fatty dinner (B) can hinder digestion and rest; skipping it (C) hinders recovery; coffee and fruit (D) do not cover needs."}},
+
+{ctx:"A",sexe:"home",ca:{q:"Home, 21 anys, ballarí. Vol cuidar la salut intestinal i la microbiota durant la temporada d'assajos. Quina font d'aliment és la més rica en fibra?",o:["Ous i peix","Llegums, fruites, hortalisses, cereals integrals i fruits secs","Oli d'oliva i alvocat","Carn magra i lactis"],a:1,exp:"La fibra afavoreix el trànsit intestinal i serveix de substrat a part de la microbiota. Les fonts principals són els aliments vegetals: llegums, fruites, hortalisses, cereals integrals i fruits secs. Convé augmentar-la gradualment segons tolerància i mantenir una hidratació adequada."},es:{q:"Hombre, 21 años, bailarín. Quiere cuidar la salud intestinal y la microbiota durante la temporada de ensayos. ¿Qué fuente de alimento es la más rica en fibra?",o:["Huevos y pescado","Legumbres, frutas, hortalizas, cereales integrales y frutos secos","Aceite de oliva y aguacate","Carne magra y lácteos"],a:1,exp:"La fibra favorece el tránsito intestinal y sirve de sustrato a parte de la microbiota. Las fuentes principales son los alimentos vegetales: legumbres, frutas, hortalizas, cereales integrales y frutos secos. Conviene aumentarla gradualmente según tolerancia y mantener una hidratación adecuada."},en:{q:"Male, 21, dancer. He wants to care for gut health and microbiota during the rehearsal season. Which food source is richest in fiber?",o:["Eggs and fish","Legumes, fruits, vegetables, whole grains and nuts","Olive oil and avocado","Lean meat and dairy"],a:1,exp:"Fiber promotes intestinal transit and serves as substrate for part of the microbiota. The main sources are plant foods: legumes, fruits, vegetables, whole grains and nuts. It should be increased gradually according to tolerance while maintaining adequate hydration."}},
+
+/* ---------- CONTEXT B: DIA DE FUNCIÓ (7-12) ---------- */
+{ctx:"B",sexe:"dona",ca:{q:"Dona, 26 anys, ballarina. Té una funció a les 20h. Què li convé fer amb l'àpat principal?",o:["Fer-lo 3-4 h abans, amb hidrats, proteïna i poc greix","Fer-lo just abans d'actuar per tenir energia","No menjar res des del matí","Fer un àpat molt gras i abundant 1 h abans"],a:0,exp:"El dia de la funció convé fer un àpat principal 3-4 h abans, amb hidrats, proteïna i poc greix, per tenir energia i temps de digestió. Menjar just abans (B) o un àpat molt gras (D) pot causar molèsties; no menjar (C) porta a baixada de glucosa i fatiga."},es:{q:"Mujer, 26 años, bailarina. Tiene una función a las 20h. ¿Qué le conviene hacer con la comida principal?",o:["Hacerla 3-4 h antes, con hidratos, proteína y poca grasa","Hacerla justo antes de actuar para tener energía","No comer nada desde la mañana","Hacer una comida muy grasa y abundante 1 h antes"],a:0,exp:"El día de la función conviene hacer una comida principal 3-4 h antes, con hidratos, proteína y poca grasa, para tener energía y tiempo de digestión. Comer justo antes (B) o una comida muy grasa (D) puede causar molestias; no comer (C) lleva a bajada de glucosa y fatiga."},en:{q:"Female, 26, dancer. She has a performance at 8pm. What should she do with her main meal?",o:["Have it 3-4 h before, with carbs, protein and little fat","Have it right before performing for energy","Not eat anything since morning","Have a very fatty and abundant meal 1 h before"],a:0,exp:"On performance day, have a main meal 3-4 h before, with carbs, protein and little fat, for energy and digestion time. Eating right before (B) or a very fatty meal (D) can cause discomfort; not eating (C) leads to glucose drop and fatigue."}},
+
+{ctx:"B",sexe:"home",ca:{q:"Home, 30 anys, ballarí. Funció a les 19h. Què li convé menjar 1-2 h abans per tenir energia ràpida sense pesadesa?",o:["Un snack lleuger de digestió ràpida (fruita, pa)","Un plat de cigrons amb botifarra","Una pizza familiar","Res, només aigua"],a:0,exp:"1-2 h abans de la funció convé un snack lleuger de digestió ràpida: fruita, pa o similar. Així s'aporta energia sense molèsties. Els plats pesats (B, C) dificulten la digestió; no menjar (D) pot reduir la glucosa disponible."},es:{q:"Hombre, 30 años, bailarín. Función a las 19h. ¿Qué le conviene comer 1-2 h antes para tener energía rápida sin pesadez?",o:["Un snack ligero de digestión rápida (fruta, pan)","Un plato de garbanzos con butifarra","Una pizza familiar","Nada, solo agua"],a:0,exp:"1-2 h antes de la función conviene un snack ligero de digestión rápida: fruta, pan o similar. Así se aporta energía sin molestias. Los platos pesados (B, C) dificultan la digestión; no comer (D) puede reducir la glucosa disponible."},en:{q:"Male, 30, dancer. Performance at 7pm. What should he eat 1-2 h before for quick energy without heaviness?",o:["A light fast-digesting snack (fruit, bread)","A plate of chickpeas with sausage","A family pizza","Nothing, only water"],a:0,exp:"1-2 h before the performance, a light fast-digesting snack is advisable: fruit, bread or similar. This provides energy without discomfort. Heavy dishes (B, C) hinder digestion; not eating (D) can reduce available glucose."}},
+
+{ctx:"B",sexe:"dona",ca:{q:"Dona, 23 anys, ballarina. El dia de la funció té molta ansietat i se li tanca l'estómac. Quina estratègia li convé més?",o:["No menjar res fins després de la funció","Fer àpats petits i freqüents amb aliments de digestió fàcil (iogurt, fruita, pa)","Menjar molt de cop just abans","Prendre només begudes energètiques"],a:1,exp:"Si l'ansietat redueix la gana, convé fer àpats petits i freqüents amb aliments de digestió fàcil per assegurar energia i nutrients. No menjar (A) o menjar molt de cop (C) empitjora el rendiment; les begudes energètiques (D) no substitueixen un àpat."},es:{q:"Mujer, 23 años, bailarina. El día de la función tiene mucha ansiedad y se le cierra el estómago. ¿Qué estrategia le conviene más?",o:["No comer nada hasta después de la función","Hacer comidas pequeñas y frecuentes con alimentos de digestión fácil (yogur, fruta, pan)","Comer mucho de golpe justo antes","Tomar solo bebidas energéticas"],a:1,exp:"Si la ansiedad reduce el hambre, conviene hacer comidas pequeñas y frecuentes con alimentos de digestión fácil para asegurar energía y nutrientes. No comer (A) o comer mucho de golpe (C) empeora el rendimiento; las bebidas energéticas (D) no sustituyen una comida."},en:{q:"Female, 23, dancer. On performance day she has high anxiety and her stomach closes. Which strategy is best?",o:["Not eating anything until after the performance","Having small, frequent meals with easy-to-digest foods (yogurt, fruit, bread)","Eating a lot at once right before","Taking only energy drinks"],a:1,exp:"If anxiety reduces hunger, small and frequent meals with easy-to-digest foods help ensure energy and nutrients. Not eating (A) or eating a lot at once (C) worsens performance; energy drinks (D) do not replace a meal."}},
+
+{ctx:"B",sexe:"home",ca:{q:"Home, 27 anys, ballarí. Funció a les 18h. Vol planificar la hidratació del dia. Quina pauta és la més adequada?",o:["Beure només quan tingui molta set","Beure regularment durant el dia i ajustar la quantitat a les necessitats","Beure molta aigua de cop just abans d'actuar","No beure per evitar orinar durant la funció"],a:1,exp:"L'aigua és un nutrient indispensable: transporta substàncies, regula la temperatura i participa en el metabolisme. Convé beure regularment i ajustar la quantitat a les necessitats. Beure només amb set (A) o de cop (C) no és òptim; no beure (D) augmenta el risc de deshidratació."},es:{q:"Hombre, 27 años, bailarín. Función a las 18h. Quiere planificar la hidratación del día. ¿Qué pauta es la más adecuada?",o:["Beber solo cuando tenga mucha sed","Beber regularmente durante el día y ajustar la cantidad a las necesidades","Beber mucha agua de golpe justo antes de actuar","No beber para evitar orinar durante la función"],a:1,exp:"El agua es un nutriente indispensable: transporta sustancias, regula la temperatura y participa en el metabolismo. Conviene beber regularmente y ajustar la cantidad a las necesidades. Beber solo con sed (A) o de golpe (C) no es óptimo; no beber (D) aumenta el riesgo de deshidratación."},en:{q:"Male, 27, dancer. Performance at 6pm. He wants to plan hydration for the day. Which guideline is most suitable?",o:["Drink only when very thirsty","Drink regularly during the day and adjust the amount to needs","Drink a lot of water at once right before performing","Not drink to avoid urinating during the performance"],a:1,exp:"Water is an indispensable nutrient: it transports substances, regulates temperature and participates in metabolism. Drink regularly and adjust the amount to needs. Drinking only when thirsty (A) or at once (C) is not optimal; not drinking (D) increases dehydration risk."}},
+
+{ctx:"B",sexe:"dona",ca:{q:"Dona, 29 anys, ballarina. Funció a les 20h, dinar a les 14h. Què li convé fer entre les 17h i les 18:30h?",o:["No menjar res i esperar la funció","Un snack lleuger de digestió ràpida (fruita, pa)","Un àpat complet amb llegums","Un cafè doble i res més"],a:1,exp:"Entre el dinar i la funció cal un snack lleuger de digestió ràpida per evitar la baixada de glucosa i la fatiga. No menjar (A) o un àpat complet (C) no és adequat en aquest moment; el cafè sol (D) no aporta hidrats."},es:{q:"Mujer, 29 años, bailarina. Función a las 20h, comida a las 14h. ¿Qué le conviene hacer entre las 17h y las 18:30h?",o:["No comer nada y esperar la función","Un snack ligero de digestión rápida (fruta, pan)","Una comida completa con legumbres","Un café doble y nada más"],a:1,exp:"Entre la comida y la función hace falta un snack ligero de digestión rápida para evitar la bajada de glucosa y la fatiga. No comer (A) o una comida completa (C) no es adecuado en ese momento; el café solo (D) no aporta hidratos."},en:{q:"Female, 29, dancer. Performance at 8pm, lunch at 2pm. What should she do between 5pm and 6:30pm?",o:["Not eat anything and wait for the performance","A light fast-digesting snack (fruit, bread)","A complete meal with legumes","A double coffee and nothing else"],a:1,exp:"Between lunch and the performance, a light fast-digesting snack is needed to avoid glucose drop and fatigue. Not eating (A) or a complete meal (C) is not adequate at that moment; coffee alone (D) provides no carbs."}},
+
+{ctx:"B",sexe:"home",ca:{q:"Home, 32 anys, ballarí. Abans d'actuar pren molt cafè per 'activar-se'. Quin és el principal risc?",o:["Cap, el cafè sempre millora el rendiment","Pot augmentar l'ansietat, la freqüència cardíaca i les molèsties digestives","Redueix la hidratació i prou","Augmenta la massa muscular"],a:1,exp:"El consum excessiu de cafè o estimulants abans d'actuar pot augmentar l'ansietat, la freqüència cardíaca i les molèsties digestives. No millora sempre el rendiment (A); la reducció d'hidratació és un efecte menor (C); no augmenta la massa muscular (D)."},es:{q:"Hombre, 32 años, bailarín. Antes de actuar toma mucho café para 'activarse'. ¿Cuál es el principal riesgo?",o:["Ninguno, el café siempre mejora el rendimiento","Puede aumentar la ansiedad, la frecuencia cardíaca y las molestias digestivas","Reduce la hidratación y ya está","Aumenta la masa muscular"],a:1,exp:"El consumo excesivo de café o estimulantes antes de actuar puede aumentar la ansiedad, la frecuencia cardíaca y las molestias digestivas. No mejora siempre el rendimiento (A); la reducción de hidratación es un efecto menor (C); no aumenta la masa muscular (D)."},en:{q:"Male, 32, dancer. Before performing he drinks a lot of coffee to 'activate'. What is the main risk?",o:["None, coffee always improves performance","It can increase anxiety, heart rate and digestive discomfort","It reduces hydration and that's it","It increases muscle mass"],a:1,exp:"Excessive coffee or stimulant intake before performing can increase anxiety, heart rate and digestive discomfort. It does not always improve performance (A); reduced hydration is a minor effect (C); it does not increase muscle mass (D)."}},
+
+/* ---------- CONTEXT C: RESTABLIMENT DE L'ESFORÇ (13-18) ---------- */
+{ctx:"C",sexe:"dona",ca:{q:"Dona, 25 anys, ballarina. Acaba un assaig intens de 2 h. Què li convé menjar per recuperar el glicogen i reparar els teixits?",o:["Només aigua i una peça de fruita","Hidrats + proteïna (per exemple, arròs amb pollastre o iogurt amb fruita i civada)","Només greixos saludables","Només verdures"],a:1,exp:"Després de l'esforç convé combinar hidrats (recuperar glicogen) i proteïna (reparar teixits). Aigua i fruita (A) no cobreixen la proteïna; només greixos (C) o verdures (D) no són suficients per a la recuperació."},es:{q:"Mujer, 25 años, bailarina. Termina un ensayo intenso de 2 h. ¿Qué le conviene comer para recuperar el glucógeno y reparar los tejidos?",o:["Solo agua y una pieza de fruta","Hidratos + proteína (por ejemplo, arroz con pollo o yogur con fruta y avena)","Solo grasas saludables","Solo verduras"],a:1,exp:"Después del esfuerzo conviene combinar hidratos (recuperar glucógeno) y proteína (reparar tejidos). Agua y fruta (A) no cubren la proteína; solo grasas (C) o verduras (D) no son suficientes para la recuperación."},en:{q:"Female, 25, dancer. She finishes an intense 2h rehearsal. What should she eat to restore glycogen and repair tissues?",o:["Only water and a piece of fruit","Carbs + protein (e.g., rice with chicken or yogurt with fruit and oats)","Only healthy fats","Only vegetables"],a:1,exp:"After effort, combine carbs (restore glycogen) and protein (repair tissues). Water and fruit (A) do not cover protein; only fats (C) or vegetables (D) are not enough for recovery."}},
+
+{ctx:"C",sexe:"home",ca:{q:"Home, 24 anys, ballarí. Després de la funció vol recuperar-se bé abans de dormir. Quina opció és la millor?",o:["Un plat complet amb hidrats, proteïna, vegetals i greixos saludables","Un sopar molt gras i abundant","Saltar-se el sopar","Només cafè i fruita"],a:0,exp:"Després de l'esforç convé un plat complet amb hidrats, proteïna, vegetals i greixos saludables, adaptat a la gana. Un sopar molt gras (B) dificulta la digestió i el descans; saltar-se'l (C) dificulta la recuperació; cafè i fruita (D) no cobreixen les necessitats."},es:{q:"Hombre, 24 años, bailarín. Después de la función quiere recuperarse bien antes de dormir. ¿Qué opción es la mejor?",o:["Un plato completo con hidratos, proteína, vegetales y grasas saludables","Una cena muy grasa y abundante","Saltarse la cena","Solo café y fruta"],a:0,exp:"Después del esfuerzo conviene un plato completo con hidratos, proteína, vegetales y grasas saludables, adaptado al hambre. Una cena muy grasa (B) dificulta la digestión y el descanso; saltársela (C) dificulta la recuperación; café y fruta (D) no cubren las necesidades."},en:{q:"Male, 24, dancer. After the performance he wants to recover well before sleeping. Which option is best?",o:["A complete plate with carbs, protein, vegetables and healthy fats","A very fatty and abundant dinner","Skipping dinner","Only coffee and fruit"],a:0,exp:"After effort, a complete plate with carbs, protein, vegetables and healthy fats, adapted to hunger, is advisable. A very fatty dinner (B) hinders digestion and rest; skipping it (C) hinders recovery; coffee and fruit (D) do not cover needs."}},
+
+{ctx:"C",sexe:"dona",ca:{q:"Dona, 20 anys, ballarina. Fa diverses funcions seguides i nota fatiga acumulada. Quina estratègia nutricional li convé més?",o:["Reduir la ingesta per compensar","Assegurar una ingesta global suficient i distribuir hidrats i proteïna al llarg del dia","Eliminar els hidrats","Prendre només suplements"],a:1,exp:"La recuperació entre funcions depèn d'una ingesta global suficient i de distribuir hidrats i proteïna al llarg del dia. Reduir la ingesta (A) o eliminar hidrats (C) empitjora la recuperació; els suplements (D) no substitueixen una alimentació suficient."},es:{q:"Mujer, 20 años, bailarina. Hace varias funciones seguidas y nota fatiga acumulada. ¿Qué estrategia nutricional le conviene más?",o:["Reducir la ingesta para compensar","Asegurar una ingesta global suficiente y distribuir hidratos y proteína a lo largo del día","Eliminar los hidratos","Tomar solo suplementos"],a:1,exp:"La recuperación entre funciones depende de una ingesta global suficiente y de distribuir hidratos y proteína a lo largo del día. Reducir la ingesta (A) o eliminar hidratos (C) empeora la recuperación; los suplementos (D) no sustituyen una alimentación suficiente."},en:{q:"Female, 20, dancer. She does several consecutive performances and notices accumulated fatigue. Which nutritional strategy is best?",o:["Reducing intake to compensate","Ensuring sufficient overall intake and distributing carbs and protein throughout the day","Eliminating carbs","Taking only supplements"],a:1,exp:"Recovery between performances depends on sufficient overall intake and distributing carbs and protein throughout the day. Reducing intake (A) or eliminating carbs (C) worsens recovery; supplements (D) do not replace sufficient nutrition."}},
+
+{ctx:"C",sexe:"home",ca:{q:"Home, 26 anys, ballarí. Després d'un esforç intens vol cuidar la hidratació i la recuperació. Quina pauta és la més adequada?",o:["Beure només quan tingui molta set","Beure regularment i ajustar la quantitat a les necessitats i a la suor","No beure per evitar orinar","Beure només begudes alcohòliques"],a:1,exp:"L'aigua participa en el transport de substàncies, la termoregulació i el metabolisme. Convé beure regularment i ajustar la quantitat a les necessitats i a les pèrdues per suor. Beure només amb set (A) o no beure (C) no és adequat; l'alcohol (D) no hidrata."},es:{q:"Hombre, 26 años, bailarín. Después de un esfuerzo intenso quiere cuidar la hidratación y la recuperación. ¿Qué pauta es la más adecuada?",o:["Beber solo cuando tenga mucha sed","Beber regularmente y ajustar la cantidad a las necesidades y al sudor","No beber para evitar orinar","Beber solo bebidas alcohólicas"],a:1,exp:"El agua participa en el transporte de sustancias, la termorregulación y el metabolismo. Conviene beber regularmente y ajustar la cantidad a las necesidades y a las pérdidas por sudor. Beber solo con sed (A) o no beber (C) no es adecuado; el alcohol (D) no hidrata."},en:{q:"Male, 26, dancer. After intense effort he wants to care for hydration and recovery. Which guideline is most suitable?",o:["Drink only when very thirsty","Drink regularly and adjust the amount to needs and sweat","Not drink to avoid urinating","Drink only alcoholic beverages"],a:1,exp:"Water participates in substance transport, thermoregulation and metabolism. Drink regularly and adjust the amount to needs and sweat losses. Drinking only when thirsty (A) or not drinking (C) is not adequate; alcohol (D) does not hydrate."}},
+
+{ctx:"C",sexe:"dona",ca:{q:"Dona, 27 anys, ballarina. Vol cuidar la salut òssia i la funció muscular durant la temporada. Quins nutrients són especialment rellevants?",o:["Calci i vitamina D","Només ferro","Només vitamina C","Només greixos saturats"],a:0,exp:"El calci i la vitamina D són especialment rellevants per a la salut òssia i la funció muscular. El ferro (B) és important pel transport d'oxigen, però no és el principal per a l'os; la vitamina C (C) i els greixos saturats (D) no cobreixen aquestes funcions."},es:{q:"Mujer, 27 años, bailarina. Quiere cuidar la salud ósea y la función muscular durante la temporada. ¿Qué nutrientes son especialmente relevantes?",o:["Calcio y vitamina D","Solo hierro","Solo vitamina C","Solo grasas saturadas"],a:0,exp:"El calcio y la vitamina D son especialmente relevantes para la salud ósea y la función muscular. El hierro (B) es importante para el transporte de oxígeno, pero no es el principal para el hueso; la vitamina C (C) y las grasas saturadas (D) no cubren estas funciones."},en:{q:"Female, 27, dancer. She wants to care for bone health and muscle function during the season. Which nutrients are especially relevant?",o:["Calcium and vitamin D","Only iron","Only vitamin C","Only saturated fats"],a:0,exp:"Calcium and vitamin D are especially relevant for bone health and muscle function. Iron (B) is important for oxygen transport but not the main one for bone; vitamin C (C) and saturated fats (D) do not cover these functions."}},
+
+{ctx:"C",sexe:"home",ca:{q:"Home, 29 anys, ballarí. Després d'una funció vol recuperar-se sense recórrer a suplements. Quina pauta és la més adequada?",o:["Assegurar primer una alimentació suficient i després valorar necessitats concretes","Prendre suplements sempre per si de cas","Substituir àpats per batuts","Eliminar els hidrats i augmentar la proteïna"],a:0,exp:"Primer cal assegurar una alimentació suficient; després, valorar necessitats concretes. Els suplements (B) no substitueixen l'alimentació; substituir àpats per batuts (C) o eliminar hidrats (D) no és una estratègia saludable."},es:{q:"Hombre, 29 años, bailarín. Después de una función quiere recuperarse sin recurrir a suplementos. ¿Qué pauta es la más adecuada?",o:["Asegurar primero una alimentación suficiente y después valorar necesidades concretas","Tomar suplementos siempre por si acaso","Sustituir comidas por batidos","Eliminar los hidratos y aumentar la proteína"],a:0,exp:"Primero hay que asegurar una alimentación suficiente; después, valorar necesidades concretas. Los suplementos (B) no sustituyen la alimentación; sustituir comidas por batidos (C) o eliminar hidratos (D) no es una estrategia saludable."},en:{q:"Male, 29, dancer. After a performance he wants to recover without supplements. Which guideline is most suitable?",o:["First ensure sufficient nutrition, then assess specific needs","Always take supplements just in case","Replace meals with shakes","Eliminate carbs and increase protein"],a:0,exp:"First ensure sufficient nutrition; then assess specific needs. Supplements (B) do not replace nutrition; replacing meals with shakes (C) or eliminating carbs (D) is not a healthy strategy."}},
+
+/* ---------- CONTEXT D: HIDRATACIÓ I AMBIENT (19-24) ---------- */
+{ctx:"D",sexe:"dona",ca:{q:"Dona, 22 anys, ballarina. Assaig en una sala molt calenta i humida. Què li convé més per mantenir el rendiment?",o:["Beure només aigua i esperar la set","Beure regularment i ajustar la quantitat a les pèrdues per suor","No beure per evitar orinar","Beure només begudes alcohòliques"],a:1,exp:"En ambient calent i humit augmenten les pèrdues per suor i la termoregulació és més difícil. Convé beure regularment i ajustar la quantitat a les necessitats. Beure només amb set (A) o no beure (C) augmenta el risc de deshidratació; l'alcohol (D) no hidrata."},es:{q:"Mujer, 22 años, bailarina. Ensayo en una sala muy caliente y húmeda. ¿Qué le conviene más para mantener el rendimiento?",o:["Beber solo agua y esperar la sed","Beber regularmente y ajustar la cantidad a las pérdidas por sudor","No beber para evitar orinar","Beber solo bebidas alcohólicas"],a:1,exp:"En ambiente caliente y húmedo aumentan las pérdidas por sudor y la termorregulación es más difícil. Conviene beber regularmente y ajustar la cantidad a las necesidades. Beber solo con sed (A) o no beber (C) aumenta el riesgo de deshidratación; el alcohol (D) no hidrata."},en:{q:"Female, 22, dancer. Rehearsal in a very hot and humid room. What is best to maintain performance?",o:["Drink only water and wait for thirst","Drink regularly and adjust the amount to sweat losses","Not drink to avoid urinating","Drink only alcoholic beverages"],a:1,exp:"In hot and humid environments, sweat losses increase and thermoregulation is harder. Drink regularly and adjust the amount to needs. Drinking only when thirsty (A) or not drinking (C) increases dehydration risk; alcohol (D) does not hydrate."}},
+
+{ctx:"D",sexe:"home",ca:{q:"Home, 23 anys, ballarí. Fa una classe de dansa de 90 minuts en dejú. Què li convé fer abans?",o:["No menjar ni beure res","Hidratar-se bé i prendre un snack lleuger (fruita, pa)","Menjar un plat molt gras","Beure només cafè"],a:1,exp:"Abans d'una classe llarga convé hidratar-se bé i prendre un snack lleuger de digestió fàcil per tenir energia. No menjar ni beure (A) pot reduir el rendiment; un plat molt gras (C) dificulta la digestió; el cafè sol (D) no aporta energia."},es:{q:"Hombre, 23 años, bailarín. Hace una clase de danza de 90 minutos en ayunas. ¿Qué le conviene hacer antes?",o:["No comer ni beber nada","Hidratarse bien y tomar un snack ligero (fruta, pan)","Comer un plato muy graso","Beber solo café"],a:1,exp:"Antes de una clase larga conviene hidratarse bien y tomar un snack ligero de digestión fácil para tener energía. No comer ni beber (A) puede reducir el rendimiento; un plato muy graso (C) dificulta la digestión; el café solo (D) no aporta energía."},en:{q:"Male, 23, dancer. He takes a 90-min dance class fasting. What should he do beforehand?",o:["Not eat or drink anything","Hydrate well and have a light snack (fruit, bread)","Eat a very fatty dish","Drink only coffee"],a:1,exp:"Before a long class, hydrate well and have a light easy-to-digest snack for energy. Not eating or drinking (A) can reduce performance; a very fatty dish (C) hinders digestion; coffee alone (D) provides no energy."}},
+
+{ctx:"D",sexe:"dona",ca:{q:"Dona, 28 anys, ballarina. Fa funcions en un teatre amb aire condicionat molt sec. Què li convé més?",o:["Reduir la ingesta de líquids","Mantenir una hidratació regular i ajustar-la a les necessitats","Beure només begudes ensucrades","No fer res especial"],a:1,exp:"L'aigua participa en el transport de substàncies, la termoregulació i el metabolisme. En ambient sec convé mantenir una hidratació regular i ajustar-la a les necessitats. Reduir líquids (A) no és adequat; les begudes ensucrades (C) no són la millor font d'hidratació."},es:{q:"Mujer, 28 años, bailarina. Hace funciones en un teatro con aire acondicionado muy seco. ¿Qué le conviene más?",o:["Reducir la ingesta de líquidos","Mantener una hidratación regular y ajustarla a las necesidades","Beber solo bebidas azucaradas","No hacer nada especial"],a:1,exp:"El agua participa en el transporte de sustancias, la termorregulación y el metabolismo. En ambiente seco conviene mantener una hidratación regular y ajustarla a las necesidades. Reducir líquidos (A) no es adecuado; las bebidas azucaradas (C) no son la mejor fuente de hidratación."},en:{q:"Female, 28, dancer. She performs in a theatre with very dry air conditioning. What is best?",o:["Reduce fluid intake","Maintain regular hydration and adjust it to needs","Drink only sugary drinks","Do nothing special"],a:1,exp:"Water participates in substance transport, thermoregulation and metabolism. In dry environments, maintain regular hydration and adjust it to needs. Reducing fluids (A) is not adequate; sugary drinks (C) are not the best hydration source."}},
+
+{ctx:"D",sexe:"home",ca:{q:"Home, 31 anys, ballarí. Vol cuidar la hidratació durant un dia de funcions dobles. Quina pauta és la més adequada?",o:["Beure només aigua i ajustar la quantitat a les necessitats","Beure només begudes energètiques","No beure per evitar orinar","Beure només alcohol"],a:0,exp:"L'aigua és la font d'hidratació principal; també altres begudes i l'aigua continguda en aliments hi contribueixen. Convé beure regularment i ajustar la quantitat a les necessitats. Les begudes energètiques (B) no són la millor font; no beure (C) o alcohol (D) no és adequat."},es:{q:"Hombre, 31 años, bailarín. Quiere cuidar la hidratación durante un día de funciones dobles. ¿Qué pauta es la más adecuada?",o:["Beber solo agua y ajustar la cantidad a las necesidades","Beber solo bebidas energéticas","No beber para evitar orinar","Beber solo alcohol"],a:0,exp:"El agua es la fuente de hidratación principal; también otras bebidas y el agua contenida en alimentos contribuyen. Conviene beber regularmente y ajustar la cantidad a las necesidades. Las bebidas energéticas (B) no son la mejor fuente; no beber (C) o alcohol (D) no es adecuado."},en:{q:"Male, 31, dancer. He wants to care for hydration during a double-performance day. Which guideline is most suitable?",o:["Drink only water and adjust the amount to needs","Drink only energy drinks","Not drink to avoid urinating","Drink only alcohol"],a:0,exp:"Water is the main hydration source; other drinks and water contained in food also contribute. Drink regularly and adjust the amount to needs. Energy drinks (B) are not the best source; not drinking (C) or alcohol (D) is not adequate."}},
+
+{ctx:"D",sexe:"dona",ca:{q:"Dona, 24 anys, ballarina. En un assaig llarg nota rampes i fatiga. Quina mesura li convé més?",o:["Reduir la hidratació","Revisar la hidratació i l'aportació d'electròlits (sodi, potassi) segons la suor","Augmentar només el cafè","Eliminar la fruita"],a:1,exp:"En esforços llargs i amb suor abundant, convé revisar la hidratació i l'aportació d'electròlits (sodi, potassi) segons les pèrdues. Reduir la hidratació (A) empitjora; el cafè sol (C) no és adequat; eliminar la fruita (D) redueix nutrients útils."},es:{q:"Mujer, 24 años, bailarina. En un ensayo largo nota calambres y fatiga. ¿Qué medida le conviene más?",o:["Reducir la hidratación","Revisar la hidratación y el aporte de electrolitos (sodio, potasio) según el sudor","Aumentar solo el café","Eliminar la fruta"],a:1,exp:"En esfuerzos largos y con sudor abundante, conviene revisar la hidratación y el aporte de electrolitos (sodio, potasio) según las pérdidas. Reducir la hidratación (A) empeora; el café solo (C) no es adecuado; eliminar la fruta (D) reduce nutrientes útiles."},en:{q:"Female, 24, dancer. During a long rehearsal she notices cramps and fatigue. Which measure is best?",o:["Reduce hydration","Review hydration and electrolyte intake (sodium, potassium) according to sweat","Increase only coffee","Eliminate fruit"],a:1,exp:"In long efforts with abundant sweat, review hydration and electrolyte intake (sodium, potassium) according to losses. Reducing hydration (A) worsens; coffee alone (C) is not adequate; eliminating fruit (D) reduces useful nutrients."}},
+
+{ctx:"D",sexe:"home",ca:{q:"Home, 22 anys, ballarí. Vol cuidar la salut digestiva en un dia de funció. Què li convé més?",o:["Augmentar la fibra gradualment i mantenir una hidratació adequada","Augmentar molt la fibra de cop","Eliminar tots els vegetals","Beure menys aigua"],a:0,exp:"La fibra afavoreix el trànsit intestinal i serveix de substrat a part de la microbiota. Convé augmentar-la gradualment segons tolerància i mantenir una hidratació adequada. Augmentar-la de cop (B) pot causar molèsties; eliminar vegetals (C) o beure menys (D) no és adequat."},es:{q:"Hombre, 22 años, bailarín. Quiere cuidar la salud digestiva en un día de función. ¿Qué le conviene más?",o:["Aumentar la fibra gradualmente y mantener una hidratación adecuada","Aumentar mucho la fibra de golpe","Eliminar todos los vegetales","Beber menos agua"],a:0,exp:"La fibra favorece el tránsito intestinal y sirve de sustrato a parte de la microbiota. Conviene aumentarla gradualmente según tolerancia y mantener una hidratación adecuada. Aumentarla de golpe (B) puede causar molestias; eliminar vegetales (C) o beber menos (D) no es adecuado."},en:{q:"Male, 22, dancer. He wants to care for digestive health on a performance day. What is best?",o:["Increase fiber gradually and maintain adequate hydration","Increase fiber a lot at once","Eliminate all vegetables","Drink less water"],a:0,exp:"Fiber promotes intestinal transit and serves as substrate for part of the microbiota. Increase it gradually according to tolerance and maintain adequate hydration. Increasing it at once (B) can cause discomfort; eliminating vegetables (C) or drinking less (D) is not adequate."}},
+
+/* ---------- CONTEXT E: CAS ESPECÍFIC HOME/DONA (25-30) ---------- */
+{ctx:"E",sexe:"dona",ca:{q:"Dona, 21 anys, ballarina. Té amenorrea i baixa disponibilitat energètica. Què li convé més?",o:["Reduir la ingesta per mantenir el pes","Assegurar una ingesta energètica suficient i valorar el cas amb un professional","Augmentar només la proteïna","Eliminar els hidrats"],a:1,exp:"L'amenorrea hipotalámica funcional s'associa a baixa disponibilitat energètica i estrès. Convé assegurar una ingesta energètica suficient i valorar el cas amb un professional. Reduir la ingesta (A) empitjora; augmentar només proteïna (C) o eliminar hidrats (D) no resol la causa."},es:{q:"Mujer, 21 años, bailarina. Tiene amenorrea y baja disponibilidad energética. ¿Qué le conviene más?",o:["Reducir la ingesta para mantener el peso","Asegurar una ingesta energética suficiente y valorar el caso con un profesional","Aumentar solo la proteína","Eliminar los hidratos"],a:1,exp:"La amenorrea hipotalámica funcional se asocia a baja disponibilidad energética y estrés. Conviene asegurar una ingesta energética suficiente y valorar el caso con un profesional. Reducir la ingesta (A) empeora; aumentar solo proteína (C) o eliminar hidratos (D) no resuelve la causa."},en:{q:"Female, 21, dancer. She has amenorrhea and low energy availability. What is best?",o:["Reduce intake to maintain weight","Ensure sufficient energy intake and assess the case with a professional","Increase only protein","Eliminate carbs"],a:1,exp:"Functional hypothalamic amenorrhea is associated with low energy availability and stress. Ensure sufficient energy intake and assess the case with a professional. Reducing intake (A) worsens; increasing only protein (C) or eliminating carbs (D) does not address the cause."}},
+
+{ctx:"E",sexe:"home",ca:{q:"Home, 23 anys, ballarí. Vol mantenir la massa muscular durant una temporada de funcions. Quina pauta és la més adequada?",o:["Distribuir fonts proteiques entre els àpats i assegurar una ingesta energètica suficient","Eliminar els hidrats","Concentrar tota la proteïna en un àpat","Saltar-se àpats"],a:0,exp:"Per mantenir la massa muscular convé distribuir fonts proteiques entre els àpats i assegurar una ingesta energètica suficient. Eliminar hidrats (B) o concentrar la proteïna (C) no és adequat; saltar-se àpats (D) dificulta la recuperació."},es:{q:"Hombre, 23 años, bailarín. Quiere mantener la masa muscular durante una temporada de funciones. ¿Qué pauta es la más adecuada?",o:["Distribuir fuentes proteicas entre las comidas y asegurar una ingesta energética suficiente","Eliminar los hidratos","Concentrar toda la proteína en una comida","Saltarse comidas"],a:0,exp:"Para mantener la masa muscular conviene distribuir fuentes proteicas entre las comidas y asegurar una ingesta energética suficiente. Eliminar hidratos (B) o concentrar la proteína (C) no es adecuado; saltarse comidas (D) dificulta la recuperación."},en:{q:"Male, 23, dancer. He wants to maintain muscle mass during a performance season. Which guideline is most suitable?",o:["Distribute protein sources across meals and ensure sufficient energy intake","Eliminate carbs","Concentrate all protein in one meal","Skip meals"],a:0,exp:"To maintain muscle mass, distribute protein sources across meals and ensure sufficient energy intake. Eliminating carbs (B) or concentrating protein (C) is not adequate; skipping meals (D) hinders recovery."}},
+
+{ctx:"E",sexe:"dona",ca:{q:"Dona, 25 anys, ballarina. Vol cuidar el ferro i el transport d'oxigen. Quina opció és la més adequada?",o:["Eliminar la carn i no compensar-la","Combinar fonts de ferro (llegums, carns magres, verdures de fulla verda) amb vitamina C","Només prendre suplements de ferro","Eliminar els llegums"],a:1,exp:"El ferro és essencial pel transport d'oxigen i la funció metabòlica. Convé combinar fonts de ferro amb vitamina C (afavoreix l'absorció). Eliminar la carn sense compensar (A) o eliminar llegums (D) redueix l'aportació; els suplements (C) no substitueixen l'alimentació."},es:{q:"Mujer, 25 años, bailarina. Quiere cuidar el hierro y el transporte de oxígeno. ¿Qué opción es la más adecuada?",o:["Eliminar la carne y no compensarla","Combinar fuentes de hierro (legumbres, carnes magras, verduras de hoja verde) con vitamina C","Solo tomar suplementos de hierro","Eliminar las legumbres"],a:1,exp:"El hierro es esencial para el transporte de oxígeno y la función metabólica. Conviene combinar fuentes de hierro con vitamina C (favorece la absorción). Eliminar la carne sin compensar (A) o eliminar legumbres (D) reduce el aporte; los suplementos (C) no sustituyen la alimentación."},en:{q:"Female, 25, dancer. She wants to care for iron and oxygen transport. Which option is most suitable?",o:["Eliminate meat without compensating","Combine iron sources (legumes, lean meats, leafy greens) with vitamin C","Only take iron supplements","Eliminate legumes"],a:1,exp:"Iron is essential for oxygen transport and metabolic function. Combine iron sources with vitamin C (which favors absorption). Eliminating meat without compensation (A) or eliminating legumes (D) reduces intake; supplements (C) do not replace nutrition."}},
+
+{ctx:"E",sexe:"home",ca:{q:"Home, 27 anys, ballarí. Vol cuidar la salut òssia i la funció muscular. Quins nutrients són especialment rellevants?",o:["Calci i vitamina D","Només ferro","Només vitamina C","Només greixos saturats"],a:0,exp:"El calci i la vitamina D són especialment rellevants per a la salut òssia i la funció muscular. El ferro (B) és important pel transport d'oxigen, però no és el principal per a l'os; la vitamina C (C) i els greixos saturats (D) no cobreixen aquestes funcions."},es:{q:"Hombre, 27 años, bailarín. Quiere cuidar la salud ósea y la función muscular. ¿Qué nutrientes son especialmente relevantes?",o:["Calcio y vitamina D","Solo hierro","Solo vitamina C","Solo grasas saturadas"],a:0,exp:"El calcio y la vitamina D son especialmente relevantes para la salud ósea y la función muscular. El hierro (B) es importante para el transporte de oxígeno, pero no es el principal para el hueso; la vitamina C (C) y las grasas saturadas (D) no cubren estas funciones."},en:{q:"Male, 27, dancer. He wants to care for bone health and muscle function. Which nutrients are especially relevant?",o:["Calcium and vitamin D","Only iron","Only vitamin C","Only saturated fats"],a:0,exp:"Calcium and vitamin D are especially relevant for bone health and muscle function. Iron (B) is important for oxygen transport but not the main one for bone; vitamin C (C) and saturated fats (D) do not cover these functions."}},
+
+{ctx:"E",sexe:"dona",ca:{q:"Dona, 26 anys, ballarina. Vol cuidar la salut hormonal i el cicle menstrual. Quina pauta és la més adequada?",o:["Assegurar una ingesta energètica suficient i valorar el cas amb un professional","Reduir la ingesta per mantenir el pes","Eliminar els greixos","Prendre només suplements"],a:0,exp:"L'amenorrea i les alteracions del cicle s'associen sovint a baixa disponibilitat energètica i estrès. Convé assegurar una ingesta energètica suficient i valorar el cas amb un professional. Reduir la ingesta (B) empitjora; eliminar greixos (C) no és saludable; els suplements (D) no substitueixen l'alimentació."},es:{q:"Mujer, 26 años, bailarina. Quiere cuidar la salud hormonal y el ciclo menstrual. ¿Qué pauta es la más adecuada?",o:["Asegurar una ingesta energética suficiente y valorar el caso con un profesional","Reducir la ingesta para mantener el peso","Eliminar las grasas","Tomar solo suplementos"],a:0,exp:"La amenorrea y las alteraciones del ciclo se asocian a menudo con baja disponibilidad energética y estrés. Conviene asegurar una ingesta energética suficiente y valorar el caso con un profesional. Reducir la ingesta (B) empeora; eliminar grasas (C) no es saludable; los suplementos (D) no sustituyen la alimentación."},en:{q:"Female, 26, dancer. She wants to care for hormonal health and the menstrual cycle. Which guideline is most suitable?",o:["Ensure sufficient energy intake and assess the case with a professional","Reduce intake to maintain weight","Eliminate fats","Take only supplements"],a:0,exp:"Amenorrhea and cycle alterations are often associated with low energy availability and stress. Ensure sufficient energy intake and assess the case with a professional. Reducing intake (B) worsens; eliminating fats (C) is not healthy; supplements (D) do not replace nutrition."}},
+
+{ctx:"E",sexe:"home",ca:{q:"Home, 30 anys, ballarí. Vol cuidar la salut hormonal i el rendiment. Quina pauta és la més adequada?",o:["Assegurar una ingesta energètica suficient i distribuir nutrients al llarg del dia","Eliminar els hidrats","Saltar-se àpats","Prendre només suplements"],a:0,exp:"Per cuidar la salut hormonal i el rendiment convé assegurar una ingesta energètica suficient i distribuir nutrients al llarg del dia. Eliminar hidrats (B) o saltar-se àpats (C) empitjora; els suplements (D) no substitueixen l'alimentació."},es:{q:"Hombre, 30 años, bailarín. Quiere cuidar la salud hormonal y el rendimiento. ¿Qué pauta es la más adecuada?",o:["Asegurar una ingesta energética suficiente y distribuir nutrientes a lo largo del día","Eliminar los hidratos","Saltarse comidas","Tomar solo suplementos"],a:0,exp:"Para cuidar la salud hormonal y el rendimiento conviene asegurar una ingesta energética suficiente y distribuir nutrientes a lo largo del día. Eliminar hidratos (B) o saltarse comidas (C) empeora; los suplementos (D) no sustituyen la alimentación."},en:{q:"Male, 30, dancer. He wants to care for hormonal health and performance. Which guideline is most suitable?",o:["Ensure sufficient energy intake and distribute nutrients throughout the day","Eliminate carbs","Skip meals","Take only supplements"],a:0,exp:"To care for hormonal health and performance, ensure sufficient energy intake and distribute nutrients throughout the day. Eliminating carbs (B) or skipping meals (C) worsens; supplements (D) do not replace nutrition."}}
+];
+
+/* ===== ESTAT ===== */
+let currentLang = "ca";
+let results = {};
+let reviewMode = false;
+let estat = { nomAlumne:"" };
+const STORAGE_KEY = "nutricio_situacions_30_v1";
+
+/* ===== RENDER ===== */
+function setLang(lang){
+  currentLang = lang;
+  document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.remove("active"));
+  document.querySelector(`.lang-switch button[onclick="setLang('${lang}')"]`).classList.add("active");
+  renderToolbar(); render(); applyReviewFilter(); renderHowto();
+}
+
+function renderToolbar(){
+  const t = T[currentLang].toolbar;
+  document.getElementById("btn-save").textContent = t.save;
+  document.getElementById("btn-load").textContent = t.load;
+  document.getElementById("btn-reset").textContent = t.reset;
+  document.getElementById("btn-print").textContent = t.print;
+  document.getElementById("btn-export").textContent = t.export;
+  document.getElementById("btn-import").textContent = t.import;
+  document.getElementById("reviewBtn").textContent = reviewMode ? t.reviewExit : t.review;
+}
+
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function barrejarOpcions(ex){
+  const opcions = ex[currentLang].o;
+  const parells = opcions.map((t,i)=>({t,orig:i}));
+  const barrejats = shuffleArray(parells);
+  return {opcions:barrejats.map(x=>x.t), correcteIndex:barrejats.findIndex(x=>x.orig===ex[currentLang].a)};
+}
+
+function renderHowto(){
+  const t = T[currentLang];
+  const titol = document.getElementById("howto-titol");
+  const body = document.getElementById("howto-body");
+  const legend = document.getElementById("howto-legend");
+  if(!titol||!body||!legend) return;
+  titol.textContent = t["howto-titol"];
+  let html = "";
+  for(let i=1;i<=7;i++){
+    html += `<div class="step"><h4>${t["howto-pas"+i+"-titol"]}</h4><p>${t["howto-pas"+i+"-text"]}</p></div>`;
+  }
+  html += `
+    <div class="step" style="grid-column:1/-1;background:#e8f5e9;border-color:#a5d6a7;">
+      <h4 style="color:#2e7d32;">${t["howto-enviar-titol"]}</h4>
+      <p>${t["howto-enviar-intro"]}</p>
+      <ol style="margin:8px 0 0 18px;padding:0;font-size:.88rem;color:#1f2933;">
+        <li>${t["howto-enviar-pas1"]}</li>
+        <li>${t["howto-enviar-pas2"]}</li>
+        <li>${t["howto-enviar-pas3"]}</li>
+      </ol>
+      <p style="margin-top:10px;">${t["howto-enviar-avis"]}</p>
+    </div>`;
+  body.innerHTML = html;
+  legend.innerHTML = t["howto-legend"];
+}
+
+function render(){
+  const quiz = document.getElementById("quiz");
+  quiz.innerHTML = "";
+  let lastCtx = null;
+  EX.forEach((ex,i)=>{
+    const d = ex[currentLang];
+    if(ex.ctx !== lastCtx){
+      lastCtx = ex.ctx;
+      const bh = document.createElement("div");
+      bh.className = "ctx-header";
+      const c = CONTEXTOS[ex.ctx];
+      bh.innerHTML = `<h2>${c[currentLang]}</h2><p>${EX.filter(e=>e.ctx===ex.ctx).length} situacions</p>`;
+      quiz.appendChild(bh);
+    }
+    const div = document.createElement("div");
+    div.className = "situacio";
+    div.id = "ex"+i;
+    const sexeLabel = ex.sexe==="home"
+      ? {ca:"Home",es:"Hombre",en:"Male"}
+      : {ca:"Dona",es:"Mujer",en:"Female"};
+    let html = `<h3>${T[currentLang].ex} ${i+1}</h3>`;
+    html += `<div class="meta-tags">
+      <span class="tag ctx ${ex.ctx}">${CONTEXTOS[ex.ctx][currentLang]}</span>
+      <span class="tag ${ex.sexe}">${sexeLabel[currentLang]}</span>
+    </div>`;
+    html += `<p class="situacio-text">${d.q}</p>`;
+    const {opcions, correcteIndex} = barrejarOpcions(ex);
+    ex._correcteIndexActual = correcteIndex;
+    html += `<div class="options">`;
+    opcions.forEach((opt,j)=>{ html += `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>`; });
+    html += `</div>`;
+    html += `<button class="btn-check" onclick="check(${i})">${T[currentLang].check}</button>`;
+    html += `<div class="feedback" id="fb${i}"></div>`;
+    div.innerHTML = html;
+    quiz.appendChild(div);
+  });
+  updateStatus();
+}
+
+/* ===== CORRECCIÓ ===== */
+function check(i, silent){
+  const ex = EX[i], d = ex[currentLang];
+  const fb = document.getElementById("fb"+i);
+  const card = document.getElementById("ex"+i);
+  const sel = document.querySelector(`input[name="q${i}"]:checked`);
+  const correcteIndex = ex._correcteIndexActual !== undefined ? ex._correcteIndexActual : d.a;
+  let ok = false;
+  if(sel && parseInt(sel.value)===correcteIndex) ok = true;
+  const correctText = d.o[d.a];
+  fb.className = "feedback " + (ok?"ok":"err");
+  fb.innerHTML = (ok ? T[currentLang].correct : T[currentLang].incorrect + correctText)
+    + `<span class="exp"><b>${T[currentLang].imprimirExplicacio}:</b> ${d.exp}</span>`;
+  results[i] = ok;
+  card.classList.remove("corrected","failed"); card.classList.add(ok?"corrected":"failed");
+  if(!silent){ updateStatus(); if(reviewMode) applyReviewFilter(); }
+}
+
+/* ===== REPÀS ===== */
+function toggleReview(){
+  if(!reviewMode){
+    const failed = Object.keys(results).filter(k=>results[k]===false);
+    if(failed.length===0){ showBanner(T[currentLang].reviewEmpty); return; }
+    reviewMode = true;
+    document.body.classList.add("review-mode");
+    document.getElementById("reviewBtn").textContent = T[currentLang].toolbar.reviewExit;
+    showBanner(T[currentLang].reviewOn);
+  } else {
+    reviewMode = false;
+    document.body.classList.remove("review-mode");
+    document.getElementById("reviewBtn").textContent = T[currentLang].toolbar.review;
+    showBanner(T[currentLang].reviewOff);
+  }
+  applyReviewFilter(); updateStatus();
+}
+
+function applyReviewFilter(){
+  document.querySelectorAll(".situacio").forEach(card=>{
+    card.classList.remove("failed","corrected");
+    const idx = parseInt(card.id.replace("ex",""));
+    if(results[idx]===true) card.classList.add("corrected");
+    if(results[idx]===false) card.classList.add("failed");
+  });
+}
+
+/* ===== SESSIÓ ===== */
+function collectState(){
+  const state = { lang:currentLang, results:results, nomAlumne:estat.nomAlumne||"", answers:{}, timestamp:Date.now() };
+  EX.forEach((ex,i)=>{
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    state.answers[i] = sel ? parseInt(sel.value) : null;
+  });
+  return state;
+}
+
+function saveSession(){
+  if(!estat.nomAlumne){
+    const nom = prompt(T[currentLang].demanarNom);
+    if(!nom) return;
+    estat.nomAlumne = nom.trim();
+  }
+  const state = collectState();
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); showBanner(T[currentLang].saved); }
+  catch(e){ showBanner("⚠️ No s'ha pogut guardar: "+e.message); }
+}
+
+function loadSession(silent){
+  let raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw){ if(!silent) showBanner(T[currentLang].noSession); return false; }
+  try{
+    const state = JSON.parse(raw);
+    applyState(state);
+    if(!silent) showBanner(T[currentLang].loaded);
+    return true;
+  }catch(e){ if(!silent) showBanner("⚠️ Error en recuperar: "+e.message); return false; }
+}
+
+function applyState(state){
+  currentLang = state.lang || "ca";
+  document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.remove("active"));
+  const btn = document.querySelector(`.lang-switch button[onclick="setLang('${currentLang}')"]`);
+  if(btn) btn.classList.add("active");
+  results = state.results || {};
+  estat.nomAlumne = state.nomAlumne || "";
+  reviewMode = false;
+  document.body.classList.remove("review-mode");
+  renderToolbar(); render(); renderHowto();
+  EX.forEach((ex,i)=>{
+    const val = state.answers ? state.answers[i] : null;
+    if(val===undefined||val===null) return;
+    const radio = document.querySelector(`input[name="q${i}"][value="${val}"]`);
+    if(radio) radio.checked = true;
+  });
+  Object.keys(results).forEach(k=>{ const i = parseInt(k); if(!isNaN(i)) check(i, true); });
+  applyReviewFilter(); updateStatus();
+}
+
+function resetSession(){
+  localStorage.removeItem(STORAGE_KEY);
+  results = {}; estat.nomAlumne = ""; reviewMode = false;
+  document.body.classList.remove("review-mode");
+  renderToolbar(); render(); showBanner(T[currentLang].reset); updateStatus();
+}
+
+/* ===== UTILITATS ===== */
+function showBanner(msg, withPrompt){
+  const b = document.getElementById("banner");
+  b.innerHTML = msg;
+  if(withPrompt){
+    const yes = document.createElement("button"); yes.textContent = T[currentLang].yes;
+    yes.onclick = ()=>{ loadSession(); b.classList.remove("show"); };
+    const no = document.createElement("button"); no.className = "ghost"; no.textContent = T[currentLang].no;
+    no.onclick = ()=>{ resetSession(); b.classList.remove("show"); };
+    b.appendChild(yes); b.appendChild(no);
+  }
+  b.classList.add("show");
+  if(!withPrompt){ clearTimeout(b._t); b._t = setTimeout(()=>b.classList.remove("show"),3500); }
+}
+
+function mostrarMissatgeLliurament(){
+  const b = document.getElementById("banner");
+  b.innerHTML = T[currentLang].missatgeLliurament;
+  b.classList.add("show");
+  clearTimeout(b._t); b._t = setTimeout(()=>b.classList.remove("show"),20000);
+}
+
+function updateStatus(){
+  const total = EX.length;
+  const done = Object.keys(results).length;
+  const ok = Object.values(results).filter(v=>v===true).length;
+  const ko = Object.values(results).filter(v=>v===false).length;
+  const labels = { ca:`Respostes: ${done}/${total} · ✅ ${ok} · ❌ ${ko}`, es:`Respuestas: ${done}/${total} · ✅ ${ok} · ❌ ${ko}`, en:`Answers: ${done}/${total} · ✅ ${ok} · ❌ ${ko}` };
+  document.getElementById("status").textContent = labels[currentLang];
+}
+
+/* ===== IMPRIMIR ===== */
+function imprimir(){
+  const lang = currentLang, t = T[lang];
+  let encerts = 0, fetes = 0;
+  EX.forEach((p,i)=>{ const resp = results[i]; if(resp!==undefined){ fetes++; if(resp===true) encerts++; } });
+  const total = EX.length;
+  const pct = total ? Math.round((encerts/total)*100) : 0;
+  const filesDetall = EX.map((p,i)=>{
+    const d = p[lang], resp = results[i], ok = resp===true;
+    const est = (resp===undefined)?t.imprimirPendent:(ok?t.imprimirSi:t.imprimirNo);
+    const color = (resp===undefined)?"#999":(ok?"#2e7d32":"#c62828");
+    let respostaAlumne = "—";
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    if(sel) respostaAlumne = d.o[parseInt(sel.value)] || "—";
+    const respostaCorrecta = d.o[d.a];
+    const ctxLabel = CONTEXTOS[p.ctx][lang];
+    const sexeLabel = p.sexe==="home"
+      ? {ca:"Home",es:"Hombre",en:"Male"}[lang]
+      : {ca:"Dona",es:"Mujer",en:"Female"}[lang];
+    return `<tr><td>${i+1}</td><td>${ctxLabel} · ${sexeLabel}</td><td>${d.q.replace(/<[^>]+>/g,"").slice(0,140)}</td><td>${respostaAlumne}</td><td>${respostaCorrecta}</td><td style="color:${color};font-weight:700">${est}</td></tr>`;
+  }).join("");
+  const nomAlumne = estat.nomAlumne || "(sense nom)";
+  const html = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><title>${t.imprimirTitol}</title>
+    <style>body{font-family:Georgia,serif;color:#1f2933;padding:1.5rem;font-size:11pt}
+    h1{color:#0f4c5c;font-size:16pt;margin:0 0 .2rem}
+    h2{color:#0f4c5c;font-size:13pt;margin:1rem 0 .3rem;border-bottom:2px solid #e36414;padding-bottom:.2rem}
+    .meta{display:flex;gap:2rem;margin:.6rem 0 1rem;font-size:10.5pt}
+    .meta span{display:inline-block;border-bottom:1px solid #999;min-width:180px}
+    table{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:9pt}
+    th,td{border:1px solid #ccc;padding:.3rem .45rem;text-align:left;vertical-align:top}
+    th{background:#eef4f5;color:#0f4c5c}
+    .resum-grid{display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1.5rem;font-size:10.5pt}
+    @media print{body{padding:0}}</style></head><body>
+    <h1>${t.imprimirTitol}</h1>
+    <div class="meta"><div>${t.imprimirAlumne} <span>${nomAlumne}</span></div><div>${t.imprimirData} <span>${new Date().toLocaleDateString()}</span></div></div>
+    <h2>${t.imprimirResum}</h2>
+    <div class="resum-grid"><div><strong>${t.imprimirTotal}:</strong> ${total}</div><div><strong>${t.imprimirFetes}:</strong> ${fetes}</div><div><strong>${t.imprimirEncerts}:</strong> ${encerts}</div><div><strong>${t.imprimirPct}:</strong> ${pct} %</div></div>
+    <h2>${t.imprimirDetall}</h2>
+    <table><thead><tr><th>${t.imprimirNum}</th><th>Context</th><th>${t.imprimirPregunta}</th><th>${t.imprimirResposta}</th><th>${t.imprimirCorrecta}</th><th>${t.imprimirEncert}</th></tr></thead><tbody>${filesDetall}</tbody></table>
+    </body></html>`;
+  const win = window.open("", "_blank");
+  if(!win){ alert(t.popupBlocked); return; }
+  win.document.open(); win.document.write(html); win.document.close(); win.focus();
+  setTimeout(()=>{ try{ win.print(); }catch(e){} mostrarMissatgeLliurament(); }, 400);
+}
+
+/* ===== EXPORTAR ===== */
+function exportar(){
+  const state = collectState();
+  let encerts = 0, fetes = 0;
+  const detall = EX.map((p,i)=>{
+    const resp = state.results[i], ok = resp===true;
+    if(resp!==undefined){ fetes++; if(ok) encerts++; }
+    const d = p[currentLang];
+    const sel = state.answers[i];
+    const respostaText = (sel!==null&&sel!==undefined)?(d.o[sel]||""):"";
+    return { num:i+1, context:p.ctx, sexe:p.sexe, encert:resp===undefined?null:ok, resposta_alumne:respostaText, resposta_correcta:d.o[d.a], explicacio:d.exp };
+  });
+  const data = {
+    activitat:"30 situacions de nutrició per a la dansa",
+    alumne: state.nomAlumne || "(sense nom)",
+    data_exportacio: new Date().toISOString(),
+    idioma_actual: currentLang,
+    total_situacions: EX.length,
+    respostes_fetes: fetes,
+    encerts: encerts,
+    answers: state.answers,
+    detall
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  const avui = new Date().toISOString().slice(0,10);
+  const nomFitxer = (state.nomAlumne || "sense_nom").replace(/\s+/g,"_");
+  a.download = `${nomFitxer}_${avui}_situacions.json`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  mostrarMissatgeLliurament();
+}
+
+/* ===== IMPORTAR ===== */
+function importar(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (e)=>{
+    try{
+      const data = JSON.parse(e.target.result);
+      const results = {};
+      if(Array.isArray(data.detall)){
+        data.detall.forEach(d=>{ if(d.encert!==null&&d.encert!==undefined) results[d.num-1] = d.encert; });
+      } else if(data.results){
+        Object.assign(results, data.results);
+      }
+      const state = {
+        lang: data.idioma_actual || data.lang || "ca",
+        results: results,
+        nomAlumne: data.alumne || data.nomAlumne || "",
+        answers: data.answers || {},
+        timestamp: data.data_exportacio ? new Date(data.data_exportacio).getTime() : Date.now()
+      };
+      applyState(state);
+      showBanner(`✅ Sessió importada: ${state.nomAlumne||"sense nom"} · ${Object.keys(results).length} respostes.`);
+    } catch(err){ alert("❌ No s'ha pogut importar el JSON: "+err.message); }
+    finally { ev.target.value = ""; }
+  };
+  reader.readAsText(file);
+}
+
+/* ===== INICIALITZACIÓ ===== */
+function init(){
+  let raw = localStorage.getItem(STORAGE_KEY);
+  renderToolbar(); render(); renderHowto();
+  if(raw){ setTimeout(()=>{ showBanner(T[currentLang].restorePrompt, true); }, 400); }
+}
+init();
+</script>
+</body>
+</html>
